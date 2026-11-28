@@ -62,7 +62,7 @@ The data have two publishers: BTS (the U.S. Bureau of Transportation Statistics)
 
 ## Suggested citations
 
-The publishers' preferred form is UNVERIFIED (see "Citation requested"). These drafts use only facts recorded above; the arrangement is mine, not the publishers'.
+The publishers' preferred form is UNVERIFIED (see "Citation requested"). These drafts use only facts recorded above; the arrangement is the assistant's draft, not the publishers'.
 
 - Kaggle copy: Mulla, R. (2022). *Flight Status Prediction* (Version 4) [Data set]. Kaggle. https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022. Downloaded November 27, 2026.
 - Original table: U.S. Department of Transportation, Bureau of Transportation Statistics. *Marketing Carrier On-Time Performance (Beginning January 2018)* [Data table]. TranStats, Airline On-Time Performance Data. https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGK. Page read November 28, 2026.
