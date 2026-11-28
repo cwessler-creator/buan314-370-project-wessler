@@ -20,7 +20,7 @@ An exploratory analysis, in Python, of U.S. flight delays at large airports, wri
 ## How to run it
 
 1. [Software and version needed, for example Python 3.x and the packages in requirements.txt]
-2. Download `Combined_Flights_2018.parquet` through `Combined_Flights_2022.parquet` from https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022 (free Kaggle sign-in needed) into `data/raw/`. [Exact steps and checksums to be recorded in documentation/data_provenance.md, Part 4.]
+2. Run `python3 scripts/01_download_data.py` (needs the Python packages `pyarrow` and `requests`). It downloads any missing raw file from https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022 into `data/raw/`, with no sign-in, and checks each one. Addresses and checksums are in documentation/data_provenance.md.
 3. [Command that runs the master script in scripts/]
 
 Every number and figure in the reports is produced by the scripts in `scripts/`, run in order by the master script.
