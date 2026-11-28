@@ -41,8 +41,8 @@ This is a course project in exploratory data analysis. I am the analyst and deci
 Read this before starting any task. Details and evidence are in documentation/proposal.md.
 
 ## Where the project stands
-- Done: Parts 1-2 (problem statements, data inspection, correlation screen, viability scorecard: go), Part 3.1 (folder skeleton).
-- Next: Part 3.2 (Git + GitHub), then Part 4 (provenance), Part 5 (audit, cleaning plan, codebook).
+- Done: Parts 1-2 (problem statements, data inspection, correlation screen, viability scorecard: go), Part 3.1 (folder skeleton), Part 3.2 (Git + public GitHub repository https://github.com/cwessler-creator/buan314-370-project-wessler; commits use the no-reply email; 50 MB pre-commit check on).
+- Next: Part 4 (provenance), Part 5 (audit, cleaning plan, codebook).
 - The Part 1-2 work was done in a claude.ai chat, not in this folder. Its results are recorded in documentation/proposal.md and documentation/prompt_log.md.
 
 ## Data
