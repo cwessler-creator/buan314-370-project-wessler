@@ -8,7 +8,7 @@ To be completed in Part 4 (Prompts 4.1 and 4.2). Quote or link the publisher's p
 | Address and date | | |
 | Version | | |
 | License and citation | | |
-| How obtained | Data files: placed in data/raw by hand; download date and clicks UNVERIFIED (not recorded). readme.html: downloaded 2026-11-28 with the download arrow beside readme.html on the Kaggle page, then moved to data/raw by hand. scripts/01_download_data.py confirmed all six match Kaggle version 4 and can download any that are missing, without a sign-in. | Size and checksum comparison in the table below |
+| How obtained | Data files: downloaded by the analyst on 2026-11-27 (date as reported by the analyst) and placed in data/raw by hand; which download button was used is UNVERIFIED (not recorded). readme.html: downloaded 2026-11-28 with the download arrow beside readme.html on the Kaggle page, then moved to data/raw by hand. scripts/01_download_data.py confirmed all six match Kaggle version 4 and can download any that are missing, without a sign-in. | Size and checksum comparison in the table below |
 | File facts | | |
 | What it covers | | |
 | Known limits | | |
