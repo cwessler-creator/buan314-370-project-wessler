@@ -1,0 +1,67 @@
+topic,item,value
+period,calendar days,791
+period,all rows,29193782
+period,rows in 2018,5689512
+period,rows January 2020 - May 2021,7213072
+period,rows in modeling period,16291198
+large,airports in modeling period,386
+large,cutoff 25: airports,114
+large,cutoff 25: airport-days,90171
+large,cutoff 25: flights kept,14919290
+large,cutoff 25: flights left out,1371908
+large,cutoff 50: airports,74
+large,cutoff 50: airport-days,58534
+large,cutoff 50: flights kept,13779246
+large,cutoff 50: flights left out,2511952
+large,cutoff 100: airports,49
+large,cutoff 100: airport-days,38759
+large,cutoff 100: flights kept,12444063
+large,cutoff 100: flights left out,3847135
+large,airports averaging 50+ in 2019 alone,81
+airport-days,expected (airports x days),58534
+airport-days,rows,58534
+airport-days,no flight with an arrival result,13
+airport-days,1 to 4 flights with an arrival result,4
+airport-days,1 to 9 flights with an arrival result,11
+airport-days,1 to 19 flights with an arrival result,20
+bad_day,share_late >= 0.25,14480 (24.7% of 58521)
+bad_day,share_late >= 0.30,8931 (15.3% of 58521)
+bad_day,share_late >= 0.35,5556 (9.5% of 58521)
+bad_day,airport-days with share_late exactly 0.30,76
+in scope,flights,13779246
+in scope,cancelled,291524
+in scope,diverted,34758
+in scope,flights with arrival result,13452963
+mean_delay,"average ArrDelay over flights, early negative",6.33
+mean_delay,"average ArrDelay over flights, early set to 0",14.66
+calendar,airport-days by month (non-missing target),1: 4585; 2: 4143; 3: 4588; 4: 4440; 5: 4588; 6: 6660; 7: 6881; 8: 4585; 9: 4435; 10: 4588; 11: 4440; 12: 4588
+history,target present but missing: share late 2 days before,11
+history,target present but missing: average delay 2 days before,11
+history,target present but missing: cancellation share 2 days before,0
+history,"target present but missing: 7-day average, at least 7 of 7 days present",65
+history,"target present but missing: 7-day average, at least 5 of 7 days present",6
+history,"target present but missing: 7-day average, at least 1 of 7 days present",0
+history,"target present, any history measure missing (7 of 7 rule)",65
+history,"airport-days with no arrival result, 2018-12-24 to 2022-07-31 timeline used by history",23
+history,large-airport days missing share late in 2018-12-24 to 2018-12-31,0
+repeats,2018: pairs by number of cancelled rows,"{1: 4, 0: 2, 2: 1}"
+repeats,2019: pairs by number of cancelled rows,{}
+repeats,2020: pairs by number of cancelled rows,{}
+repeats,2021: pairs by number of cancelled rows,{}
+repeats,2022: pairs by number of cancelled rows,{}
+flights: all rows / in scope,repeated identifiers: rows involved,14 / 0
+flights: all rows / in scope,repeated identifiers: rows beyond first,7 / 0
+flights: all rows / in scope,repeated identifiers: cancelled rows in a pair,6 / 0
+flights: all rows / in scope,same flight at two scheduled times: rows involved,8 / 0
+flights: all rows / in scope,same flight at two scheduled times: rows beyond first,4 / 0
+flights: all rows / in scope,"cancelled or diverted, blank arrival result",845614 / 326282
+flights: all rows / in scope,cancelled,777267 / 291524
+flights: all rows / in scope,diverted,68349 / 34758
+flights: all rows / in scope,cancelled and diverted,2 / 0
+flights: all rows / in scope,"operated, blank ArrDel15",569 / 1
+flights: all rows / in scope,ArrDelay below -120,77 / 0
+flights: all rows / in scope,ArrDelay above 1440,882 / 376
+flights: all rows / in scope,ArrDelay below 0,18530468 / 8291152
+flights: all rows / in scope,rows,29193782 / 13779246
+flights: all rows / in scope,ArrDelay disagrees with clock times,107 / 61
+flights: all rows / in scope,"operated, blank ArrDel15, arrival time equals schedule",548 / 0
