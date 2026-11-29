@@ -1,0 +1,17 @@
+item,type,before,after,expected_or_matches_raw
+rows 2018,,5689512,,
+rows 2019,,8091684,,
+rows 2020,,5022397,,
+rows 2021,,6311871,,
+rows 2022,,4078318,,
+rows total,,29193782,29193782,29193782
+blanks FlightDate,timestamp[us],0,0,yes
+blanks Origin,string,0,0,yes
+blanks Dest,string,0,0,yes
+blanks Operating_Airline,string,0,0,yes
+blanks Flight_Number_Operating_Airline,int64,0,0,yes
+blanks CRSDepTime,int64,0,0,yes
+blanks ArrDelay,double,846183,846183,yes
+blanks ArrDel15,double,846183,846183,yes
+blanks Cancelled,bool,0,0,yes
+blanks Diverted,bool,0,0,yes

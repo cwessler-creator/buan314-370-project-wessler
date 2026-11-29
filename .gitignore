@@ -56,3 +56,5 @@ kaggle.json
 #    (turn it on once with: git config core.hooksPath .githooks).
 data/raw/*
 !data/raw/.gitkeep
+# Combined flight table (about 147 MB), rebuilt by scripts/03_append_years.py
+data/processed/flights_all_years.parquet
