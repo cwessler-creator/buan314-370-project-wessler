@@ -38,3 +38,4 @@ Entries for Parts 1-3.1 were done in a claude.ai chat (Claude), not in this fold
 | 2026-11-29 | "Review in groups" (the cleaning plan) | Presented the first group of steps for decision; nothing was carried out. | documentation/prompt_log.md |
 | 2026-11-29 | "Yes, A for all eight" (cleaning plan steps 1, 2, 3, 4, 6, 7, 8, 11) | Recorded A as the decision for these eight steps and presented group 2; carried out nothing. | documentation/cleaning_plan.md, documentation/prompt_log.md |
 | 2026-11-29 | "Yes, A for all" (cleaning plan steps 5, 9, 10) | Recorded A as the decision for these three steps and presented group 3; carried out nothing. | documentation/cleaning_plan.md, documentation/prompt_log.md |
+| 2026-11-29 | "Yes, A for 12-16" | Recorded A as the decision for cleaning plan steps 12 to 16 (the reason for the 0.30 cutoff is still needed) and presented group 4; carried out nothing. | documentation/cleaning_plan.md, documentation/prompt_log.md |
