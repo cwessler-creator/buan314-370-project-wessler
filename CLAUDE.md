@@ -42,7 +42,8 @@ Read this before starting any task. Details and evidence are in documentation/pr
 
 ## Where the project stands
 - Done: Parts 1-2 (problem statements, data inspection, correlation screen, viability scorecard: go), Part 3.1 (folder skeleton), Part 3.2 (Git + public GitHub repository https://github.com/cwessler-creator/buan314-370-project-wessler; commits use the no-reply email; 50 MB pre-commit check on).
-- Next: Part 4 (provenance), Part 5 (audit, cleaning plan, codebook).
+- Done since: Part 4 (provenance); Part 5 audit, cleaning plan (all 21 decisions) and cleaning scripts 01-08. The analysis table is data/processed/airport_days.parquet (58,534 airport-days).
+- Next: rest of Part 5 (codebook check), then analysis.
 - The Part 1-2 work was done in a claude.ai chat, not in this folder. Its results are recorded in documentation/proposal.md and documentation/prompt_log.md.
 
 ## Data

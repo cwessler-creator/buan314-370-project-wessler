@@ -58,3 +58,5 @@ data/raw/*
 !data/raw/.gitkeep
 # Combined flight table (about 147 MB), rebuilt by scripts/03_append_years.py
 data/processed/flights_all_years.parquet
+# Renamed flight table (about 149 MB), rebuilt by scripts/06_rename_and_types.py
+data/processed/flights_clean.parquet
