@@ -2,7 +2,7 @@
 
 Ranges and missing shares are computed here. Definitions come from the
 publisher's dictionary (data/raw/readme.html). Where it is silent the definition
-is UNDOCUMENTED and the label is left for the analyst. Changes no data.
+is UNDOCUMENTED and the label is the analyst's. Changes no data.
 
 To keep labels you have written, put them in LABELS below; the script
 rewrites the whole codebook each time it runs.
@@ -20,7 +20,22 @@ import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / "data" / "processed"
-LABELS = {}  # for the analyst, e.g. {"share_late": "my label"}
+LABELS = {  # labels approved by the analyst on 2026-11-30 (suggested by the assistant)
+    "flight_date": "Flight date",
+    "flights_scheduled": "Scheduled departures",
+    "flights_cancelled": "Cancelled departures",
+    "flights_diverted": "Diverted departures",
+    "flights_with_result": "Departures with an arrival result",
+    "share_late": "Share of operated departures arriving 15+ minutes late",
+    "mean_delay": "Average arrival delay (minutes, early arrivals negative)",
+    "cancel_share": "Share of scheduled departures cancelled",
+    "bad_day": "Bad day (30% or more of operated departures late)",
+    "share_late_7d_lag2": "7-day average share late, ending 2 days before",
+    "share_late_lag2": "Share late, 2 days before",
+    "mean_delay_lag2": "Average arrival delay, 2 days before (minutes)",
+    "cancel_share_lag2": "Share of departures cancelled, 2 days before",
+    "year_month": "Year and month",
+}
 
 page = (ROOT / "data" / "raw" / "readme.html").read_text(encoding="utf-8", errors="replace")
 DICT = {a.strip(): re.sub(r"\s+", " ", html.unescape(b)).strip()
@@ -129,7 +144,7 @@ match = [n for n in c.columns if n not in FINAL] + [n for n in FINAL if n not in
 match2 = [n for n in f.schema_arrow.names if n not in FLIGHT] + [n for n in FLIGHT if n not in f.schema_arrow.names]
 if match or match2 or len(rows1) != len(c.columns) or len(rows2) != len(f.schema_arrow.names):
     sys.exit(f"STOP: codebook and file do not match: {match} {match2}")
-L = ["# Codebook", "", "Written by scripts/10_codebook.py. Ranges and missing shares are computed from the processed files. Publisher's definitions are from the dictionary in data/raw/readme.html. "
+L = ["# Codebook", "", "Written by scripts/10_codebook.py. Ranges and missing shares are computed from the processed files. Publisher's definitions are from the dictionary in data/raw/readme.html. Labels of UNDOCUMENTED variables and of flight_date were approved by the analyst on 2026-11-30. "
      "\"Stated limit\" is the limit the variable should keep to and where it comes from; \"none stated\" means no limit was found.", "",
      "## Analysis table: data/processed/airport_days.parquet (and .csv)", "",
      f"One row = one large airport on one day. {len(c):,} rows, {len(c.columns)} columns; {len(rows1)} rows in this codebook table.", "", *md(rows1),
