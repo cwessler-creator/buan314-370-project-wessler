@@ -1,0 +1,37 @@
+step,what,rows_before,rows_after,unit,counts_checked_against_plan
+0,Read the raw files (10 columns),29193782,29193782,flights,"rows read: 29,193,782"
+1,Rename all 10 columns,29193782,29193782,flights,columns renamed: 10
+2,"Set types, blanks kept",29193782,29193782,flights,"flight_date values: 29,193,782; arr_late15 non-blank values: 28,347,599; arr_late15 blanks (raw): 846,183; arr_late15 blanks (after): 846,183; arr_delay_min blanks (after): 846,183"
+3,Repeated flight identifiers: keep,29193782,29193782,flights,"rows involved, kept: 14; repeats beyond the first, kept: 7"
+4,Same flight at two scheduled times: keep,29193782,29193782,flights,"rows involved, kept: 8"
+5,"Cancelled and diverted blanks: keep row, leave missing",29193782,29193782,flights,"blanks kept: 845,614"
+6,"Operated flights with blank result: keep row, leave missing",29193782,29193782,flights,"blanks kept: 569; of these, arrival equals schedule: 548"
+7,Both cancelled and diverted: keep,29193782,29193782,flights,rows kept: 2
+8,Over 2 hours early: keep,29193782,29193782,flights,rows kept: 77
+9,Over 1 day late: keep,29193782,29193782,flights,rows kept: 882
+10,Delay disagrees with clock times: keep,29193782,29193782,flights,rows kept: 107
+11,Problems in left-out columns: no action,29193782,29193782,flights,
+12,Group into one row per airport per day,29193782,580726,"flights before, airport-days after","flights counted in the groups: 29,193,782; airport-days: 580,726"
+13,"Create share_late; keep days with no result, outcomes missing",580726,580726,airport-days,
+14,"Create mean_delay, early arrivals negative",580726,580726,airport-days,
+15,"Create bad_day, cutoff 0.30",580726,580726,airport-days,
+16,Create history measures ending 2 calendar days before; all 7 days required,580726,580726,airport-days,rows lost: 0
+17,Keep 2019 and June 2021-July 2022,580726,284910,airport-days,"flights left out: 12,902,584; flights kept: 16,291,198; airport-days kept: 284,910"
+18,Keep airports with 50 or more scheduled departures a day,284910,58534,airport-days,"airports kept: 74; airport-days kept: 58,534; flights kept: 13,779,246; flights left out: 2,511,952; step 5 in scope: cancelled or diverted blanks: 326,282; step 6 in scope: operated blanks: 1; step 8 in scope: 0; step 9 in scope: 376; step 10 in scope: 61; step 13 in scope: days with no result: 13; step 13 in scope: days with 1 to 9 results: 11; step 13 in scope: days with a target: 58,521; step 14 in scope: early arrivals kept negative: 8,291,152; step 15 in scope: bad days: 8,931; step 16 in scope: target but 7-day blank: 65; step 16 in scope: target but share lag blank: 11; step 16 in scope: target but delay lag blank: 11; step 16 in scope: target but cancel lag blank: 0; step 16 in scope: target but any history blank: 65"
+19,"Create year, month, day_of_week (Monday = 1)",58534,58534,airport-days,"rows given calendar values: 58,534"
+20,Add year_month,58534,58534,airport-days,"rows given year_month: 58,534"
+21,flights_scheduled counts every scheduled flight,58534,58534,airport-days,"rows given flights_scheduled: 58,534; cancelled or diverted flights included: 326,282"
+
+accounting,,count
+flights,Flights in the raw files,29193782
+flights,Removed at steps 1-11,0
+flights,"Removed at step 12 (grouped, none lost)",0
+flights,Removed at step 17,12902584
+flights,Removed at step 18,2511952
+flights,Removed at steps 13-16 and 19-21,0
+flights,Flights in the processed file,13779246
+airport-days,Airport-day rows after grouping,580726
+airport-days,Removed at step 17,295816
+airport-days,Removed at step 18,226376
+airport-days,Removed at steps 13-16 and 19-21,0
+airport-days,Rows in the processed file,58534
