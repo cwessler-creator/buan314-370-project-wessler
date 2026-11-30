@@ -2,7 +2,7 @@
 
 Pages read 2026-11-28. Text in double quotation marks is copied from the page named beside it. UNVERIFIED means no supporting sentence was found on the pages read. "Measured" means counted from the files, not stated by a publisher.
 
-The data have two publishers: BTS (the U.S. Bureau of Transportation Statistics) published the original table, and Rob Mulla re-uploaded a processed copy to Kaggle. The project uses the Kaggle copy.
+The data have two publishers: BTS (the U.S. Bureau of Transportation Statistics) published the original table, and Rob Mulla re-uploaded a processed copy to Kaggle. The project uses the Kaggle copy. The analyst rechecked the Kaggle page (K1) on 2026-11-30: license, DOI, citations, sources, coverage and background read the same as recorded here.
 
 ## Pages cited
 
@@ -34,7 +34,7 @@ The data have two publishers: BTS (the U.S. Bureau of Transportation Statistics)
 | Source and publisher: original table | Marketing Carrier On-Time Performance (Beginning January 2018), in the TranStats "On-Time" database | K1 and K6: "extracted from the Marketing Carrier On-Time Performance (Beginning January 2018) data table of the "On-Time" database from the TranStats data library." K1, Provenance, Sources gives the BTS download page for that table. |
 | Source and publisher: collector | Office of Airline Information, Bureau of Transportation Statistics | B1: "The data is collected by the Office of Airline Information, Bureau of Transportation Statistics (BTS)." |
 | Address and date | Page and file addresses are in the generated section below. Data files downloaded 2026-11-27 at 11:52 AM; readme.html 2026-11-28 15:51. | Date and time: data files as reported by the analyst on 2026-11-30; readme.html from the file's modified time. Not publisher statements. |
-| Version: Kaggle | Version 4, modified 2022-10-07, first published 2022-10-07 | K2: version "4", dateModified "2022-10-07T16:28:11.227", datePublished "2022-10-07T02:20:33.4005038" |
+| Version: Kaggle | Version 4, modified 2022-10-07, first published 2022-10-07; expected update frequency annually, last updated "4 years ago" | K2: version "4", dateModified "2022-10-07T16:28:11.227", datePublished "2022-10-07T02:20:33.4005038" |
 | Version: BTS release used | UNVERIFIED: no page read says which BTS release, or which download date, the uploader used | B3 shows only the current state of the BTS table: "Latest Available Data September, 2026" |
 | License: Kaggle copy | CC0: Public Domain | K2: license "CC0: Public Domain". C1: "You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission." |
 | License: original BTS table | UNVERIFIED: no terms of use for this table on B1-B4 | None found |
