@@ -1,0 +1,6 @@
+Airport-days used,Airport-days counted,Share of operated departures arriving 15+ minutes late (%): mean,Share of operated departures arriving 15+ minutes late (%): median,"Average arrival delay (minutes, early arrivals negative): mean","Average arrival delay (minutes, early arrivals negative): median",Fewer than 30 rows
+All airport-days with an outcome,58521,19.5595,16.9643,5.9078,2.9444,no
+Without days of 1 to 9 results,58510,19.5535,16.9621,5.8960,2.9438,no
+Without extreme share late,58138,19.1941,16.9014,5.4352,2.8700,no
+Without extreme average delay,57703,18.9780,16.8067,4.9663,2.7912,no
+Without any of the three,57619,18.9079,16.7857,4.9138,2.7765,no

@@ -1,0 +1,8 @@
+Day of Week,Airport-days counted,Bad day (30% or more of operated departures late): yes,Bad day (30% or more of operated departures late): no,Bad day (30% or more of operated departures late): percent yes,Fewer than 30 rows
+1 Monday,8286,1327,6959,16.0150,no
+2 Tuesday,8433,959,7474,11.3720,no
+3 Wednesday,8361,1035,7326,12.3789,no
+4 Thursday,8360,1504,6856,17.9904,no
+5 Friday,8362,1501,6861,17.9503,no
+6 Saturday,8358,1172,7186,14.0225,no
+7 Sunday,8361,1433,6928,17.1391,no

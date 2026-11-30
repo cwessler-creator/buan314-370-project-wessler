@@ -1,0 +1,12 @@
+Statistic,Value,Count behind it
+Rows in the table,58534.0000,58534
+Missing,13.0000,58534
+Mean,19.5595,58521
+Median,16.9643,58521
+Standard deviation,11.7186,58521
+First quartile,11.4286,58521
+Third quartile,24.7807,58521
+Minimum,0.0000,58521
+Maximum,100.0000,58521
+Percent of airport-days at 0%,0.1282,75 of 58521
+Percent of airport-days at 100%,0.0085,5 of 58521

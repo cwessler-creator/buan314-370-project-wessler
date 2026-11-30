@@ -1,0 +1,11 @@
+Variable,Share of operated departures arriving 15+ minutes late,"Average arrival delay (minutes, early arrivals negative)",Bad day (30% or more of operated departures late),Scheduled departures,"7-day average share late, ending 2 days before","Share late, 2 days before","Average arrival delay, 2 days before (minutes)","Share of departures cancelled, 2 days before",Day of Week,Month
+Share of operated departures arriving 15+ minutes late,58521,58521,58521,58521,58456,58510,58510,58521,58521,58521
+"Average arrival delay (minutes, early arrivals negative)",58521,58521,58521,58521,58456,58510,58510,58521,58521,58521
+Bad day (30% or more of operated departures late),58521,58521,58521,58521,58456,58510,58510,58521,58521,58521
+Scheduled departures,58521,58521,58521,58534,58467,58521,58521,58534,58534,58534
+"7-day average share late, ending 2 days before",58456,58456,58456,58467,58467,58467,58467,58467,58467,58467
+"Share late, 2 days before",58510,58510,58510,58521,58467,58521,58521,58521,58521,58521
+"Average arrival delay, 2 days before (minutes)",58510,58510,58510,58521,58467,58521,58521,58521,58521,58521
+"Share of departures cancelled, 2 days before",58521,58521,58521,58534,58467,58521,58521,58534,58534,58534
+Day of Week,58521,58521,58521,58534,58467,58521,58521,58534,58534,58534
+Month,58521,58521,58521,58534,58467,58521,58521,58534,58534,58534

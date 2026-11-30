@@ -1,0 +1,11 @@
+Share of operated departures arriving 15+ minutes late (%) band,Airport-days counted,"Average arrival delay (minutes, early arrivals negative): mean","Average arrival delay (minutes, early arrivals negative): median",Fewer than 30 rows
+0 to under 10,10804,-6.5511,-6.4798,no
+10 to under 20,24960,1.0391,0.5768,no
+20 to under 30,13826,10.1719,9.0274,no
+30 to under 40,5352,19.7278,17.9919,no
+40 to under 50,2098,31.2191,29.0668,no
+50 to under 60,871,42.4363,39.4744,no
+60 to under 70,375,56.2391,52.6876,no
+70 to under 80,133,74.9513,69.2489,no
+80 to under 90,74,99.0353,89.8950,no
+90 to 100,28,125.2431,125.7977,YES

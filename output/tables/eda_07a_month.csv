@@ -1,0 +1,13 @@
+Month,Rows in the table,Share of operated departures arriving 15+ minutes late (%): airport-days counted,Share of operated departures arriving 15+ minutes late (%): mean,Share of operated departures arriving 15+ minutes late (%): median,Share of operated departures arriving 15+ minutes late (%): first quartile,Share of operated departures arriving 15+ minutes late (%): third quartile,"Average arrival delay (minutes, early arrivals negative): airport-days counted","Average arrival delay (minutes, early arrivals negative): mean","Average arrival delay (minutes, early arrivals negative): median","Average arrival delay (minutes, early arrivals negative): first quartile","Average arrival delay (minutes, early arrivals negative): third quartile",Fewer than 30 rows
+1,4588,4585,19.0850,14.8936,9.5000,24.1379,4585,4.5990,0.3758,-5.4429,9.3769,no
+2,4144,4143,20.9471,17.6471,11.2109,26.4169,4143,6.6699,3.3669,-3.4174,11.6004,no
+3,4588,4588,18.8782,15.8730,10.6650,23.7955,4588,4.8297,1.7627,-3.1922,9.1178,no
+4,4440,4440,19.7892,16.6667,11.6987,24.5391,4440,6.4219,2.7308,-2.1441,10.3648,no
+5,4588,4588,19.8888,17.8368,12.8571,24.5651,4588,6.6451,4.0826,-0.8673,10.9010,no
+6,6660,6660,23.4938,21.7391,15.9574,28.7500,6660,10.5654,7.8456,2.0819,15.3685,no
+7,6882,6881,22.2074,20.2381,14.7059,27.6596,6881,9.4060,6.4130,0.7933,14.5413,no
+8,4588,4585,21.0095,18.8406,13.3333,26.4336,4585,8.0722,5.2603,-0.5728,13.2222,no
+9,4440,4435,13.3949,11.8421,8.2192,16.3492,4435,-0.0927,-2.0282,-5.9444,3.0109,no
+10,4588,4588,16.9382,14.3843,9.8225,20.9744,4588,2.9797,0.5281,-4.0461,6.9366,no
+11,4440,4440,14.5317,12.7164,8.8608,18.0737,4440,0.2414,-1.2685,-5.3594,3.9290,no
+12,4588,4588,21.2248,18.2993,12.4415,26.9231,4588,6.4127,3.3423,-2.1227,11.5152,no

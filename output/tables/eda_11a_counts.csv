@@ -1,0 +1,5 @@
+Kind,Airport-days,Percent,Of rows
+Outcome missing,13,0.0222,58534
+1 to 9 flights with a result,11,0.0188,58534
+Share of operated departures arriving 15+ minutes late (%) extreme (over 64.84),383,0.6543,58534
+"Average arrival delay (minutes, early arrivals negative) extreme (under -42.40 or over 50.48)",818,1.3975,58534

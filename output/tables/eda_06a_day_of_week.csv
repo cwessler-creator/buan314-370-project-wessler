@@ -1,0 +1,8 @@
+Day of Week,Rows in the table,Share of operated departures arriving 15+ minutes late (%): airport-days counted,Share of operated departures arriving 15+ minutes late (%): mean,Share of operated departures arriving 15+ minutes late (%): median,Share of operated departures arriving 15+ minutes late (%): first quartile,Share of operated departures arriving 15+ minutes late (%): third quartile,"Average arrival delay (minutes, early arrivals negative): airport-days counted","Average arrival delay (minutes, early arrivals negative): mean","Average arrival delay (minutes, early arrivals negative): median","Average arrival delay (minutes, early arrivals negative): first quartile","Average arrival delay (minutes, early arrivals negative): third quartile",Fewer than 30 rows
+1 Monday,8288,8286,20.1812,17.4603,12.1517,25.4809,8286,6.9032,3.7095,-1.8957,11.9167,no
+2 Tuesday,8436,8433,17.3695,14.5756,9.8361,22.0721,8433,3.3658,0.7105,-4.2827,7.9568,no
+3 Wednesday,8362,8361,17.8258,15.3061,10.0478,22.5000,8361,3.9212,1.2609,-3.8393,8.2704,no
+4 Thursday,8362,8360,21.0962,18.3961,12.7467,26.2785,8360,7.7823,4.3204,-1.1773,12.3891,no
+5 Friday,8362,8362,21.4657,19.0093,13.6944,26.5625,8362,7.6698,4.9397,-0.3600,12.0897,no
+6 Saturday,8362,8358,18.3621,15.6155,10.0000,23.6111,8358,4.8398,1.6419,-4.2258,9.9128,no
+7 Sunday,8362,8361,20.6401,18.1818,12.3377,25.9574,8361,6.9031,4.1207,-1.6594,11.8940,no
