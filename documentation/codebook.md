@@ -1,43 +1,56 @@
 # Codebook
 
-One row per variable in the processed data. To be completed in Part 5 (Prompt 5.4).
+Written by scripts/10_codebook.py. Ranges and missing shares are computed from the processed files. Publisher's definitions are from the dictionary in data/raw/readme.html. "Stated limit" is the limit the variable should keep to and where it comes from; "none stated" means no limit was found.
 
-| Name | Label | Type | Units | Allowed values | Missing | From (raw columns) | Transformation | Notes |
-|---|---|---|---|---|---|---|---|---|
-| flight_date | Flight Date | date | day | 2018-01-01 to 2022-07-31 (observed) | 0 | FlightDate | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Flight Date (yyyymmdd)"; stored as a date in the files |
-| origin | Origin Airport | category | none | 388 airport codes (observed) | 0 | Origin | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Origin Airport" |
-| dest | Destination Airport | category | none | 388 airport codes (observed) | 0 | Dest | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Destination Airport" |
-| airline_code | Unique Carrier Code | category | none | 28 codes (observed) | 0 | Operating_Airline | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years." |
-| flight_number | Flight Number | text | none | 1 to 9888 (observed) | 0 | Flight_Number_Operating_Airline | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Flight Number" |
-| sched_dep_hhmm | CRS Departure Time | whole number | local time, hhmm | 1 to 2359 (observed) | 0 | CRSDepTime | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "CRS Departure Time (local time: hhmm)". CRS: Computer Reservation System (BTS glossary) |
-| arr_delay_min | Arrival delay | decimal | minutes | -1290 to 7232 (observed) | 846,183 | ArrDelay | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Difference in minutes between scheduled and actual arrival time. Early arrivals show negative numbers." Known only after the flight; never a same-day predictor |
-| arr_late15 | Arrival Delay Indicator | whole number (0/1) | none | 0, 1 (observed) | 846,183 | ArrDel15 | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Arrival Delay Indicator, 15 Minutes or More (1=Yes)". Known only after the flight; never a same-day predictor |
-| cancelled | Cancelled Flight Indicator | true/false | none | True, False (observed) | 0 | Cancelled | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Cancelled Flight Indicator (1=Yes)"; stored as True/False in the files. Known only by the day; never a same-day predictor |
-| diverted | Diverted Flight Indicator | true/false | none | True, False (observed) | 0 | Diverted | Renamed and typed by scripts/06_rename_and_types.py; values unchanged | Dictionary: "Diverted Flight Indicator (1=Yes)"; stored as True/False in the files. Known only after the flight; never a same-day predictor |
+## Analysis table: data/processed/airport_days.parquet (and .csv)
 
-The 10 rows above describe data/processed/flights_clean.parquet (one row = one flight, 29,193,782 rows). Before renaming, data/processed/flights_all_years.parquet has the same rows under the source names in the "From" column. Definitions are from data/raw/readme.html. Missing counts are blanks left as found.
+One row = one large airport on one day. 58,534 rows, 18 columns; 18 rows in this codebook table.
 
-## Airport-day table
+| Name | Label | Type | Units | Allowed values or range (observed) | Missing (count) | Missing (%) | From (raw columns) | Transformation | Publisher's definition and where | Stated limit (where it comes from) | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| origin | Origin Airport | text | none | 74 values, ABQ to TYS | 0 | 0.00 | Origin | None | "Origin Airport" (data/raw/readme.html, Origin) | none stated | Identifies the row together with flight_date |
+| flight_date | Flight Date (yyyymmdd) | date | day | 2019-01-01 to 2022-07-31 | 0 | 0.00 | FlightDate | Stored as a date | "Flight Date (yyyymmdd)" (data/raw/readme.html, FlightDate) | 2019-01-01 to 2019-12-31 and 2021-06-01 to 2022-07-31 (cleaning plan step 17) | Identifies the row together with origin |
+| flights_scheduled | (left for the analyst) | whole number | flights | 23 to 1268 | 0 | 0.00 | Origin, FlightDate | Count of flight rows for the airport and day, cancelled and diverted included | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: Origin: "Origin Airport"; FlightDate: "Flight Date (yyyymmdd)" | 1 or more (a count of rows) | Predictor. Counted from reports filed after the day; a stand-in for the schedule known the day before |
+| flights_cancelled | (left for the analyst) | whole number | flights | 0 to 716 | 0 | 0.00 | Cancelled | Count of rows where Cancelled is true | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: Cancelled: "Cancelled Flight Indicator (1=Yes)" | 0 or more (a count) | Same-day outcome; never a predictor |
+| flights_diverted | (left for the analyst) | whole number | flights | 0 to 18 | 0 | 0.00 | Diverted | Count of rows where Diverted is true | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: Diverted: "Diverted Flight Indicator (1=Yes)" | 0 or more (a count) | Same-day outcome; never a predictor |
+| flights_with_result | (left for the analyst) | whole number | flights | 0 to 1228 | 0 | 0.00 | ArrDel15 | Count of rows with a non-blank ArrDel15 | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: ArrDel15: "Arrival Delay Indicator, 15 Minutes or More (1=Yes)" | 0 or more (a count) | Denominator of share_late and mean_delay. Same-day outcome; never a predictor |
+| share_late | (left for the analyst) | decimal | proportion (times 100 for %) | 0 to 1 | 13 | 0.02 | ArrDel15 | Mean of the non-blank ArrDel15 values for the airport and day | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: ArrDel15: "Arrival Delay Indicator, 15 Minutes or More (1=Yes)" | 0 to 1 (a proportion) | Regression target. Cancelled and diverted flights have no arrival result |
+| mean_delay | (left for the analyst) | decimal | minutes | -25.75 to 290.909 | 13 | 0.02 | ArrDelay | Mean of the non-blank ArrDelay values for the airport and day; early arrivals negative | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: ArrDelay: "Difference in minutes between scheduled and actual arrival time. Early arrivals show negative numbers." | none stated | Outcome; never a predictor on the same day |
+| cancel_share | (left for the analyst) | decimal | proportion (times 100 for %) | 0 to 1 | 0 | 0.00 | Cancelled | flights_cancelled divided by flights_scheduled | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: Cancelled: "Cancelled Flight Indicator (1=Yes)" | 0 to 1 (a proportion) | Same-day outcome; never a predictor |
+| bad_day | (left for the analyst) | whole number (0/1) | none | 0 to 1 | 13 | 0.02 | ArrDel15 | 1 if share_late is 0.30 or more, else 0; missing where share_late is missing | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: ArrDel15: "Arrival Delay Indicator, 15 Minutes or More (1=Yes)" | 0 or 1 (by construction) | Classification target. The reason for 0.30 is in documentation/wrangling_log.md |
+| share_late_7d_lag2 | (left for the analyst) | decimal | proportion (times 100 for %) | 0.0391092 to 0.710815 | 67 | 0.11 | ArrDel15 | Mean of the 7 daily share_late values from 8 to 2 calendar days before; missing unless all 7 are present | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: ArrDel15: "Arrival Delay Indicator, 15 Minutes or More (1=Yes)" | 0 to 1 (a mean of proportions) | Predictor. Nothing from the same day or the day before is used |
+| share_late_lag2 | (left for the analyst) | decimal | proportion (times 100 for %) | 0 to 1 | 13 | 0.02 | ArrDel15 | share_late 2 calendar days before | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: ArrDel15: "Arrival Delay Indicator, 15 Minutes or More (1=Yes)" | 0 to 1 (a proportion) | Predictor |
+| mean_delay_lag2 | (left for the analyst) | decimal | minutes | -25.75 to 290.909 | 13 | 0.02 | ArrDelay | mean_delay 2 calendar days before | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: ArrDelay: "Difference in minutes between scheduled and actual arrival time. Early arrivals show negative numbers." | none stated | Predictor |
+| cancel_share_lag2 | (left for the analyst) | decimal | proportion (times 100 for %) | 0 to 1 | 0 | 0.00 | Cancelled | cancel_share 2 calendar days before | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: Cancelled: "Cancelled Flight Indicator (1=Yes)" | 0 to 1 (a proportion) | Predictor |
+| year | Year | whole number | year | 2019 to 2022 | 0 | 0.00 | FlightDate | Taken from flight_date | "Year" (data/raw/readme.html, Year) | 2019, 2021 or 2022 (cleaning plan step 17) | Same value as the source's Year (audit: 0 disagreements) |
+| month | Month | whole number | none | 1 to 12 | 0 | 0.00 | FlightDate | Taken from flight_date | "Month" (data/raw/readme.html, Month) | 1 to 12 (calendar) | June and July occur in three years, the other months in two |
+| day_of_week | Day of Week | whole number | none | 1 to 7 | 0 | 0.00 | FlightDate | Taken from flight_date, Monday = 1 to Sunday = 7 | "Day of Week" (data/raw/readme.html, DayOfWeek) | 1 to 7 (calendar) | readme.html gives no coding; the coding is in BTS Technical Directive 27 (documentation/data_provenance.md, B5) |
+| year_month | (left for the analyst) | text | none | 26 values, 2019-01 to 2022-07 | 0 | 0.00 | FlightDate | Year and month of flight_date as YYYY-MM | UNDOCUMENTED: readme.html has no entry for this variable. It defines the raw columns used: FlightDate: "Flight Date (yyyymmdd)" | 2019-01 to 2019-12 and 2021-06 to 2022-07 | Keeps a month from mixing different years |
 
-data/processed/airport_days.parquet (and .csv): one row = one large airport on one day, 58,534 rows. Built by scripts/07_build_airport_days.py and scripts/08_scope_and_calendar.py. Definitions of these created variables are the project's own. Allowed values are as observed.
+## Flight table: data/processed/flights_clean.parquet (not on GitHub: over 50 MB)
 
-| Name | Label | Type | Units | Allowed values | Missing | From (raw columns) | Transformation | Notes |
-|---|---|---|---|---|---|---|---|---|
-| origin | Airport (origin) | text | none | 74 codes | 0 | Origin | None | Identifies the row with `flight_date` |
-| flight_date | Day | date | day | 2019-01-01 to 2019-12-31; 2021-06-01 to 2022-07-31 | 0 | FlightDate | None |  |
-| flights_scheduled | Flights scheduled that day | whole number | flights | 23 to 1268 | 0 | Origin, FlightDate | Count of rows, cancelled and diverted included | Predictor. Counted from reports filed afterward; a stand-in for the schedule known the day before |
-| flights_cancelled | Cancelled flights | whole number | flights | 0 to 716 | 0 | Cancelled | Count of true | Same-day outcome; not a predictor |
-| flights_diverted | Diverted flights | whole number | flights | 0 to 18 | 0 | Diverted | Count of true | Same-day outcome; not a predictor |
-| flights_with_result | Flights with an arrival result | whole number | flights | 0 to 1228 | 0 | ArrDel15 | Count of non-blank | Denominator of `share_late`. Same-day outcome; not a predictor |
-| share_late | Share of operated departures arriving 15+ minutes late | decimal | proportion (0 to 1; times 100 for %) | 0 to 1 | 13 | ArrDel15 | Mean of non-blank values | Regression target. Cancelled and diverted flights have no result |
-| mean_delay | Average arrival delay | decimal | minutes | -25.75 to 290.91 | 13 | ArrDelay | Mean of non-blank values, early arrivals negative | Outcome; not a predictor |
-| cancel_share | Share of scheduled flights cancelled | decimal | proportion (0 to 1) | 0 to 1 | 0 | Cancelled | flights_cancelled / flights_scheduled | Same-day outcome; not a predictor |
-| bad_day | Bad day | whole number (0/1) | none | 0, 1 | 13 | ArrDel15 | 1 if share_late >= 0.30, else 0; missing if share_late is missing | Classification target |
-| share_late_7d_lag2 | 7-day average share late, ending 2 days before | decimal | proportion (0 to 1) | 0.039 to 0.711 | 67 | ArrDel15 | Mean of the 7 daily shares from 8 to 2 calendar days before; missing unless all 7 are present | Predictor. 65 of the 67 blanks have a target |
-| share_late_lag2 | Share late 2 days before | decimal | proportion (0 to 1) | 0 to 1 | 13 | ArrDel15 | share_late 2 calendar days before | Predictor |
-| mean_delay_lag2 | Average delay 2 days before | decimal | minutes | -25.75 to 290.91 | 13 | ArrDelay | mean_delay 2 calendar days before | Predictor |
-| cancel_share_lag2 | Cancellation share 2 days before | decimal | proportion (0 to 1) | 0 to 1 | 0 | Cancelled | cancel_share 2 calendar days before | Predictor |
-| year | Year | whole number | year | 2019, 2021, 2022 | 0 | FlightDate | From flight_date |  |
-| month | Month | whole number | none | 1 to 12 | 0 | FlightDate | From flight_date | June and July occur in three years, the others in two |
-| day_of_week | Day of week | whole number | none | 1 to 7 | 0 | FlightDate | From flight_date, Monday = 1 | Same coding as the source |
-| year_month | Year and month | text | none | 26 values, 2019-01 to 2022-07 | 0 | FlightDate | From flight_date |  |
+One row = one flight. 29,193,782 rows, 10 columns; 10 rows in this codebook table. data/processed/flights_all_years.parquet holds the same rows under the source names shown in the "From" column, and airport_days_all.parquet is the analysis table before the scope filters.
+
+| Name | Label | Type | Units | Allowed values or range (observed) | Missing (count) | Missing (%) | From (raw columns) | Transformation | Publisher's definition and where | Stated limit (where it comes from) | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| flight_date | Flight Date (yyyymmdd) | date | day | 2018-01-01 to 2022-07-31 | 0 | 0.00 | FlightDate | Renamed and typed; values unchanged | "Flight Date (yyyymmdd)" (data/raw/readme.html, FlightDate) | 2018-01-01 or later (BTS table begins January 2018) |  |
+| origin | Origin Airport | category | none | 388 values, ABE to YUM | 0 | 0.00 | Origin | Renamed and typed; values unchanged | "Origin Airport" (data/raw/readme.html, Origin) | none stated |  |
+| dest | Destination Airport | category | none | 388 values, ABE to YUM | 0 | 0.00 | Dest | Renamed and typed; values unchanged | "Destination Airport" (data/raw/readme.html, Dest) | none stated |  |
+| airline_code | Unique Carrier Code | category | none | 28 values, 9E to ZW | 0 | 0.00 | Operating_Airline | Renamed and typed; values unchanged | "Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years." (data/raw/readme.html, Operating_Airline) | none stated |  |
+| flight_number | Flight Number | text | none | 1 to 9888 (7,411 values) | 0 | 0.00 | Flight_Number_Operating_Airline | Renamed and typed; values unchanged | "Flight Number" (data/raw/readme.html, Flight_Number_Operating_Airline) | none stated | Range shown is of the number |
+| sched_dep_hhmm | CRS Departure Time (local time: hhmm) | whole number | local time, hhmm | 1 to 2359 | 0 | 0.00 | CRSDepTime | Renamed and typed; values unchanged | "CRS Departure Time (local time: hhmm)" (data/raw/readme.html, CRSDepTime) | a valid hhmm time, 0000 to 2400 (readme.html says hhmm) | Not minutes; do not subtract |
+| arr_delay_min | Difference in minutes between scheduled and actual arrival time | decimal | minutes | -1290 to 7232 | 846,183 | 2.90 | ArrDelay | Renamed and typed; values unchanged | "Difference in minutes between scheduled and actual arrival time. Early arrivals show negative numbers." (data/raw/readme.html, ArrDelay) | none stated | Known only after the flight |
+| arr_late15 | Arrival Delay Indicator, 15 Minutes or More (1=Yes) | whole number (0/1) | none | 0 to 1 | 846,183 | 2.90 | ArrDel15 | Renamed and typed; values unchanged | "Arrival Delay Indicator, 15 Minutes or More (1=Yes)" (data/raw/readme.html, ArrDel15) | 0 or 1 (readme.html says 1=Yes) | Known only after the flight |
+| cancelled | Cancelled Flight Indicator (1=Yes) | true/false | none | False, True | 0 | 0.00 | Cancelled | Renamed and typed; values unchanged | "Cancelled Flight Indicator (1=Yes)" (data/raw/readme.html, Cancelled) | true or false | readme.html says 1=Yes; stored as true/false |
+| diverted | Diverted Flight Indicator (1=Yes) | true/false | none | False, True | 0 | 0.00 | Diverted | Renamed and typed; values unchanged | "Diverted Flight Indicator (1=Yes)" (data/raw/readme.html, Diverted) | true or false | readme.html says 1=Yes; stored as true/false |
+
+## Values outside their stated limit
+
+None: no variable has an observed value outside its stated limit.
+
+Relations between columns, number of rows that break each:
+
+- flights_cancelled + flights_diverted + flights_with_result is more than flights_scheduled: 0
+- share_late is missing but flights_with_result is above 0, or the reverse: 0
+- bad_day disagrees with share_late >= 0.30: 0
+- origin and flight_date repeat: 0
