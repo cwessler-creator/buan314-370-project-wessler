@@ -82,13 +82,21 @@ HEAD = ["Name", "Label", "Type", "Units", "Allowed values or range (observed)", 
         "Publisher's definition and where", "Stated limit (where it comes from)", "Notes"]
 
 
+def full(v):
+    """The number in full, with no rounding."""
+    v = float(v)
+    return str(int(v)) if v.is_integer() else repr(v)
+
+
 def observed(s):
     x = s.dropna()
     if name_is_number(x):
-        return f"{float(x.astype(float).min()):g} to {float(x.astype(float).max()):g}"
+        return f"{full(x.astype(float).min())} to {full(x.astype(float).max())}"
     v = x.unique()
     if str(x.dtype) in ("bool", "boolean"):
         return ", ".join(str(i) for i in sorted(v))
+    if len(v) <= 100:
+        return f"{len(v)} values: " + ", ".join(sorted(map(str, v)))
     return f"{len(v)} values, {min(map(str, v))} to {max(map(str, v))}"
 
 
