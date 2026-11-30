@@ -1,8 +1,8 @@
 """Step 11: validate the analysis table. ONLY CHECKS; changes and saves nothing.
 
 Runs every test, prints PASS or FAIL beside each, then stops with a message
-(exit code 1) if any is false. Limits are read from documentation/codebook.md
-and documentation/wrangling_log.md exactly as written there, with no tolerance.
+(exit code 1) if any is false. Limits (the observed ranges and the stated
+limits) are read from documentation/codebook.md and documentation/wrangling_log.md exactly as written there, with no tolerance.
 
 Run: python3 scripts/11_validate.py [another parquet file, to test the tests]
 """
@@ -107,6 +107,37 @@ flights = int(c.flights_scheduled.sum()) if "flights_scheduled" in c else -1
 test(f"{n}. Raw flights minus flights left out in the log equal flights in the file", len(left) == 2 and raw_rows - sum(left) == flights,
      f"{raw_rows:,} - {' - '.join(f'{x:,}' for x in left)} = {raw_rows - sum(left):,}; file has {flights:,}")
 n += 1
+
+# ---- codebook: the "Stated limit" column (added 2026-11-30) ------------------
+def outside_stated(s, limit):
+    """Values of s that break the limit; None if the limit is written in a way this script cannot read."""
+    if pd.api.types.is_datetime64_any_dtype(s) or re.match(r"\d{4}-\d{2}", limit):
+        spans = re.findall(r"(\d{4}-\d{2}(?:-\d{2})?) to (\d{4}-\d{2}(?:-\d{2})?)", limit)
+        if not spans:
+            return None
+        ok = pd.Series(False, index=s.index)
+        for lo, hi in spans:
+            ok |= s.between(pd.Timestamp(lo), pd.Timestamp(hi)) if pd.api.types.is_datetime64_any_dtype(s) else s.between(lo, hi)
+        return s[~ok]
+    x = s.astype(float)
+    if m := re.fullmatch(r"(-?[\d.]+) to (-?[\d.]+)", limit):
+        return s[~x.between(float(m[1]), float(m[2]))]
+    if m := re.fullmatch(r"(-?[\d.]+) or more", limit):
+        return s[x < float(m[1])]
+    if re.fullmatch(r"[\d.]+(, [\d.]+)* or [\d.]+", limit):
+        return s[~x.isin([float(v) for v in re.findall(r"[\d.]+", limit)])]
+    return None
+
+
+for name, r in book_rows.items():
+    stated = r[col["Stated limit (where it comes from)"]]
+    limit = re.sub(r"\s*\([^)]*\)\s*$", "", stated)
+    if name not in c.columns or limit == "none stated":
+        continue
+    out = outside_stated(c[name].dropna(), limit)
+    test(f"{n}. {name} keeps to its stated limit: {limit}", out is not None and len(out) == 0,
+         "the limit could not be read" if out is None else f"{len(out):,} values outside {sorted(set(map(str, out)))[:3] or ''}".strip())
+    n += 1
 
 width = max(len(r[0]) for r in results)
 for name, ok, detail in results:
