@@ -4,7 +4,7 @@ Caden Wessler, BUAN 314 Final Project. Parts 1 and 2, completed 2026-11-27.
 
 ## Problem statements
 
-> **STATUS.** Descriptive: the statement is my own wording (2026-11-29) with three edits suggested by the assistant and accepted by me; Prompt 1.4 still has to be run on it. Predictive and prescriptive: the statements are my own wording (2026-11-30), with the prescriptive crew-effect edits suggested by the assistant and accepted by me; Prompt 1.4 still has to be run on them.
+> **STATUS.** Descriptive: the statement is my own wording (2026-11-29) with three edits suggested by the assistant and accepted by me. Predictive and prescriptive: the statements are my own wording (2026-11-30), with the prescriptive crew-effect edits suggested by the assistant and accepted by me. Prompt 1.4 was run on all three on 2026-11-30; its findings are not yet resolved (see the prompt log).
 
 | Version | Decision-maker | Decision or need | Outcome measure (units) | Scope (one row, population, place, period) | Value | Statement |
 |---|---|---|---|---|---|---|
