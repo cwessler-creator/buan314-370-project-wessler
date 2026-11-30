@@ -1,0 +1,6 @@
+Comparison,Airports,"Airport-days, first side","Airport-days, second side",Correlation of means,Correlation of ranks,Airports in the 10 highest of both,Airports higher on the second side,"Mean change, second minus first (points)"
+2019: alternate dates against the others,74,13541,13464,0.9807,0.9778,9,42,0.0314
+June 2021-July 2022: alternate dates against the others,74,15757,15759,0.9830,0.9629,9,33,-0.2332
+2019: odd-numbered months against even-numbered months,74,13611,13394,0.9329,0.9348,9,73,2.8445
+June 2021-July 2022: odd-numbered months against even-numbered months,74,15906,15610,0.9042,0.8464,9,63,2.0383
+2019 against June 2021-July 2022 (table 10),74,27005,31516,0.5700,0.6023,4,54,2.3548

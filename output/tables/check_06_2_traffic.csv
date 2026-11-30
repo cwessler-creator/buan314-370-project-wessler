@@ -1,0 +1,22 @@
+Third of the airport's own days,Day of Week,Airport-days counted,Share late (%): mean,Average arrival delay (minutes): mean,Fewer than 30 rows
+1 Fewest flights,1 Monday,1293,18.4436,4.7989,no
+1 Fewest flights,2 Tuesday,3667,16.3089,2.2439,no
+1 Fewest flights,3 Wednesday,3118,17.4011,3.4151,no
+1 Fewest flights,4 Thursday,1357,19.5657,6.2935,no
+1 Fewest flights,5 Friday,1307,19.7064,5.1568,no
+1 Fewest flights,6 Saturday,6329,17.0091,3.3003,no
+1 Fewest flights,7 Sunday,2455,18.3990,4.1727,no
+2 Middle,1 Monday,3154,19.8260,6.5017,no
+2 Middle,2 Tuesday,2954,17.6326,3.5487,no
+2 Middle,3 Wednesday,3140,17.4112,3.3567,no
+2 Middle,4 Thursday,2939,20.6672,7.0682,no
+2 Middle,5 Friday,2964,20.9790,7.1195,no
+2 Middle,6 Saturday,1196,21.4089,8.1771,no
+2 Middle,7 Sunday,3112,20.5460,6.9025,no
+3 Most flights,1 Monday,3839,21.0582,7.9418,no
+3 Most flights,2 Tuesday,1812,19.0867,5.3380,no
+3 Most flights,3 Wednesday,2103,19.0747,5.5144,no
+3 Most flights,4 Thursday,4064,21.9174,8.7959,no
+3 Most flights,5 Friday,4091,22.3803,8.8714,no
+3 Most flights,6 Saturday,833,24.2677,11.7453,no
+3 Most flights,7 Sunday,2794,22.7141,9.3028,no

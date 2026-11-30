@@ -1,0 +1,29 @@
+Dates used,Dates,Airport-days counted,Share late (%): mean,Average arrival delay (minutes): mean,Fewer than 30 rows
+"July 2021, all dates",31,2294,24.0321,11.1246,no
+"July 2021, without its worst five dates",26,1924,22.4650,9.1344,no
+"2019-01, without its worst five dates",26,1924,16.9050,2.7924,no
+"2019-02, without its worst five dates",23,1702,20.4819,6.1497,no
+"2019-03, without its worst five dates",26,1924,14.6872,1.0552,no
+"2019-04, without its worst five dates",25,1850,15.0477,1.4825,no
+"2019-05, without its worst five dates",26,1924,17.4622,4.3002,no
+"2019-06, without its worst five dates",25,1850,22.0406,9.3777,no
+"2019-07, without its worst five dates",26,1923,18.1516,5.8859,no
+"2019-08, without its worst five dates",26,1924,18.1120,4.9234,no
+"2019-09, without its worst five dates",25,1846,11.9906,-1.7658,no
+"2019-10, without its worst five dates",26,1924,13.8676,-0.0066,no
+"2019-11, without its worst five dates",25,1850,12.1814,-2.0879,no
+"2019-12, without its worst five dates",26,1924,18.6225,3.8863,no
+"2021-06, without its worst five dates",25,1850,22.0257,8.6993,no
+"2021-07, without its worst five dates",26,1924,22.4650,9.1344,no
+"2021-08, without its worst five dates",26,1921,20.8933,7.5209,no
+"2021-09, without its worst five dates",25,1849,12.4947,-1.4000,no
+"2021-10, without its worst five dates",26,1924,16.2625,2.0378,no
+"2021-11, without its worst five dates",25,1850,14.0356,-0.3261,no
+"2021-12, without its worst five dates",26,1924,19.2805,3.9476,no
+"2022-01, without its worst five dates",26,1921,15.8202,0.7129,no
+"2022-02, without its worst five dates",23,1701,16.7224,2.5654,no
+"2022-03, without its worst five dates",26,1924,18.3778,3.6586,no
+"2022-04, without its worst five dates",25,1850,20.2535,6.2006,no
+"2022-05, without its worst five dates",26,1924,19.1818,5.4781,no
+"2022-06, without its worst five dates",25,1850,21.7589,8.3600,no
+"2022-07, without its worst five dates",26,1924,21.2079,7.0352,no

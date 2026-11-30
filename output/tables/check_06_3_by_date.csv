@@ -1,0 +1,8 @@
+Day of Week,Dates counted,Mean of date averages: Share late (%),Median of date averages: Share late (%),Standard deviation of date averages: Share late (%),Mean of date averages: Average arrival delay (minutes),Median of date averages: Average arrival delay (minutes),Standard deviation of date averages: Average arrival delay (minutes),Fewer than 30 rows
+1 Monday,112,20.1800,19.4932,6.8164,6.9025,6.0758,7.6186,no
+2 Tuesday,114,17.3676,16.5364,6.5878,3.3641,2.0720,7.0621,no
+3 Wednesday,113,17.8258,17.5619,6.5630,3.9216,2.8708,7.1808,no
+4 Thursday,113,21.0956,21.1140,6.4811,7.7824,6.6868,7.7554,no
+5 Friday,113,21.4657,20.7384,5.9204,7.6698,6.8730,6.5132,no
+6 Saturday,113,18.3601,17.3196,7.2940,4.8374,3.4200,8.4299,no
+7 Sunday,113,20.6399,20.3397,7.2756,6.9029,6.1018,7.7668,no

@@ -1,0 +1,4 @@
+Comparison,Airports,"Airport-days, first side","Airport-days, second side",Correlation of means,Correlation of ranks,Airports in the 10 highest of both,Airports higher on the second side,"Mean change, second minus first (points)"
+As in table 10 (all airport-days),74,27005,31516,0.5700,0.6023,4,54,2.3548
+Each of the 12 months counted equally,74,27005,31516,0.5671,0.5999,4,54,1.8376
+2019 against June 2021-May 2022 only (12 months),74,27005,27002,0.5526,0.5748,4,55,1.9258
