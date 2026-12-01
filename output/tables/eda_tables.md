@@ -1741,3 +1741,83 @@ File: eda_12b_counts.csv
 | Share of departures cancelled, 2 days before | 58521 | 58521 | 58521 | 58534 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 |
 | Day of Week | 58521 | 58521 | 58521 | 58534 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 |
 | Month | 58521 | 58521 | 58521 | 58534 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 |
+
+## 12c. Correlation matrix of all 15 numeric variables
+
+File: eda_12c_all_numeric_correlations.csv
+
+| Variable | Scheduled departures | Cancelled departures | Diverted departures | Departures with an arrival result | Share of operated departures arriving 15+ minutes late | Average arrival delay (minutes, early arrivals negative) | Share of scheduled departures cancelled | Bad day (30% or more of operated departures late) | 7-day average share late, ending 2 days before | Share late, 2 days before | Average arrival delay, 2 days before (minutes) | Share of departures cancelled, 2 days before | Year | Month | Day of Week |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Scheduled departures | 1.00 | 0.26 | 0.51 | 1.00 | 0.11 | 0.07 | -0.01 | 0.07 | 0.14 | 0.09 | 0.05 | -0.01 | -0.07 | 0.01 | -0.02 |
+| Cancelled departures | 0.26 | 1.00 | 0.19 | 0.19 | 0.38 | 0.43 | 0.69 | 0.27 | 0.16 | 0.11 | 0.09 | 0.13 | 0.03 | -0.10 | 0.01 |
+| Diverted departures | 0.51 | 0.19 | 1.00 | 0.50 | 0.20 | 0.17 | 0.04 | 0.14 | 0.13 | 0.08 | 0.06 | 0.00 | -0.05 | -0.02 | -0.00 |
+| Departures with an arrival result | 1.00 | 0.19 | 0.50 | 1.00 | 0.08 | 0.03 | -0.06 | 0.05 | 0.13 | 0.08 | 0.04 | -0.02 | -0.08 | 0.02 | -0.02 |
+| Share of operated departures arriving 15+ minutes late | 0.11 | 0.38 | 0.20 | 0.08 | 1.00 | 0.89 | 0.43 | 0.77 | 0.39 | 0.31 | 0.25 | 0.12 | 0.11 | -0.08 | 0.04 |
+| Average arrival delay (minutes, early arrivals negative) | 0.07 | 0.43 | 0.17 | 0.03 | 0.89 | 1.00 | 0.50 | 0.67 | 0.31 | 0.24 | 0.22 | 0.09 | 0.07 | -0.07 | 0.03 |
+| Share of scheduled departures cancelled | -0.01 | 0.69 | 0.04 | -0.06 | 0.43 | 0.50 | 1.00 | 0.33 | 0.16 | 0.12 | 0.10 | 0.23 | 0.09 | -0.15 | 0.02 |
+| Bad day (30% or more of operated departures late) | 0.07 | 0.27 | 0.14 | 0.05 | 0.77 | 0.67 | 0.33 | 1.00 | 0.30 | 0.24 | 0.19 | 0.10 | 0.08 | -0.06 | 0.03 |
+| 7-day average share late, ending 2 days before | 0.14 | 0.16 | 0.13 | 0.13 | 0.39 | 0.31 | 0.16 | 0.30 | 1.00 | 0.61 | 0.51 | 0.27 | 0.17 | -0.17 | 0.00 |
+| Share late, 2 days before | 0.09 | 0.11 | 0.08 | 0.08 | 0.31 | 0.24 | 0.12 | 0.24 | 0.61 | 1.00 | 0.89 | 0.43 | 0.11 | -0.09 | 0.05 |
+| Average arrival delay, 2 days before (minutes) | 0.05 | 0.09 | 0.06 | 0.04 | 0.25 | 0.22 | 0.10 | 0.19 | 0.51 | 0.89 | 1.00 | 0.50 | 0.08 | -0.07 | 0.04 |
+| Share of departures cancelled, 2 days before | -0.01 | 0.13 | 0.00 | -0.02 | 0.12 | 0.09 | 0.23 | 0.10 | 0.27 | 0.43 | 0.50 | 1.00 | 0.09 | -0.15 | -0.01 |
+| Year | -0.07 | 0.03 | -0.05 | -0.08 | 0.11 | 0.07 | 0.09 | 0.08 | 0.17 | 0.11 | 0.08 | 0.09 | 1.00 | -0.16 | 0.00 |
+| Month | 0.01 | -0.10 | -0.02 | 0.02 | -0.08 | -0.07 | -0.15 | -0.06 | -0.17 | -0.09 | -0.07 | -0.15 | -0.16 | 1.00 | -0.00 |
+| Day of Week | -0.02 | 0.01 | -0.00 | -0.02 | 0.04 | 0.03 | 0.02 | 0.03 | 0.00 | 0.05 | 0.04 | -0.01 | 0.00 | -0.00 | 1.00 |
+
+## 12d. Airport-days behind each correlation in 12c
+
+File: eda_12d_all_numeric_counts.csv
+
+| Variable | Scheduled departures | Cancelled departures | Diverted departures | Departures with an arrival result | Share of operated departures arriving 15+ minutes late | Average arrival delay (minutes, early arrivals negative) | Share of scheduled departures cancelled | Bad day (30% or more of operated departures late) | 7-day average share late, ending 2 days before | Share late, 2 days before | Average arrival delay, 2 days before (minutes) | Share of departures cancelled, 2 days before | Year | Month | Day of Week |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Scheduled departures | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+| Cancelled departures | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+| Diverted departures | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+| Departures with an arrival result | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+| Share of operated departures arriving 15+ minutes late | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58456 | 58510 | 58510 | 58521 | 58521 | 58521 | 58521 |
+| Average arrival delay (minutes, early arrivals negative) | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58456 | 58510 | 58510 | 58521 | 58521 | 58521 | 58521 |
+| Share of scheduled departures cancelled | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+| Bad day (30% or more of operated departures late) | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 | 58456 | 58510 | 58510 | 58521 | 58521 | 58521 | 58521 |
+| 7-day average share late, ending 2 days before | 58467 | 58467 | 58467 | 58467 | 58456 | 58456 | 58467 | 58456 | 58467 | 58467 | 58467 | 58467 | 58467 | 58467 | 58467 |
+| Share late, 2 days before | 58521 | 58521 | 58521 | 58521 | 58510 | 58510 | 58521 | 58510 | 58467 | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 |
+| Average arrival delay, 2 days before (minutes) | 58521 | 58521 | 58521 | 58521 | 58510 | 58510 | 58521 | 58510 | 58467 | 58521 | 58521 | 58521 | 58521 | 58521 | 58521 |
+| Share of departures cancelled, 2 days before | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+| Year | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+| Month | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+| Day of Week | 58534 | 58534 | 58534 | 58534 | 58521 | 58521 | 58534 | 58521 | 58467 | 58521 | 58521 | 58534 | 58534 | 58534 | 58534 |
+
+## 12e. Pairs with a correlation of 0.2 or more in absolute value, strongest first (29 of 105 pairs)
+
+File: eda_12e_pairs_02.csv
+
+| Variable | With | Correlation | Airport-days counted |
+|---|---|---|---|
+| Scheduled departures | Departures with an arrival result | 1.00 | 58534 |
+| Share late, 2 days before | Average arrival delay, 2 days before (minutes) | 0.89 | 58521 |
+| Share of operated departures arriving 15+ minutes late | Average arrival delay (minutes, early arrivals negative) | 0.89 | 58521 |
+| Share of operated departures arriving 15+ minutes late | Bad day (30% or more of operated departures late) | 0.77 | 58521 |
+| Cancelled departures | Share of scheduled departures cancelled | 0.69 | 58534 |
+| Average arrival delay (minutes, early arrivals negative) | Bad day (30% or more of operated departures late) | 0.67 | 58521 |
+| 7-day average share late, ending 2 days before | Share late, 2 days before | 0.61 | 58467 |
+| 7-day average share late, ending 2 days before | Average arrival delay, 2 days before (minutes) | 0.51 | 58467 |
+| Scheduled departures | Diverted departures | 0.51 | 58534 |
+| Average arrival delay, 2 days before (minutes) | Share of departures cancelled, 2 days before | 0.50 | 58521 |
+| Average arrival delay (minutes, early arrivals negative) | Share of scheduled departures cancelled | 0.50 | 58521 |
+| Diverted departures | Departures with an arrival result | 0.50 | 58534 |
+| Cancelled departures | Average arrival delay (minutes, early arrivals negative) | 0.43 | 58521 |
+| Share late, 2 days before | Share of departures cancelled, 2 days before | 0.43 | 58521 |
+| Share of operated departures arriving 15+ minutes late | Share of scheduled departures cancelled | 0.43 | 58521 |
+| Share of operated departures arriving 15+ minutes late | 7-day average share late, ending 2 days before | 0.39 | 58456 |
+| Cancelled departures | Share of operated departures arriving 15+ minutes late | 0.38 | 58521 |
+| Share of scheduled departures cancelled | Bad day (30% or more of operated departures late) | 0.33 | 58521 |
+| Share of operated departures arriving 15+ minutes late | Share late, 2 days before | 0.31 | 58510 |
+| Average arrival delay (minutes, early arrivals negative) | 7-day average share late, ending 2 days before | 0.31 | 58456 |
+| Bad day (30% or more of operated departures late) | 7-day average share late, ending 2 days before | 0.30 | 58456 |
+| Cancelled departures | Bad day (30% or more of operated departures late) | 0.27 | 58521 |
+| 7-day average share late, ending 2 days before | Share of departures cancelled, 2 days before | 0.27 | 58467 |
+| Scheduled departures | Cancelled departures | 0.26 | 58534 |
+| Share of operated departures arriving 15+ minutes late | Average arrival delay, 2 days before (minutes) | 0.25 | 58510 |
+| Average arrival delay (minutes, early arrivals negative) | Share late, 2 days before | 0.24 | 58510 |
+| Bad day (30% or more of operated departures late) | Share late, 2 days before | 0.24 | 58510 |
+| Share of scheduled departures cancelled | Share of departures cancelled, 2 days before | 0.23 | 58534 |
+| Average arrival delay (minutes, early arrivals negative) | Average arrival delay, 2 days before (minutes) | 0.22 | 58510 |

@@ -1,0 +1,5 @@
+Variable,With,Recorded in the project (2 decimals),Rebuilt from raw,Flights used,Source of the recorded value
+ArrDelay,ArrDelayMinutes,0.9800,0.9816,28347599,"prompt_log.md, Prompt 2.3"
+ArrDelay,ArrivalDelayGroups,0.7600,0.8563,28347599,"prompt_log.md, Prompt 2.3 (target not stated)"
+ArrDel15,ArrivalDelayGroups,0.7600,0.7616,28347599,"prompt_log.md, Prompt 2.3 (target not stated)"
+ArrDelay,DepDelay,0.9600,0.9625,28346524,"proposal.md, Prompt 2.4"

@@ -1,17 +1,23 @@
 """Step 12: summary tables for the 12 sub-questions in documentation/eda_plan.md.
 
-Numbers only: no interpretation, no charts, no changes to the data. Averages are
+Numbers and one heat map (12c): no interpretation, no changes to the data. Averages are
 over airport-days (each counts once). Percentages are the proportions in the
 data times 100. Groups with fewer than 30 rows are flagged. Labels come from the
 codebook. Writes output/tables/eda_01*.csv to eda_12*.csv and all of them in
-output/tables/eda_tables.md.
+output/tables/eda_tables.md, and the heat map in output/figures.
 
 Run: python3 scripts/12_eda_tables.py
 """
 import re
 from pathlib import Path
 
+import textwrap
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "tables"
@@ -173,6 +179,45 @@ for code, title, tab in (("12a_correlations", "12a. Correlation matrix", r), ("1
     tab = tab.copy()
     tab.index = tab.columns = [LABEL[v] for v in V]
     save(code, title, tab.rename_axis("Variable").reset_index(), None)
+
+# 12c-12e every numeric variable in the processed data (all rows; each pair uses the rows where both are present).
+# bad_day is the only two-category variable in the table; it is coded 1 = bad day, 0 = not (see the codebook).
+V2 = [v for v in pd.read_parquet(ROOT / "data" / "processed" / "airport_days.parquet").select_dtypes("number").columns]
+m2 = c[V2].astype(float)
+r2 = m2.corr()
+ok2 = m2.notna().astype(int)
+cnt2 = ok2.T @ ok2
+for code, title, tab in (("12c_all_numeric_correlations", f"12c. Correlation matrix of all {len(V2)} numeric variables", r2), ("12d_all_numeric_counts", "12d. Airport-days behind each correlation in 12c", cnt2)):
+    tab = tab.copy()
+    tab.index = tab.columns = [LABEL[v] for v in V2]
+    save(code, title, tab.rename_axis("Variable").reset_index(), None)
+pairs = [(LABEL[a], LABEL[b], r2.loc[a, b], int(cnt2.loc[a, b])) for i, a in enumerate(V2) for b in V2[i + 1:]]
+npairs = len(pairs)
+pairs = sorted((q for q in pairs if abs(q[2]) >= 0.2), key=lambda q: -abs(q[2]))
+save("12e_pairs_02", f"12e. Pairs with a correlation of 0.2 or more in absolute value, strongest first ({len(pairs)} of {npairs} pairs)", pd.DataFrame(pairs, columns=["Variable", "With", "Correlation", N]))
+cm = LinearSegmentedColormap.from_list("red_gray_blue", ["#b3261e", "#e58a84", "#f0efec", "#7fb0e8", "#1c5cab"])  # red = negative, gray = 0, blue = positive
+fig, ax = plt.subplots(figsize=(13.5, 12.5), facecolor="white")
+im = ax.imshow(r2.values, cmap=cm, vmin=-1, vmax=1)
+names = [textwrap.fill(LABEL[v], 30) for v in V2]
+ax.set_xticks(range(len(V2)), names, rotation=90, fontsize=9.5)
+ax.set_yticks(range(len(V2)), names, fontsize=9.5)
+ax.set_xticks([x - .5 for x in range(1, len(V2))], minor=True)
+ax.set_yticks([x - .5 for x in range(1, len(V2))], minor=True)
+ax.grid(which="minor", color="white", linewidth=2)
+ax.tick_params(which="both", length=0)
+ax.spines[:].set_visible(False)
+for i in range(len(V2)):
+    for j in range(len(V2)):
+        x = round(r2.values[i, j], 2) + 0.0
+        ax.text(j, i, f"{x:.2f}", ha="center", va="center", fontsize=9.5, color="white" if abs(x) > .7 else "#1a1a19")
+lo_n, hi_n = int(cnt2.values.min()), int(cnt2.values.max())
+ax.set_title(f"Correlation of the {len(V2)} numeric variables\n{len(c):,} airport-days; each pair uses the {lo_n:,} to {hi_n:,} rows where both variables are present", loc="left", fontsize=13, pad=14)
+cb = fig.colorbar(im, ax=ax, shrink=.5, pad=.02, ticks=[-1, -.5, 0, .5, 1])
+cb.set_label("Correlation (0 = gray)", fontsize=10)
+cb.outline.set_visible(False)
+for ext in ("png", "pdf"):
+    fig.savefig(ROOT / "output" / "figures" / f"eda_12c_correlation_heatmap.{ext}", dpi=200, bbox_inches="tight", metadata={"CreationDate": None} if ext == "pdf" else None)
+plt.close(fig)
 
 L = ["# Exploration tables", "", "Written by scripts/12_eda_tables.py from data/processed/airport_days.parquet. Numbers only. Averages are over airport-days.", ""]
 for code, title, df in made:

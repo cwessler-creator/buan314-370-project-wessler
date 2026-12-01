@@ -1,0 +1,30 @@
+Variable,With,Correlation,Airport-days counted
+Scheduled departures,Departures with an arrival result,0.9970,58534
+"Share late, 2 days before","Average arrival delay, 2 days before (minutes)",0.8858,58521
+Share of operated departures arriving 15+ minutes late,"Average arrival delay (minutes, early arrivals negative)",0.8858,58521
+Share of operated departures arriving 15+ minutes late,Bad day (30% or more of operated departures late),0.7719,58521
+Cancelled departures,Share of scheduled departures cancelled,0.6950,58534
+"Average arrival delay (minutes, early arrivals negative)",Bad day (30% or more of operated departures late),0.6708,58521
+"7-day average share late, ending 2 days before","Share late, 2 days before",0.6133,58467
+"7-day average share late, ending 2 days before","Average arrival delay, 2 days before (minutes)",0.5087,58467
+Scheduled departures,Diverted departures,0.5059,58534
+"Average arrival delay, 2 days before (minutes)","Share of departures cancelled, 2 days before",0.4974,58521
+"Average arrival delay (minutes, early arrivals negative)",Share of scheduled departures cancelled,0.4969,58521
+Diverted departures,Departures with an arrival result,0.4960,58534
+Cancelled departures,"Average arrival delay (minutes, early arrivals negative)",0.4334,58521
+"Share late, 2 days before","Share of departures cancelled, 2 days before",0.4325,58521
+Share of operated departures arriving 15+ minutes late,Share of scheduled departures cancelled,0.4323,58521
+Share of operated departures arriving 15+ minutes late,"7-day average share late, ending 2 days before",0.3934,58456
+Cancelled departures,Share of operated departures arriving 15+ minutes late,0.3757,58521
+Share of scheduled departures cancelled,Bad day (30% or more of operated departures late),0.3255,58521
+Share of operated departures arriving 15+ minutes late,"Share late, 2 days before",0.3088,58510
+"Average arrival delay (minutes, early arrivals negative)","7-day average share late, ending 2 days before",0.3076,58456
+Bad day (30% or more of operated departures late),"7-day average share late, ending 2 days before",0.3039,58456
+Cancelled departures,Bad day (30% or more of operated departures late),0.2748,58521
+"7-day average share late, ending 2 days before","Share of departures cancelled, 2 days before",0.2731,58467
+Scheduled departures,Cancelled departures,0.2634,58534
+Share of operated departures arriving 15+ minutes late,"Average arrival delay, 2 days before (minutes)",0.2525,58510
+"Average arrival delay (minutes, early arrivals negative)","Share late, 2 days before",0.2429,58510
+Bad day (30% or more of operated departures late),"Share late, 2 days before",0.2384,58510
+Share of scheduled departures cancelled,"Share of departures cancelled, 2 days before",0.2314,58534
+"Average arrival delay (minutes, early arrivals negative)","Average arrival delay, 2 days before (minutes)",0.2189,58510

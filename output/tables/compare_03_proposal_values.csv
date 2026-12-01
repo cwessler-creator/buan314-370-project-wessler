@@ -1,0 +1,7 @@
+Variable,With,Recorded in proposal.md before cleaning (2 decimals),Analysis table: r,Change,Airport-days counted
+share_late,share_late_7d_lag2,0.3900,0.3934,0.0034,58456
+share_late,share_late_lag2,0.3100,0.3088,-0.0012,58510
+share_late,mean_delay_lag2,0.2500,0.2525,0.0025,58510
+bad_day,share_late_7d_lag2,0.3000,0.3039,0.0039,58456
+bad_day,share_late_lag2,0.2400,0.2384,-0.0016,58510
+bad_day,mean_delay_lag2,0.1900,0.1942,0.0042,58510

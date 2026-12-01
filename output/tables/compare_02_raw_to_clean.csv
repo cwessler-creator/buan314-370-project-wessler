@@ -1,0 +1,14 @@
+Variable (raw / analysis table),With (raw / analysis table),Raw flights: r,Flights,After step 12: r,"Airport-days, step 12",After step 17: r,"Airport-days, step 17",Analysis table: r,Airport-days,"Change, raw to analysis table",Change at step 12,Change at step 17,Change at step 18,Changed by more than 0.05,Step with the largest change
+ArrDelay / mean_delay,ArrDel15 / share_late,0.5968,28347599,0.6081,577187,0.6033,283491,0.8858,58521,0.2891,0.0113,-0.0048,0.2825,YES,18 (large airports)
+ArrDelay / mean_delay,Year / year,-0.0040,28347599,-0.0157,577187,0.0101,283491,0.0747,58521,0.0787,-0.0116,0.0258,0.0646,YES,18 (large airports)
+ArrDelay / mean_delay,Month / month,0.0034,28347599,-0.0034,577187,-0.0229,283491,-0.0654,58521,-0.0688,-0.0068,-0.0195,-0.0426,YES,18 (large airports)
+ArrDelay / mean_delay,DayOfWeek / day_of_week,0.0048,28347599,0.0065,577187,0.0107,283491,0.0346,58521,0.0298,0.0017,0.0042,0.0239,no,
+ArrDel15 / share_late,Year / year,-0.0029,28347599,-0.0291,577187,0.0152,283491,0.1095,58521,0.1124,-0.0262,0.0443,0.0943,YES,18 (large airports)
+ArrDel15 / share_late,Month / month,-0.0020,28347599,-0.0140,577187,-0.0382,283491,-0.0751,58521,-0.0731,-0.0121,-0.0241,-0.0369,YES,18 (large airports)
+ArrDel15 / share_late,DayOfWeek / day_of_week,0.0065,28347599,0.0067,577187,0.0124,283491,0.0431,58521,0.0366,0.0002,0.0058,0.0306,no,
+Cancelled / cancel_share,Year / year,0.0254,29193782,0.0227,580726,0.0167,284910,0.0879,58534,0.0625,-0.0027,-0.0060,0.0712,YES,18 (large airports)
+Cancelled / cancel_share,Month / month,-0.0727,29193782,-0.1034,580726,-0.0822,284910,-0.1483,58534,-0.0756,-0.0307,0.0212,-0.0661,YES,18 (large airports)
+Cancelled / cancel_share,DayOfWeek / day_of_week,-0.0002,29193782,0.0008,580726,0.0100,284910,0.0199,58534,0.0201,0.0009,0.0093,0.0099,no,
+Year / year,Month / month,-0.2010,29193782,-0.1774,580726,-0.1577,284910,-0.1564,58534,0.0446,0.0236,0.0197,0.0013,no,
+Year / year,DayOfWeek / day_of_week,0.0147,29193782,0.0043,580726,0.0052,284910,0.0047,58534,-0.0100,-0.0105,0.0009,-0.0005,no,
+Month / month,DayOfWeek / day_of_week,0.0035,29193782,-0.0008,580726,-0.0014,284910,-0.0012,58534,-0.0048,-0.0044,-0.0006,0.0002,no,

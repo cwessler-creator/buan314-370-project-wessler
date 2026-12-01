@@ -55,7 +55,7 @@ FINAL = {
     "share_late": (None, "ArrDel15", "decimal", "proportion (times 100 for %)", "Mean of the non-blank ArrDel15 values for the airport and day", "Regression target. Cancelled and diverted flights have no arrival result", "0 to 1 (a proportion)", between(0, 1)),
     "mean_delay": (None, "ArrDelay", "decimal", "minutes", "Mean of the non-blank ArrDelay values for the airport and day; early arrivals negative", "Outcome; never a predictor on the same day", "none stated", None),
     "cancel_share": (None, "Cancelled", "decimal", "proportion (times 100 for %)", "flights_cancelled divided by flights_scheduled", "Same-day outcome; never a predictor", "0 to 1 (a proportion)", between(0, 1)),
-    "bad_day": (None, "ArrDel15", "whole number (0/1)", "none", "1 if share_late is 0.30 or more, else 0; missing where share_late is missing", "Classification target. The reason for 0.30 is in documentation/wrangling_log.md", "0 or 1 (by construction)", lambda s: ~s.isin([0, 1])),
+    "bad_day": (None, "ArrDel15", "whole number (0/1)", "none", "1 if share_late is 0.30 or more, else 0; missing where share_late is missing", "Coded 1 = bad day (share_late 0.30 or more), 0 = not a bad day (share_late under 0.30), missing = no flight with an arrival result. The only two-category variable in this table. Classification target. The reason for 0.30 is in documentation/wrangling_log.md", "0 or 1 (by construction)", lambda s: ~s.isin([0, 1])),
     "share_late_7d_lag2": (None, "ArrDel15", "decimal", "proportion (times 100 for %)", "Mean of the 7 daily share_late values from 8 to 2 calendar days before; missing unless all 7 are present", "Predictor. Nothing from the same day or the day before is used", "0 to 1 (a mean of proportions)", between(0, 1)),
     "share_late_lag2": (None, "ArrDel15", "decimal", "proportion (times 100 for %)", "share_late 2 calendar days before", "Predictor", "0 to 1 (a proportion)", between(0, 1)),
     "mean_delay_lag2": (None, "ArrDelay", "decimal", "minutes", "mean_delay 2 calendar days before", "Predictor", "none stated", None),
@@ -74,9 +74,9 @@ FLIGHT = {
     "flight_number": ("Flight_Number_Operating_Airline", "Flight_Number_Operating_Airline", "text", "none", R, "Range shown is of the number", "none stated", None),
     "sched_dep_hhmm": ("CRSDepTime", "CRSDepTime", "whole number", "local time, hhmm", R, "Not minutes; do not subtract", "a valid hhmm time, 0000 to 2400 (readme.html says hhmm)", lambda s: ~s.between(0, 2400) | (s % 100 >= 60)),
     "arr_delay_min": ("ArrDelay", "ArrDelay", "decimal", "minutes", R, "Known only after the flight", "none stated", None),
-    "arr_late15": ("ArrDel15", "ArrDel15", "whole number (0/1)", "none", R, "Known only after the flight", "0 or 1 (readme.html says 1=Yes)", lambda s: ~s.isin([0, 1])),
-    "cancelled": ("Cancelled", "Cancelled", "true/false", "none", R, "readme.html says 1=Yes; stored as true/false", "true or false", lambda s: ~s.isin([True, False])),
-    "diverted": ("Diverted", "Diverted", "true/false", "none", R, "readme.html says 1=Yes; stored as true/false", "true or false", lambda s: ~s.isin([True, False])),
+    "arr_late15": ("ArrDel15", "ArrDel15", "whole number (0/1)", "none", R, "Coded 1 = arrived 15 or more minutes late, 0 = otherwise, missing = no arrival result. Known only after the flight", "0 or 1 (readme.html says 1=Yes)", lambda s: ~s.isin([0, 1])),
+    "cancelled": ("Cancelled", "Cancelled", "true/false", "none", R, "readme.html says 1=Yes; stored as true/false. Coded true = 1 = cancelled, false = 0 = not cancelled", "true or false", lambda s: ~s.isin([True, False])),
+    "diverted": ("Diverted", "Diverted", "true/false", "none", R, "readme.html says 1=Yes; stored as true/false. Coded true = 1 = diverted, false = 0 = not diverted", "true or false", lambda s: ~s.isin([True, False])),
 }
 HEAD = ["Name", "Label", "Type", "Units", "Allowed values or range (observed)", "Missing (count)", "Missing (%)", "From (raw columns)", "Transformation",
         "Publisher's definition and where", "Stated limit (where it comes from)", "Notes"]
