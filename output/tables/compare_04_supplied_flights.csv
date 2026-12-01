@@ -1,0 +1,14 @@
+Variable,With,Supplied Prompt 2.3 matrix (2 decimals),Rebuilt from raw,Flights,Analysis table: r,Airport-days,Supplied equals rebuilt to 2 decimals,"Change, supplied to analysis table",Changed by more than 0.05
+ArrDelay,ArrDel15,0.6000,0.5968,28347599,0.8858,58521,yes,0.2858,YES
+ArrDelay,Year,-0.0000,-0.0040,28347599,0.0747,58521,yes,0.0747,YES
+ArrDelay,Month,0.0000,0.0034,28347599,-0.0654,58521,yes,-0.0654,YES
+ArrDelay,DayOfWeek,0.0000,0.0048,28347599,0.0346,58521,yes,0.0346,no
+ArrDel15,Year,-0.0000,-0.0029,28347599,0.1095,58521,yes,0.1095,YES
+ArrDel15,Month,-0.0000,-0.0020,28347599,-0.0751,58521,yes,-0.0751,YES
+ArrDel15,DayOfWeek,0.0100,0.0065,28347599,0.0431,58521,yes,0.0331,no
+Cancelled,Year,0.0300,0.0254,29193782,0.0879,58534,yes,0.0579,YES
+Cancelled,Month,-0.0700,-0.0727,29193782,-0.1483,58534,yes,-0.0783,YES
+Cancelled,DayOfWeek,-0.0000,-0.0002,29193782,0.0199,58534,yes,0.0199,no
+Year,Month,-0.2000,-0.2010,29193782,-0.1564,58534,yes,0.0436,no
+Year,DayOfWeek,0.0100,0.0147,29193782,0.0047,58534,yes,-0.0053,no
+Month,DayOfWeek,0.0000,0.0035,29193782,-0.0012,58534,yes,-0.0012,no

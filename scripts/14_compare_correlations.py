@@ -1,10 +1,13 @@
 """Step 14: compare correlations before and after cleaning. Reads only; changes no data.
 
-The Prompt 2.3 matrix (29 flight-level variables, made in a chat) was not saved in
-this project. This script rebuilds, from the five raw files, only the pairs whose two
-variables have a counterpart in the analysis table, and follows each one through the
-steps that change rows: 12 (group to airport-day), 17 (period), 18 (large airports).
-It also recomputes three values recorded from the original, as a check on the rebuild.
+The Prompt 2.3 matrix (29 flight-level variables) and the airport-day matrix made after
+the rescope came from a chat; the analyst supplied both and they are kept unchanged in
+documentation/prompt_2_3_matrix_flights.md and prompt_2_3_matrix_airport_days.md.
+From the five raw files this script rebuilds the pairs whose two variables have a
+counterpart in the analysis table, checks them against the supplied flight matrix, and
+follows each one through the steps that change rows: 12 (group to airport-day),
+17 (period), 18 (large airports). It also compares the supplied airport-day matrix with
+the analysis table. Supplied values are rounded to two decimals.
 
 Run: python3 scripts/14_compare_correlations.py
 """
@@ -83,6 +86,46 @@ for u, w, o in old:
     rw.append((u, w, o, r, r - o, len(q)))
 fin = pd.DataFrame(rw, columns=["Variable", "With", "Recorded in proposal.md before cleaning (2 decimals)", "Analysis table: r", "Change", "Airport-days counted"])
 fin.to_csv(OUT / "compare_03_proposal_values.csv", index=False, float_format="%.4f")
+
+
+def supplied(name):
+    """The first matrix in a supplied file, as {(variable, variable): value}; blanks left out."""
+    L = [l for l in (ROOT / "documentation" / name).read_text().split("\n") if l.startswith("| `") or l.startswith("| | `")]
+    cells = [[x.strip().strip("`") for x in l.strip().strip("|").split("|")] for l in L]
+    head = cells[0][1:]
+    m = {}
+    for row in cells[1:]:
+        if len(row) == len(head) + 1 and row[0] in head:
+            m.update({(row[0], h): float(v) for h, v in zip(head, row[1:]) if v != "–"})
+    return head, m
+
+
+hf, mf = supplied("prompt_2_3_matrix_flights.md")
+assert len(hf) == 29 and all(mf.get((b, k)) == v for (k, b), v in mf.items()), "supplied flight matrix not read correctly"
+ck = [(p[0], p[1], mf[p], r_raw(p)[0], r_raw(p)[1], r_now(c, p)[0], r_now(c, p)[1]) for p in combinations(V, 2) if p in mf]
+fl = pd.DataFrame(ck, columns=["Variable", "With", "Supplied Prompt 2.3 matrix (2 decimals)", "Rebuilt from raw", "Flights", "Analysis table: r", "Airport-days"])
+fl["Supplied equals rebuilt to 2 decimals"] = ["yes" if round(x, 2) == round(y, 2) else "NO" for x, y in zip(fl.iloc[:, 2], fl["Rebuilt from raw"])]
+fl["Change, supplied to analysis table"] = fl["Analysis table: r"] - fl.iloc[:, 2]
+fl["Changed by more than 0.05"] = ["YES" if abs(x) > .05 else "no" for x in fl["Change, supplied to analysis table"]]
+fl.to_csv(OUT / "compare_04_supplied_flights.csv", index=False, float_format="%.4f")
+
+ha, ma = supplied("prompt_2_3_matrix_airport_days.md")
+assert len(ha) == 11 and all(ma.get((b, k)) == v for (k, b), v in ma.items()), "supplied airport-day matrix not read correctly"
+AN = {"share_late": "share_late", "bad_day": "bad_day", "mean_delay": "mean_delay", "late_2d_before": "share_late_lag2", "late_7d_avg_2d_before": "share_late_7d_lag2", "delay_2d_before": "mean_delay_lag2",
+      "cancel_2d_before": "cancel_share_lag2", "scheduled": "flights_scheduled", "day_of_week": "day_of_week", "month": "month"}  # avg_distance is not in the analysis table
+tgt = c[c.share_late.notna()]  # the supplied matrix used only the 58,521 rows with a target
+rw = []
+for u, w in combinations(AN, 2):
+    q = c[[AN[u], AN[w]]].astype(float).dropna()
+    z = tgt[[AN[u], AN[w]]].astype(float).dropna()
+    r, rt = q.iloc[:, 0].corr(q.iloc[:, 1]), z.iloc[:, 0].corr(z.iloc[:, 1])
+    rw.append((f"{u} / {AN[u]}", f"{w} / {AN[w]}", ma[(u, w)], r, len(q), r - ma[(u, w)], rt, len(z), "YES" if abs(r - ma[(u, w)]) > .05 else "no", "yes" if abs(round(r, 2) - ma[(u, w)]) < 1e-9 else "NO", "yes" if abs(round(rt, 2) - ma[(u, w)]) < 1e-9 else "NO"))
+ad = pd.DataFrame(rw, columns=["Variable (supplied / analysis table)", "With (supplied / analysis table)", "Supplied airport-day matrix (2 decimals)", "Analysis table: r", "Airport-days", "Change", "Analysis table, rows with a target: r", "Airport-days with a target",
+                               "Changed by more than 0.05", "Same to 2 decimals", "Same to 2 decimals on rows with a target"])
+ad.to_csv(OUT / "compare_05_supplied_airport_days.csv", index=False, float_format="%.4f")
+print("supplied flight matrix:", len(hf), "variables;", len(fl), "comparable pairs; supplied = rebuilt:", (fl["Supplied equals rebuilt to 2 decimals"] == "yes").sum(), "; changed over 0.05:", (fl["Changed by more than 0.05"] == "YES").sum())
+print("supplied airport-day matrix:", len(ha), "variables;", len(ad), "pairs; same to 2 decimals:", (ad["Same to 2 decimals"] == "yes").sum(), "; on rows with a target:", (ad["Same to 2 decimals on rows with a target"] == "yes").sum(), "; largest change:", ad.Change.abs().max())
+print(ad[(ad["Same to 2 decimals"] == "NO") | (ad["Same to 2 decimals on rows with a target"] == "NO")].T.to_string())
 pd.set_option("display.width", 250, "display.max_columns", 30, "display.max_colwidth", 40)
 for d in (rec, df, fin):
     print(d.round(3).to_string(index=False), "\n")
