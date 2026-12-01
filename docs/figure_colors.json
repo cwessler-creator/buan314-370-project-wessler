@@ -1,0 +1,43 @@
+{
+  "categories": {
+    "period": {
+      "2019": "#2a78d6",
+      "June 2021-July 2022": "#eb6834"
+    },
+    "bad_day": {
+      "Bad day (30% or more late)": "#b3261e",
+      "Not a bad day": "#8a8a85"
+    },
+    "traffic": {
+      "Fewest flights": "#c68bd3",
+      "Middle": "#7c4f86",
+      "Most flights": "#361e3b"
+    }
+  },
+  "names": {
+    "period": "Period",
+    "bad_day": "Bad day",
+    "traffic": "Third of the airport's own days, by scheduled departures"
+  },
+  "single_group": "#3f5f7f",
+  "diverging": [
+    "#b3261e",
+    "#e58a84",
+    "#f0efec",
+    "#7fb0e8",
+    "#1c5cab"
+  ],
+  "sequential": [
+    "#eef1f4",
+    "#b9c9d8",
+    "#7f9cb8",
+    "#3f5f7f",
+    "#1d3550"
+  ],
+  "ink": "#1a1a19",
+  "muted": "#52514e",
+  "grid": "#e4e3df",
+  "background": "#ffffff",
+  "font": "Arial, Helvetica, sans-serif",
+  "written_by": "scripts/figure_style.py"
+}
