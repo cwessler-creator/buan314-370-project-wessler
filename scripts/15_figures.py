@@ -1,0 +1,161 @@
+"""Step 15: report figures, one per sub-question, numbered to match documentation/eda_plan.md.
+
+Loads the project style (scripts/figure_style.py) and draws from the processed data only.
+Each figure is saved 6.5 inches wide as PNG and PDF in output/figures, and the summary
+table behind it is printed and saved as output/tables/fig_NN.csv. Changes no data.
+
+Titles are draft finding sentences from the "What I found" text the analyst approved.
+
+Run: python3 scripts/15_figures.py
+"""
+import textwrap
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.lines import Line2D
+
+from figure_style import COLORS, INK, MUTED, ONE, REPORT_WIDTH, SIZE, finish, new_figure, report_size, save
+
+ROOT = Path(__file__).resolve().parent.parent
+TABLES = ROOT / "output" / "tables"
+report_size()
+c = pd.read_parquet(ROOT / "data" / "processed" / "airport_days.parquet")
+book = (ROOT / "documentation" / "codebook.md").read_text().split("## Flight table")[0]
+LABEL = {r[0]: r[1] for r in ([x.strip() for x in l.strip("|").split(" | ")] for l in book.split("\n") if l.startswith("| ")) if len(r) > 2}
+UNIT = {r[0]: r[3] for r in ([x.strip() for x in l.strip("|").split(" | ")] for l in book.split("\n") if l.startswith("| ")) if len(r) > 3}
+assert UNIT["share_late"].startswith("proportion") and UNIT["flights_scheduled"] == "flights"
+PCT = f"{LABEL['share_late']} (%)"
+SOURCE = "Source: U.S. Bureau of Transportation Statistics on-time data, Kaggle copy by R. Mulla (CC0); data/processed/airport_days.parquet."
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+A, B = COLORS["period"]
+c["pct"] = c.share_late * 100
+c["period"] = np.where(c.year == 2019, A, B)
+w = c[c.pct.notna()]
+N = len(w)
+
+
+def show(code, table, mapping):
+    table.to_csv(TABLES / f"fig_{code}.csv", index=False, float_format="%.4f")
+    print(f"\n=== Figure {code} ===\n{table.round(2).to_string(index=False)}\nMapping:")
+    for k, v in mapping.items():
+        print(f"  {k:7s} {v}")
+
+
+def head(fig, title, sub, caption):
+    fig.suptitle(title, x=0.01, ha="left", fontsize=SIZE["title"], fontweight="bold")
+    finish(fig, textwrap.fill(caption, 128, break_on_hyphens=False))
+
+
+# ---- 5. airports ------------------------------------------------------------------------
+g = w.groupby(["origin", "period"]).pct.agg(["count", "mean"]).unstack("period")
+t = pd.DataFrame({"origin": g.index, "all_n": w.groupby("origin").pct.count().values, "all_mean": w.groupby("origin").pct.mean().values,
+                  "n_2019": g[("count", A)].values, "mean_2019": g[("mean", A)].values, "n_later": g[("count", B)].values, "mean_later": g[("mean", B)].values})
+t = t.sort_values("all_mean", ascending=False).reset_index(drop=True)
+t["rank"] = t.index + 1
+fig, ax = new_figure(figsize=(REPORT_WIDTH, 9.2))
+y = np.arange(len(t))
+ax.hlines(y, t.mean_2019, t.mean_later, color="#c9c8c3", lw=1.2, zorder=1)
+ax.scatter(t.mean_2019, y, s=16, color=COLORS["period"][A], zorder=3, label=A, edgecolor="white", linewidth=.5)
+ax.scatter(t.mean_later, y, s=16, color=COLORS["period"][B], zorder=3, label=B, edgecolor="white", linewidth=.5)
+ax.scatter(t.all_mean, y, s=22, marker="|", color=INK, zorder=4, label="Whole period")
+ax.set_yticks(y, t.origin, fontsize=6.8)
+for lab in ax.get_yticklabels():
+    if lab.get_text() in ("EWR", "HNL"):
+        lab.set_fontweight("bold")
+ax.set_ylim(len(t) - .4, -.6)
+ax.set_xlabel(PCT)
+ax.set_ylabel(f"{LABEL['origin']}, highest whole-period mean first")
+ax.grid(axis="y", visible=False)
+ax.legend(loc="lower right", title="Mean share late", title_fontsize=SIZE["tick"], handletextpad=.3)
+r1, r74 = t.iloc[0], t.iloc[-1]
+ax.set_title(f"Each airport's mean over its airport-days; {r1.origin} {r1.all_mean:.1f}% ({r1.all_n} days), {r74.origin} {r74.all_mean:.1f}% ({r74.all_n} days)", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
+head(fig, f"{r1.origin} had the most late departures of 74 large airports and {r74.origin} the fewest", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; 2019: {int(t.n_2019.sum()):,}, June 2021-July 2022: {int(t.n_later.sum()):,}.")
+save(fig, "fig_05_airports")
+show("05", t, {"x": "share_late x 100, mean over airport-days (numeric, continuous)", "y": "origin (categorical, unordered; placed in order of whole-period mean)",
+               "color": "period (categorical, 2 values: 2019 blue, June 2021-July 2022 orange); black tick = whole period", "size": "none", "shape": "dot = a period's mean, tick = whole-period mean", "panel": "none"})
+
+# ---- 6. day of week by traffic third ------------------------------------------------------
+c["third"] = c.groupby(["origin", "period"]).flights_scheduled.transform(lambda s: pd.qcut(s.rank(method="first"), 3, labels=False))
+TH = list(COLORS["traffic"])
+w = c[c.pct.notna()]
+g = w.groupby(["third", "day_of_week"]).pct.agg(["count", "mean"]).reset_index()
+g["third"] = g.third.map(dict(enumerate(TH)))
+al = w.groupby("day_of_week").pct.agg(["count", "mean"]).reset_index().assign(third="All airport-days")
+t6 = pd.concat([al, g])[["third", "day_of_week", "count", "mean"]]
+t6.insert(2, "day", t6.day_of_week.map(lambda d: DAYS[d - 1]))
+fig, ax = new_figure(figsize=(REPORT_WIDTH, 4.3))
+x = np.arange(7)
+for th in TH:
+    d = g[g.third == th].sort_values("day_of_week")
+    ax.plot(x, d["mean"], "-o", color=COLORS["traffic"][th], label=th)
+ax.plot(x, al["mean"], "--", color=INK, lw=1.4, label="All airport-days", zorder=4)
+for d in (5, 2):
+    v = al.loc[al.day_of_week == d, "mean"].item()
+    ax.annotate(f"{v:.1f}%", (d - 1, v), xytext=(0, -12 if d == 2 else 7), textcoords="offset points", ha="center", fontsize=SIZE["tick"], color=INK, fontweight="bold")
+ax.set_xticks(x, DAYS)
+ax.set_xlabel(LABEL["day_of_week"])
+ax.set_ylabel(textwrap.fill(PCT, 36))
+ax.legend(title="Airport's own days, by scheduled departures", title_fontsize=SIZE["tick"], ncols=2, loc="upper left", fontsize=SIZE["tick"] - .5)
+ax.set_ylim(15, 25.5)
+fr, tu = al.set_index("day_of_week").loc[[5, 2]].itertuples()
+ax.set_title(f"Mean share late; dashed line = all {N:,} airport-days. Thirds are set within each airport and period.", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
+head(fig, f"Fridays had the most late departures ({fr.mean:.1f}%) and Tuesdays the fewest ({tu.mean:.1f}%)", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; each point uses 833 to 6,329 airport-days (table fig_06).")
+save(fig, "fig_06_day_of_week")
+show("06", t6, {"x": "day_of_week (categorical, ordered Monday to Sunday)", "y": "share_late x 100, mean over airport-days (numeric, continuous)",
+               "color": "third of the airport's own days by flights_scheduled (categorical, ordered, 3 values; light to dark purple); dashed black = all days", "size": "none", "shape": "dot marks each day", "panel": "none"})
+
+# ---- 7. year-month -----------------------------------------------------------------------
+g = w.groupby(["year_month", "period"]).pct.agg(["count", "mean"]).reset_index()
+fig, ax = new_figure(figsize=(REPORT_WIDTH, 3.9))
+pos = {ym: i + (5 if ym >= "2021" else 0) for i, ym in enumerate(sorted(g.year_month))}  # a gap where 2020-May 2021 are left out
+g["x"] = g.year_month.map(pos)
+for p in (A, B):
+    d = g[g.period == p]
+    ax.plot(d.x, d["mean"], "-o", color=COLORS["period"][p], label=p)
+ax.axvspan(11.6, 16.4, color="#f3f2ef", lw=0)
+ax.text(14, 11.6, "January 2020-\nMay 2021\nleft out\n(COVID)", ha="center", va="bottom", fontsize=SIZE["tick"] - 1, color=MUTED)
+for ym in ("2019-06", "2019-09", "2021-06", "2021-09", "2022-06"):
+    r = g[g.year_month == ym].iloc[0]
+    ax.annotate(f"{r['mean']:.1f}", (r.x, r["mean"]), xytext=(0, 6 if ym[-2:] == "06" else -11), textcoords="offset points", ha="center", fontsize=SIZE["tick"] - .5)
+ticks = [ym for ym in sorted(g.year_month) if ym[-2:] in ("01", "06", "09")]
+ax.set_xticks([pos[k] for k in ticks], [pd.Timestamp(k + "-01").strftime("%b\n%Y") for k in ticks])
+ax.set_xlabel(LABEL["year_month"])
+ax.set_ylabel(textwrap.fill(PCT, 36))
+ax.set_ylim(11, 26.5)
+ax.legend(loc="lower right", title="Period", title_fontsize=SIZE["tick"])
+ax.set_title("Mean share late in each month. By calendar month, June ranks first and September last in each period;\nthe single highest month is July 2021 (24.0%).", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
+head(fig, "June was the latest month and September the least late, in both periods", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; 26 months, 2,071 to 2,294 airport-days each.")
+save(fig, "fig_07_months")
+show("07", g.drop(columns="x"), {"x": "year_month (time, ordered left to right; gap for the months left out)", "y": "share_late x 100, mean over airport-days (numeric, continuous)",
+               "color": "period (categorical, 2 values)", "size": "none", "shape": "dot marks each month", "panel": "none"})
+
+# ---- 10. two periods ----------------------------------------------------------------------
+t10 = t[["origin", "n_2019", "mean_2019", "n_later", "mean_later"]].copy()
+t10["flights_scheduled_mean"] = t10.origin.map(c.groupby("origin").flights_scheduled.mean())
+t10["change"] = t10.mean_later - t10.mean_2019
+up = int((t10.change > 0).sum())
+r = np.corrcoef(t10.mean_2019, t10.mean_later)[0, 1]
+fig, ax = new_figure(figsize=(REPORT_WIDTH, 5.4))
+lo, hi = 10, 33
+ax.plot([lo, hi], [lo, hi], color=MUTED, lw=1, ls=(0, (4, 3)))
+ax.text(31.3, 30.0, "Same in\nboth periods", fontsize=SIZE["tick"] - 1, color=MUTED, ha="center", va="top")
+sz = 8 + 140 * t10.flights_scheduled_mean / t10.flights_scheduled_mean.max()
+ax.scatter(t10.mean_2019, t10.mean_later, s=sz, color=ONE, alpha=.75, edgecolor="white", linewidth=.6, zorder=3)
+for o, dx, dy in (("DAL", 6, 2), ("BWI", 6, -2), ("HOU", -7, 0), ("SFO", 6, -2), ("EWR", -6, 5), ("HNL", 6, 0), ("ATL", -9, 2), ("ORD", 6, -4)):
+    d = t10[t10.origin == o].iloc[0]
+    ax.annotate(o, (d.mean_2019, d.mean_later), xytext=(dx, dy), textcoords="offset points", ha="left" if dx > 0 else ("right" if dx < 0 else "center"), fontsize=SIZE["tick"], color=INK)
+ax.set_xlim(lo, hi)
+ax.set_ylim(lo, hi)
+ax.set_aspect("equal")
+ax.set_xlabel(textwrap.fill(f"2019: {PCT.lower()}", 60))
+ax.set_ylabel(textwrap.fill(f"June 2021-July 2022: {PCT.lower()}", 44))
+ks = [100, 400, 900]
+ax.legend([plt.scatter([], [], s=8 + 140 * k / t10.flights_scheduled_mean.max(), color=ONE, alpha=.75) for k in ks], [f"{k}" for k in ks],
+          title=f"{LABEL['flights_scheduled']}\n(mean per day)", title_fontsize=SIZE["tick"], loc="lower right", labelspacing=1.1, borderpad=.8)
+ax.set_title(f"One dot per airport; above the dashed line = later in June 2021-July 2022.\nCorrelation of the two periods {r:.2f} (74 airports).", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
+head(fig, f"{up} of 74 airports had more late departures after June 2021 than in 2019", "", f"{SOURCE} 74 airports; each dot averages 363-365 airport-days in 2019 and 425-426 in June 2021-July 2022 ({N:,} airport-days in all).")
+save(fig, "fig_10_two_periods")
+show("10", t10, {"x": "share_late x 100, airport mean in 2019 (numeric, continuous)", "y": "share_late x 100, airport mean in June 2021-July 2022 (numeric, continuous)",
+                "color": "none (one color)", "size": "flights_scheduled, airport mean per day (numeric, continuous)", "shape": "none", "panel": "none; labels name 8 airports"})

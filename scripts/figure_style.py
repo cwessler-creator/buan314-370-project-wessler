@@ -48,6 +48,17 @@ plt.rcParams.update({
 })
 
 
+REPORT_WIDTH = 6.5  # inches: the text width of the LaTeX report
+
+
+def report_size():
+    """Text sizes for a figure saved 6.5 inches wide: readable in the report and when a slide shows it full width."""
+    SIZE.update({"title": 11.5, "label": 9.5, "tick": 8.5, "caption": 7.5})
+    plt.rcParams.update({"font.size": SIZE["tick"], "axes.titlesize": SIZE["title"], "axes.labelsize": SIZE["label"], "xtick.labelsize": SIZE["tick"],
+                         "ytick.labelsize": SIZE["tick"], "legend.fontsize": SIZE["tick"], "axes.titlepad": 8, "lines.linewidth": 1.8, "lines.markersize": 5.5,
+                         "grid.linewidth": 0.7, "axes.linewidth": 0.8, "xtick.major.width": 0.8, "ytick.major.width": 0.8})
+
+
 def new_figure(*args, **kw):
     return plt.subplots(*args, layout="constrained", **kw)
 
