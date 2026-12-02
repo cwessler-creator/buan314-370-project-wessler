@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIGURES = ROOT / "output" / "figures"
 
 # ---- one color per category, the same in every figure -----------------------
+# The three variables were approved by the analyst on 2026-12-02.
 COLORS = {
     "period": {"2019": "#2a78d6", "June 2021-July 2022": "#eb6834"},
     "bad_day": {"Bad day (30% or more late)": "#b3261e", "Not a bad day": "#8a8a85"},
