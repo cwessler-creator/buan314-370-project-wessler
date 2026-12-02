@@ -4,7 +4,7 @@ Loads the project style (scripts/figure_style.py) and draws from the processed d
 Each figure is saved 6.5 inches wide as PNG and PDF in output/figures, and the summary
 table behind it is printed and saved as output/tables/fig_NN.csv. Changes no data.
 
-Titles are draft finding sentences from the "What I found" text the analyst approved.
+Titles are finding sentences drafted from the "What I found" text and approved by the analyst on 2026-12-02.
 
 Run: python3 scripts/15_figures.py
 """
