@@ -89,3 +89,4 @@ Entries for Parts 1-3.1 were done in a claude.ai chat (Claude), not in this fold
 | 2026-12-02 | "can you pull up the sub-question 4" | Opened the sub-question 4 tables and showed the plan entry and the numbers; nothing was changed. | documentation/prompt_log.md |
 | 2026-12-02 | "so what do i need to do still" | Listed what is left for the exploration and figures parts and what the analyst must supply; nothing was changed. | documentation/prompt_log.md |
 | 2026-12-07 | "can you pull up the heat man and sub question 4" | Opened the heat map and showed it with the sub-question 4 numbers; nothing was changed. | documentation/prompt_log.md |
+| 2026-12-17 | "ok what do i need to do" | Checked the project in its new folder (Desktop/BUAN) and listed the next steps; nothing was changed. | documentation/prompt_log.md |
