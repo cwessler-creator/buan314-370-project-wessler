@@ -1,0 +1,15 @@
+item,value
+rows in the table,58534
+rows used,58456
+left out: share_late missing,13
+left out: share_late_7d_lag2 missing,65
+left out: share_late_lag2 missing,0
+left out: mean_delay_lag2 missing,0
+left out: flights_scheduled missing,0
+left out: day_of_week missing,0
+left out: month missing,0
+columns in the model (with intercept),22
+R-squared,0.20181
+RMSE (proportion),0.104665
+RMSE (percentage points),10.4665
+mean of share_late (proportion),0.195604
