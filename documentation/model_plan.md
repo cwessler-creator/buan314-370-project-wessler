@@ -33,6 +33,27 @@ Not in the statement, for the analyst's information: `origin` (airport, 74 categ
 ## Rows
 All six candidates (and `cancel_share_lag2`) together leave 58,456 airport-days with a target; 78 of the 58,534 are left out: 13 with no outcome and 65 more whose 7-day average is missing (a day in its 7-day window had no outcome).
 
-## The analyst's part (not done by the assistant)
-- Choose the predictors for each model (at least two each; across the two models at least one categorical and one numeric).
-- For every chosen predictor, write one sentence on why it should matter and in which direction, before anything is fitted.
+## Chosen predictors (analyst, 2026-12-17: "Use all six")
+
+Both models use the same six predictors, fitted by ordinary least squares on every airport-day with all values present (58,456 rows):
+- Regression: share_late on share_late_7d_lag2, share_late_lag2, mean_delay_lag2, flights_scheduled, day_of_week, month.
+- Classification (linear probability model): bad_day on the same six.
+
+Day of week and month enter as categories (one 0/1 column per category except a baseline: 6 for day of week, 11 for month), so each model has 4 numeric columns plus 17 category columns. Numeric: 4 predictors; categorical: 2, which meets the "at least one of each" rule.
+
+Accepted with the flag: share_late_lag2 and mean_delay_lag2 are correlated 0.89, so their two slopes will be hard to read one at a time.
+
+## Expected direction of each predictor (written before fitting)
+
+Drafted by the assistant at the analyst's request, from the exploration; the analyst may rewrite them.
+
+- 7-day average share late, ending 2 days before: higher, because an airport with a recent run of late days tends to stay late (r = 0.39 with share_late, 0.30 with bad_day).
+- Share late, 2 days before: higher, because a bad stretch carries over for a few days (r = 0.31 and 0.24), though some of this is already in the 7-day average, which contains that day.
+- Average delay, 2 days before: higher on its own (r = 0.25 and 0.19), but with share late 2 days before also in the model (r = 0.89 between them) its slope may be small or even negative.
+- Scheduled departures: slightly higher, because busier airport-days leave less room to recover from disruptions (r = 0.11 and 0.07).
+- Day of week: higher on Thursday, Friday and Sunday and lower on Tuesday, Wednesday and Saturday than on Monday (the baseline, 20.18%), following figure 6 and table 8b.
+- Month: higher in June, July, August, December and February, and lower in September, October and November, than in January (the baseline, 19.09%), following figure 7 and table 8a.
+
+## The analyst's part (from the prompt card)
+- Choose the predictors for each model: done ("Use all six").
+- One sentence per predictor on why and in which direction, before fitting: drafted above by the assistant at the analyst's request.
