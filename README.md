@@ -34,17 +34,23 @@ An exploratory analysis, in Python, of U.S. flight delays at large airports, wri
 
 ## Software
 
-Python 3.11 or later and six packages, pinned in [requirements.txt](requirements.txt). The versions the results were produced with (Python 3.11.5, pandas 3.0.1, pyarrow 26.0.1, numpy 2.4.3, matplotlib 3.10.8, scipy 1.17.1, requests 2.32.5) are recorded on every run in [documentation/software_versions.txt](documentation/software_versions.txt) (plain text) and [software_versions.md](documentation/software_versions.md). To restore them, install that Python version and run `python3 -m pip install -r requirements.txt`, which installs exactly the recorded package versions. A computer with 8 GB of memory is enough; the scripts read only the columns they need.
+Python 3.11 or later and the packages pinned in [requirements.txt](requirements.txt): the six the scripts load (pandas, pyarrow, numpy, matplotlib, scipy, requests) and the 14 packages those need in turn, each at the exact version used. The versions the results were produced with (Python 3.11.5, pandas 3.0.1, pyarrow 26.0.1, numpy 2.4.3, matplotlib 3.10.8, scipy 1.17.1, requests 2.32.5, and the rest) are recorded on every run in [documentation/software_versions.txt](documentation/software_versions.txt) (plain text) and [software_versions.md](documentation/software_versions.md). Step 3 below installs exactly those versions into a virtual environment: a separate package folder inside the project, so the rest of your computer is not changed.
+
+**What you need:** an internet connection, about 2 GB of free disk space (1.0 GB of raw data, 0.4 GB of processed files, plus the packages and outputs), and 8 GB of memory, which is enough because the scripts read only the columns they need. Tested on a Mac; the Windows commands are given but were not tested.
 
 ## How to run everything
 
-1. Install Python 3.11 or later from https://www.python.org (on Windows, tick "Add python.exe to PATH").
-2. Download this project: on its GitHub page click **Code**, then **Download ZIP**, unzip it, and open a terminal (Mac: Terminal; Windows: Command Prompt) in the unzipped folder.
-3. Install the packages: `python3 -m pip install -r requirements.txt` (on Windows type `python` instead of `python3`, here and in step 4).
-4. Run everything: `python3 scripts/run_all.py`. It downloads the raw data the first time (about 1.0 GB, internet needed), then runs the 19 steps in order and prints each one as it finishes.
-5. Check the results: `output/run_log.md` lists the time of each step and every file written; the tables are in `output/tables/`, the figures in `output/figures/`, and the documentation in `documentation/`.
+1. **Install Python** 3.11 or later from https://www.python.org/downloads/. On Windows, tick "Add python.exe to PATH" on the first screen of the installer.
+2. **Download the project and open a terminal in it.** On this project's GitHub page click **Code**, then **Download ZIP**, and unzip it (double-click the ZIP file). Open a terminal (Mac: the Terminal app; Windows: Command Prompt), type `cd ` (with a space after it), drag the unzipped folder `buan314-370-project-wessler-main` into the terminal window, and press Return.
+3. **Install the packages** into a virtual environment, copying these lines one at a time:
+   - Mac: `python3 -m venv .venv`, then `source .venv/bin/activate`, then `python -m pip install -r requirements.txt`
+   - Windows: `python -m venv .venv`, then `.venv\Scripts\activate`, then `python -m pip install -r requirements.txt`
 
-**Expected run time:** about 3 minutes (3.1 minutes measured on 2026-12-17; the data audit, step 4, takes 80 seconds of it) on the author's laptop (Apple Mac, 8 GB memory), with the raw data already downloaded. The first run also downloads about 1.0 GB.
+   The line in the terminal now starts with `(.venv)`. If you close the terminal, repeat step 2's `cd` and the middle (`activate`) command before step 4.
+4. **Run everything:** `python scripts/run_all.py`. The first time, it downloads the raw data (about 1.0 GB), then runs the 19 steps in order and prints each one as it finishes, ending with "All 19 steps finished".
+5. **Check the results:** `output/run_log.md` lists the time of each step and every file written; the tables are in `output/tables/`, the figures in `output/figures/`, and the documentation in `documentation/`.
+
+**Expected run time:** about 4 minutes the first time, including the download (4.1 minutes measured on 2026-12-17 on a fresh copy; the download took about 1 minute), and about 3 minutes after that (2.9-3.1 minutes measured), on the author's laptop (Apple Mac, 8 GB memory). Download time depends on your connection.
 
 ## Folder map
 

@@ -60,3 +60,6 @@ data/raw/*
 data/processed/flights_all_years.parquet
 # Renamed flight table (about 149 MB), rebuilt by scripts/06_rename_and_types.py
 data/processed/flights_clean.parquet
+
+# ---- Virtual environment made by the README steps ----
+.venv/

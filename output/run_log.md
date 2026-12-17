@@ -1,26 +1,26 @@
 # Run log
 
-Run finished 2026-12-17 13:20; total 2.9 minutes (176 seconds).
+Run finished 2026-12-17 14:50; total 3.4 minutes (205 seconds).
 
 | Step | Script | Seconds |
 |---|---|---|
-| 1 | 01_download_data.py | 7.1 |
-| 2 | 02_check_append.py | 4.7 |
-| 3 | 03_append_years.py | 7.4 |
-| 4 | 04_data_audit.py | 78.8 |
-| 5 | 05_cleaning_plan_counts.py | 20.5 |
-| 6 | 06_rename_and_types.py | 9.4 |
-| 7 | 07_build_airport_days.py | 3.4 |
+| 1 | 01_download_data.py | 12.1 |
+| 2 | 02_check_append.py | 14.0 |
+| 3 | 03_append_years.py | 7.3 |
+| 4 | 04_data_audit.py | 79.7 |
+| 5 | 05_cleaning_plan_counts.py | 20.0 |
+| 6 | 06_rename_and_types.py | 8.3 |
+| 7 | 07_build_airport_days.py | 3.3 |
 | 8 | 08_scope_and_calendar.py | 0.8 |
-| 9 | 09_clean_data.py | 15.5 |
-| 10 | 10_codebook.py | 9.9 |
+| 9 | 09_clean_data.py | 15.1 |
+| 10 | 10_codebook.py | 9.4 |
 | 11 | 11_validate.py | 0.4 |
-| 12 | 12_eda_tables.py | 1.6 |
-| 13 | 13_eda_checks.py | 5.4 |
+| 12 | 12_eda_tables.py | 4.9 |
+| 13 | 13_eda_checks.py | 5.5 |
 | 14 | 14_compare_correlations.py | 4.3 |
 | 15 | figure_style.py | 0.8 |
 | 16 | 15_figures.py | 2.4 |
-| 17 | 16_model_regression.py | 2.0 |
+| 17 | 16_model_regression.py | 14.6 |
 | 18 | 17_model_classification.py | 1.5 |
 | 19 | 18_model_scenarios.py | 0.4 |
 
