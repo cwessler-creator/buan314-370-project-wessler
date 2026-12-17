@@ -87,3 +87,4 @@ Nothing was changed. Each review answers the course's four questions (documentat
 - Figure 7: redrawn with calendar month across (January to December) and one line per period, so June (23.4% and 23.6%) and September (13.2% and 13.6%) can be compared directly.
 - Figure 10: airports colored orange if higher after June 2021 (54) and blue if higher in 2019 (20); title now "54 of 74 airports had a higher share arriving late after June 2021 than in 2019".
 - Figure 12: year, month and day of week left out of the figure (they stay in table 12c); text enlarged from 6.4 and 5.6 point to 7.6 and 7.
+- Figure 5 and 12 (second round, analyst chose "Fix them" after the checkpoint): figure 5 split into two columns of 37 airports with 8.5-point codes; figure 12 reduced to 9 variables (cancelled, diverted and with-result counts left out) with all text at 8.5 point.

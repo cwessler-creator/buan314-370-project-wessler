@@ -1,67 +1,37 @@
 Variable,With,Correlation,Airport-days
-Departures with an arrival result,Scheduled departures,0.9970,58534
 "Average arrival delay, 2 days before (minutes)","Share late, 2 days before",0.8858,58521
 "Average arrival delay (minutes, early arrivals negative)",Share of operated departures arriving 15+ minutes late,0.8858,58521
 Bad day (30% or more of operated departures late),Share of operated departures arriving 15+ minutes late,0.7719,58521
-Share of scheduled departures cancelled,Cancelled departures,0.6950,58534
 Bad day (30% or more of operated departures late),"Average arrival delay (minutes, early arrivals negative)",0.6708,58521
 "Share late, 2 days before","7-day average share late, ending 2 days before",0.6133,58467
 "Average arrival delay, 2 days before (minutes)","7-day average share late, ending 2 days before",0.5087,58467
-Diverted departures,Scheduled departures,0.5059,58534
 "Share of departures cancelled, 2 days before","Average arrival delay, 2 days before (minutes)",0.4974,58521
 Share of scheduled departures cancelled,"Average arrival delay (minutes, early arrivals negative)",0.4969,58521
-Departures with an arrival result,Diverted departures,0.4960,58534
-"Average arrival delay (minutes, early arrivals negative)",Cancelled departures,0.4334,58521
 "Share of departures cancelled, 2 days before","Share late, 2 days before",0.4325,58521
 Share of scheduled departures cancelled,Share of operated departures arriving 15+ minutes late,0.4323,58521
 "7-day average share late, ending 2 days before",Share of operated departures arriving 15+ minutes late,0.3934,58456
-Share of operated departures arriving 15+ minutes late,Cancelled departures,0.3757,58521
 Bad day (30% or more of operated departures late),Share of scheduled departures cancelled,0.3255,58521
 "Share late, 2 days before",Share of operated departures arriving 15+ minutes late,0.3088,58510
 "7-day average share late, ending 2 days before","Average arrival delay (minutes, early arrivals negative)",0.3076,58456
 "7-day average share late, ending 2 days before",Bad day (30% or more of operated departures late),0.3039,58456
-Bad day (30% or more of operated departures late),Cancelled departures,0.2748,58521
 "Share of departures cancelled, 2 days before","7-day average share late, ending 2 days before",0.2731,58467
-Cancelled departures,Scheduled departures,0.2634,58534
 "Average arrival delay, 2 days before (minutes)",Share of operated departures arriving 15+ minutes late,0.2525,58510
 "Share late, 2 days before","Average arrival delay (minutes, early arrivals negative)",0.2429,58510
 "Share late, 2 days before",Bad day (30% or more of operated departures late),0.2384,58510
 "Share of departures cancelled, 2 days before",Share of scheduled departures cancelled,0.2314,58534
 "Average arrival delay, 2 days before (minutes)","Average arrival delay (minutes, early arrivals negative)",0.2189,58510
-Share of operated departures arriving 15+ minutes late,Diverted departures,0.1989,58521
 "Average arrival delay, 2 days before (minutes)",Bad day (30% or more of operated departures late),0.1942,58510
-Diverted departures,Cancelled departures,0.1899,58534
-Departures with an arrival result,Cancelled departures,0.1883,58534
-"Average arrival delay (minutes, early arrivals negative)",Diverted departures,0.1722,58521
 "7-day average share late, ending 2 days before",Share of scheduled departures cancelled,0.1596,58467
-"7-day average share late, ending 2 days before",Cancelled departures,0.1582,58467
 "7-day average share late, ending 2 days before",Scheduled departures,0.1446,58467
-Bad day (30% or more of operated departures late),Diverted departures,0.1418,58521
-"7-day average share late, ending 2 days before",Diverted departures,0.1349,58467
-"7-day average share late, ending 2 days before",Departures with an arrival result,0.1343,58467
-"Share of departures cancelled, 2 days before",Cancelled departures,0.1341,58534
 "Share late, 2 days before",Share of scheduled departures cancelled,0.1206,58521
 "Share of departures cancelled, 2 days before",Share of operated departures arriving 15+ minutes late,0.1174,58521
-"Share late, 2 days before",Cancelled departures,0.1112,58521
 Share of operated departures arriving 15+ minutes late,Scheduled departures,0.1095,58521
 "Share of departures cancelled, 2 days before",Bad day (30% or more of operated departures late),0.1020,58521
 "Average arrival delay, 2 days before (minutes)",Share of scheduled departures cancelled,0.1016,58521
 "Share of departures cancelled, 2 days before","Average arrival delay (minutes, early arrivals negative)",0.0914,58521
-"Average arrival delay, 2 days before (minutes)",Cancelled departures,0.0892,58521
 "Share late, 2 days before",Scheduled departures,0.0880,58521
-"Share late, 2 days before",Diverted departures,0.0843,58521
-Share of operated departures arriving 15+ minutes late,Departures with an arrival result,0.0812,58521
-"Share late, 2 days before",Departures with an arrival result,0.0806,58521
 Bad day (30% or more of operated departures late),Scheduled departures,0.0683,58521
 "Average arrival delay (minutes, early arrivals negative)",Scheduled departures,0.0656,58521
-"Average arrival delay, 2 days before (minutes)",Diverted departures,0.0650,58521
-Share of scheduled departures cancelled,Departures with an arrival result,-0.0630,58534
-Bad day (30% or more of operated departures late),Departures with an arrival result,0.0473,58521
 "Average arrival delay, 2 days before (minutes)",Scheduled departures,0.0462,58521
-Share of scheduled departures cancelled,Diverted departures,0.0442,58534
-"Average arrival delay, 2 days before (minutes)",Departures with an arrival result,0.0397,58521
-"Average arrival delay (minutes, early arrivals negative)",Departures with an arrival result,0.0320,58521
-"Share of departures cancelled, 2 days before",Departures with an arrival result,-0.0222,58534
 "Share of departures cancelled, 2 days before",Scheduled departures,-0.0113,58534
 Share of scheduled departures cancelled,Scheduled departures,-0.0073,58534
-"Share of departures cancelled, 2 days before",Diverted departures,0.0007,58534
