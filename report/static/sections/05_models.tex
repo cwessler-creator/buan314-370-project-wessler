@@ -1,0 +1,77 @@
+\section{Predictive models}\label{sec:models}
+\analyst{Introduce the two problems: the regression problem (share late) and the classification problem (bad day). Both are ordinary least squares fitted on all \nUsed\ airport-days with the target and all predictors (\nLeftOut\ left out: \nLeftOutTarget\ with no target, \nLeftOutHistory\ with an incomplete 7-day history).}
+
+\subsection{Regression: share of departures arriving late}\label{sec:regression}
+\analyst{The target, the predictors and why you chose them (documentation/model\_plan.md).}
+
+The fitted equation (slopes for each day of week and month are in Table~\ref{tab:reg}):
+\input{generated/eq_regression}
+
+\begin{table}[H]
+\centering\small
+\caption{Regression of share late on the six predictors: estimates (\nUsed\ airport-days). Day of week is compared with Monday and month with January.}\label{tab:reg}
+\input{generated/tab_reg_estimates}
+\end{table}
+
+% Your interpretation of each slope is saved in documentation/model_interpretation.md
+% ("Interpretation, in the analyst's words"). Paste it below in place of the box, or tell the assistant to typeset it.
+\analyst{What each slope means (your sentences 1--5 from documentation/model\_interpretation.md), referring to Table~\ref{tab:reg}.}
+
+\analyst{How well the model fits, referring to Table~\ref{tab:fit} and Figures~\ref{fig:m1pred} and~\ref{fig:m1err}.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_m1_predicted_actual}
+\caption{\capRegPredicted}\label{fig:m1pred}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_m1_errors}
+\caption{\capRegErrors}\label{fig:m1err}
+\end{figure}
+
+\subsection{Classification: bad days (linear probability model)}\label{sec:classification}
+\analyst{The target (bad day: \pctBadDay\% of the \nAirportDaysOutcome\ airport-days with an outcome), the predictors (the same six) and why.}
+
+The fitted equation (slopes for each day of week and month are in Table~\ref{tab:cls}):
+\input{generated/eq_classification}
+
+\begin{table}[H]
+\centering\small
+\caption{Linear probability model of bad day on the six predictors: estimates (\nUsed\ airport-days). Day of week is compared with Monday and month with January.}\label{tab:cls}
+\input{generated/tab_cls_estimates}
+\end{table}
+
+\analyst{What each slope means (your sentences 6--10 and the closing statement from documentation/model\_interpretation.md), referring to Table~\ref{tab:cls}.}
+
+\analyst{How well the model fits: the classification table (Table~\ref{tab:confusion}), the share of predictions outside 0 to 1 (Table~\ref{tab:fit}) and Figure~\ref{fig:m2prob}.}
+
+\begin{table}[H]
+\centering\small
+\caption{Classification table at a cutoff of \cutoff\ (\nUsed\ airport-days).}\label{tab:confusion}
+\input{generated/tab_confusion}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_m2_probability}
+\caption{\capClsProbability}\label{fig:m2prob}
+\end{figure}
+
+\subsection{How well the two models fit}\label{sec:fit}
+\begin{table}[H]
+\centering\small
+\caption{Fit of the two models, measured on the same \nUsed\ airport-days used to fit them.}\label{tab:fit}
+\input{generated/tab_fit}
+\end{table}
+
+\subsection{Predictions for cases the manager cares about}\label{sec:scenarios}
+\analyst{Introduce the three cases and what the predictions show, referring to Table~\ref{tab:scenarios}. (The three cases were drafted by the assistant at your request; say so or replace them.)}
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Predictions from both models for three cases. All predictor values lie inside the range seen in the data.}\label{tab:scenarios}
+\input{generated/tab_scenarios}
+\end{table}
+{\small\input{generated/tab_scenario_descriptions}}

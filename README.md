@@ -47,7 +47,7 @@ Python 3.11 or later and the packages pinned in [requirements.txt](requirements.
    - Windows: `python -m venv .venv`, then `.venv\Scripts\activate`, then `python -m pip install -r requirements.txt`
 
    The line in the terminal now starts with `(.venv)`. If you close the terminal, repeat step 2's `cd` and the middle (`activate`) command before step 4.
-4. **Run everything:** `python scripts/run_all.py`. The first time, it downloads the raw data (about 1.0 GB), then runs the 19 steps in order and prints each one as it finishes, ending with "All 19 steps finished".
+4. **Run everything:** `python scripts/run_all.py`. The first time, it downloads the raw data (about 1.0 GB), then runs the 20 steps in order and prints each one as it finishes, ending with "All 20 steps finished".
 5. **Check the results:** `output/run_log.md` lists the time of each step and every file written; the tables are in `output/tables/`, the figures in `output/figures/`, and the documentation in `documentation/`.
 
 **Expected run time:** about 4 minutes the first time, including the download (4.1 minutes measured on 2026-12-17 on a fresh copy; the download took about 1 minute), and about 3 minutes after that (2.9-3.1 minutes measured), on the author's laptop (Apple Mac, 8 GB memory). Download time depends on your connection.
@@ -93,7 +93,8 @@ Run order is the order below; `run_all.py` runs them in this order, each in a fr
 | 17 | `16_model_regression.py` | Regression of share late on the six chosen predictors (all rows); estimates, fit, two figures, three worked rows | the table; `codebook.md` | `output/tables/model_regression_*.csv`; `output/figures/fig_m1_*.png/.pdf` | pandas, numpy, scipy, matplotlib |
 | 18 | `17_model_classification.py` | Linear probability model of bad day on the same predictors; estimates, fit, 0.5-cutoff table, figure | the table; `codebook.md` | `output/tables/model_classification_*.csv`; `output/figures/fig_m2_probability.png/.pdf` | pandas, numpy, scipy, matplotlib |
 | 19 | `18_model_scenarios.py` | Predictions from both models for three cases, with out-of-range flags | the table; both estimate tables | `output/tables/model_scenarios.csv` | pandas, numpy |
-| — | `run_all.py` | Runs `record_versions.py`, then steps 1-19 in order, and writes the run log | all of the above | `output/run_log.md` | standard library |
+| 20 | `19_report_tables.py` | Builds the generated parts of the static report: numbers, tables, equations, captions, problem statements, codebook and wrangling-log appendices, and copies of the figures | model, fit, scenario, cleaning and figure tables in `output/tables`; the table; `proposal.md`, `codebook.md`, `wrangling_log.md`; `output/figures/*.pdf` | `report/static/generated/*.tex`; `report/static/figures/*.pdf` | pandas, pyarrow |
+| — | `run_all.py` | Runs `record_versions.py`, then steps 1-20 in order, and writes the run log | all of the above | `output/run_log.md` | standard library |
 | — | `record_versions.py` | Finds every package the scripts import and records its installed version and the Python version (run first by `run_all.py`) | the import lines of every script | `requirements.txt`; `documentation/software_versions.txt` and `.md` | standard library |
 
 ## One-time setup after cloning with Git

@@ -1,0 +1,14 @@
+\begin{tabular}{@{}>{\raggedright}p{3.2cm}>{\raggedright}p{3.9cm}>{\raggedright}p{2.1cm}>{\raggedright}p{1.6cm}>{\raggedright}p{2.5cm}r@{}}
+\toprule
+Variable & Meaning & Role & Units & Range (observed) & Missing \\
+\midrule
+\texttt{share\_late} & Share of operated departures arriving 15+ minutes late & Regression target & proportion & 0 to 1 & 13 \tabularnewline
+\texttt{bad\_day} & Bad day (30\% or more of operated departures late) & Classification target & none & 0 to 1 & 13 \tabularnewline
+\texttt{share\_late\_7d\_lag2} & 7-day average share late, ending 2 days before & Predictor & proportion & 0.04 to 0.71 & 67 \tabularnewline
+\texttt{share\_late\_lag2} & Share late, 2 days before & Predictor & proportion & 0 to 1 & 13 \tabularnewline
+\texttt{mean\_delay\_lag2} & Average arrival delay, 2 days before (minutes) & Predictor & minutes & $-$25.75 to 290.91 & 13 \tabularnewline
+\texttt{flights\_scheduled} & Scheduled departures & Predictor & flights & 23 to 1268 & 0 \tabularnewline
+\texttt{day\_of\_week} & Day of Week & Predictor (category) & none & 1 to 7 & 0 \tabularnewline
+\texttt{month} & Month & Predictor (category) & none & 1 to 12 & 0 \tabularnewline
+\bottomrule
+\end{tabular}

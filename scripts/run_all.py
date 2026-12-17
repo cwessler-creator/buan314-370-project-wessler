@@ -35,6 +35,7 @@ ORDER = [
     "16_model_regression.py",
     "17_model_classification.py",
     "18_model_scenarios.py",
+    "19_report_tables.py",          # generated parts of the LaTeX report
 ]
 WATCH = ["data/processed", "output", "documentation", "docs"]
 

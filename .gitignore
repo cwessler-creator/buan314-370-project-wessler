@@ -63,3 +63,14 @@ data/processed/flights_clean.parquet
 
 # ---- Virtual environment made by the README steps ----
 .venv/
+
+# ---- LaTeX build files (compile in Overleaf; local test builds are not kept) ----
+report/static/*.aux
+report/static/*.log
+report/static/*.out
+report/static/*.toc
+report/static/*.bbl
+report/static/*.blg
+report/static/*.fls
+report/static/*.fdb_latexmk
+report/static/main.pdf
