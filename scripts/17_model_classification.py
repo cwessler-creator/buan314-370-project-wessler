@@ -74,7 +74,7 @@ r2 = 1 - sse / float(((y - y.mean()) ** 2).sum())
 se = np.sqrt(np.diag(np.linalg.inv(X.T @ X)) * sse / (n - p))
 t = b / se
 pd.DataFrame({"term": names, "label": labels, "estimate": b, "std_error": se, "t": t, "p_value": 2 * stats.t.sf(np.abs(t), n - p)}).to_csv(
-    TABLES / "model_classification_estimates.csv", index=False, float_format="%.6g")
+    TABLES / "model_classification_estimates.csv", index=False, float_format="%.10g")
 
 # ---- probabilities, classification table -------------------------------------------------------
 below, above = int((prob < 0).sum()), int((prob > 1).sum())
@@ -92,7 +92,7 @@ fit = pd.DataFrame([("rows in the table", n_all), ("rows used", n)] + [(f"left o
                     ("cutoff", CUTOFF), ("classified correctly", correct), ("classified correctly (share)", correct / n),
                     ("always guessing the more common category (no): correct", common), ("always guessing the more common category (share)", common / n),
                     ("actual yes rows", yes_n), ("share of yes rows", y.mean()), ("average predicted probability", prob.mean())], columns=["item", "value"])
-fit.to_csv(TABLES / "model_classification_fit.csv", index=False, float_format="%.6g")
+fit.to_csv(TABLES / "model_classification_fit.csv", index=False, float_format="%.10g")
 
 print(f"Rows used {n:,} of {n_all:,}; left out: " + ", ".join(f"{v} {k}" for v, k in left_out if k))
 print(f"R-squared {r2:.4f}")

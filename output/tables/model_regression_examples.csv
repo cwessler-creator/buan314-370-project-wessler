@@ -1,27 +1,27 @@
 origin,flight_date,term,estimate,value,product
-LAX,2019-04-29,Intercept,0.0760616,1,0.0760616
-LAX,2019-04-29,"7-day average share late, ending 2 days before",0.413892,0.13766,0.0569764
-LAX,2019-04-29,"Share late, 2 days before",0.159506,0.0954861,0.0152306
-LAX,2019-04-29,"Average arrival delay, 2 days before (minutes)",-0.000374902,-8.23264,0.00308643
-LAX,2019-04-29,Scheduled departures,2.83179e-05,704,0.0199358
-LAX,2019-04-29,Month: April (vs January),0.0126531,1,0.0126531
-LAX,2019-04-29,Predicted (sum),,,0.183944
-LAX,2019-04-29,Actual,,,0.232659
-SLC,2019-08-06,Intercept,0.0760616,1,0.0760616
-SLC,2019-08-06,"7-day average share late, ending 2 days before",0.413892,0.154052,0.0637608
-SLC,2019-08-06,"Share late, 2 days before",0.159506,0.139276,0.0222153
-SLC,2019-08-06,"Average arrival delay, 2 days before (minutes)",-0.000374902,0.732591,-0.00027465
-SLC,2019-08-06,Scheduled departures,2.83179e-05,364,0.0103077
-SLC,2019-08-06,Day of Week: Tuesday (vs Monday),-0.0308464,1,-0.0308464
-SLC,2019-08-06,Month: August (vs January),0.013384,1,0.013384
-SLC,2019-08-06,Predicted (sum),,,0.154608
-SLC,2019-08-06,Actual,,,0.151099
-ORF,2019-05-14,Intercept,0.0760616,1,0.0760616
-ORF,2019-05-14,"7-day average share late, ending 2 days before",0.413892,0.133448,0.0552329
-ORF,2019-05-14,"Share late, 2 days before",0.159506,0.141026,0.0224944
-ORF,2019-05-14,"Average arrival delay, 2 days before (minutes)",-0.000374902,-2.16667,0.000812288
-ORF,2019-05-14,Scheduled departures,2.83179e-05,76,0.00215216
-ORF,2019-05-14,Day of Week: Tuesday (vs Monday),-0.0308464,1,-0.0308464
-ORF,2019-05-14,Month: May (vs January),0.0138389,1,0.0138389
-ORF,2019-05-14,Predicted (sum),,,0.139746
-ORF,2019-05-14,Actual,,,0.105263
+LAX,2019-04-29,Intercept,0.07606157598,1,0.07606157598
+LAX,2019-04-29,"7-day average share late, ending 2 days before",0.4138919476,0.1376600951,0.05697640486
+LAX,2019-04-29,"Share late, 2 days before",0.1595058989,0.09548611111,0.01523059798
+LAX,2019-04-29,"Average arrival delay, 2 days before (minutes)",-0.0003749020362,-8.232638889,0.003086433083
+LAX,2019-04-29,Scheduled departures,2.831788526e-05,704,0.01993579122
+LAX,2019-04-29,Month: April (vs January),0.01265306393,1,0.01265306393
+LAX,2019-04-29,Predicted (sum),,,0.1839438671
+LAX,2019-04-29,Actual,,,0.2326589595
+SLC,2019-08-06,Intercept,0.07606157598,1,0.07606157598
+SLC,2019-08-06,"7-day average share late, ending 2 days before",0.4138919476,0.1540516879,0.06376075312
+SLC,2019-08-06,"Share late, 2 days before",0.1595058989,0.139275766,0.02221530625
+SLC,2019-08-06,"Average arrival delay, 2 days before (minutes)",-0.0003749020362,0.7325905292,-0.0002746496811
+SLC,2019-08-06,Scheduled departures,2.831788526e-05,364,0.01030771023
+SLC,2019-08-06,Day of Week: Tuesday (vs Monday),-0.03084639344,1,-0.03084639344
+SLC,2019-08-06,Month: August (vs January),0.01338400275,1,0.01338400275
+SLC,2019-08-06,Predicted (sum),,,0.1546083052
+SLC,2019-08-06,Actual,,,0.1510989011
+ORF,2019-05-14,Intercept,0.07606157598,1,0.07606157598
+ORF,2019-05-14,"7-day average share late, ending 2 days before",0.4138919476,0.1334475694,0.05523287439
+ORF,2019-05-14,"Share late, 2 days before",0.1595058989,0.141025641,0.02249442164
+ORF,2019-05-14,"Average arrival delay, 2 days before (minutes)",-0.0003749020362,-2.166666667,0.000812287745
+ORF,2019-05-14,Scheduled departures,2.831788526e-05,76,0.002152159279
+ORF,2019-05-14,Day of Week: Tuesday (vs Monday),-0.03084639344,1,-0.03084639344
+ORF,2019-05-14,Month: May (vs January),0.01383890537,1,0.01383890537
+ORF,2019-05-14,Predicted (sum),,,0.139745831
+ORF,2019-05-14,Actual,,,0.1052631579

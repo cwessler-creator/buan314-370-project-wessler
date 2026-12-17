@@ -72,11 +72,11 @@ t = b / se
 pval = 2 * stats.t.sf(np.abs(t), n - p)
 
 est = pd.DataFrame({"term": names, "label": labels, "estimate": b, "std_error": se, "t": t, "p_value": pval})
-est.to_csv(TABLES / "model_regression_estimates.csv", index=False, float_format="%.6g")
+est.to_csv(TABLES / "model_regression_estimates.csv", index=False, float_format="%.10g")
 fit = pd.DataFrame([("rows in the table", n_all), ("rows used", n)] + [(f"left out: {v} missing", k) for v, k in left_out] +
                    [("columns in the model (with intercept)", p), ("R-squared", r2), ("RMSE (proportion)", rmse), ("RMSE (percentage points)", rmse * 100),
                     ("mean of share_late (proportion)", y.mean())], columns=["item", "value"])
-fit.to_csv(TABLES / "model_regression_fit.csv", index=False, float_format="%.6g")
+fit.to_csv(TABLES / "model_regression_fit.csv", index=False, float_format="%.10g")
 
 print(f"Rows used {n:,} of {n_all:,}; left out: " + ", ".join(f"{v} {k}" for v, k in left_out if k))
 print(f"R-squared {r2:.4f}; RMSE {rmse:.4f} (proportion) = {rmse * 100:.2f} percentage points")
@@ -136,4 +136,4 @@ for i in pick:
     assert abs(total - pred[i]) < 1e-12
     rows.append({"origin": r.origin, "flight_date": f"{r.flight_date:%Y-%m-%d}", "term": "Predicted (sum)", "product": total})
     rows.append({"origin": r.origin, "flight_date": f"{r.flight_date:%Y-%m-%d}", "term": "Actual", "product": r[TARGET]})
-pd.DataFrame(rows).to_csv(TABLES / "model_regression_examples.csv", index=False, float_format="%.6g")
+pd.DataFrame(rows).to_csv(TABLES / "model_regression_examples.csv", index=False, float_format="%.10g")

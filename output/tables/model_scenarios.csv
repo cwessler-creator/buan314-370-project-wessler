@@ -1,0 +1,4 @@
+case,description,share_late_7d_lag2,share_late_lag2,mean_delay_lag2,flights_scheduled,day_of_week,month,predicted_share_late_pct,predicted_probability_bad_day,outside_data_range
+1. Busiest hub after a rough week,"A hub the size of ORD (980 scheduled departures) on a Friday in June, after a week at about the 90th percentile of lateness",0.300000,0.350000,22.000000,980,Friday,June,32.401946,0.398948,none
+2. Typical mid-size airport,"An airport the size of BNA (236 scheduled departures) on a Wednesday in October, after an ordinary week (about the median)",0.180000,0.170000,3.000000,236,Wednesday,October,16.138736,0.092932,none
+3. Large airport two days after a storm,"An airport the size of EWR (430 scheduled departures) on a Thursday in December, after a week near the 99th percentile",0.430000,0.600000,56.000000,430,Thursday,December,37.719172,0.584783,none

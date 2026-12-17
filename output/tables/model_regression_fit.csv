@@ -9,7 +9,7 @@ left out: flights_scheduled missing,0
 left out: day_of_week missing,0
 left out: month missing,0
 columns in the model (with intercept),22
-R-squared,0.20181
-RMSE (proportion),0.104665
-RMSE (percentage points),10.4665
-mean of share_late (proportion),0.195604
+R-squared,0.2018098145
+RMSE (proportion),0.1046650222
+RMSE (percentage points),10.46650222
+mean of share_late (proportion),0.1956040392

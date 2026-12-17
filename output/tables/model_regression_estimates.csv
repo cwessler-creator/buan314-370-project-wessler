@@ -1,23 +1,23 @@
 term,label,estimate,std_error,t,p_value
-const,Intercept,0.0760616,0.00246074,30.9101,4.19986e-208
-share_late_7d_lag2,"7-day average share late, ending 2 days before",0.413892,0.00754294,54.8714,0
-share_late_lag2,"Share late, 2 days before",0.159506,0.00881825,18.0882,6.2513e-73
-mean_delay_lag2,"Average arrival delay, 2 days before (minutes)",-0.000374902,6.77146e-05,-5.5365,3.09894e-08
-flights_scheduled,Scheduled departures,2.83179e-05,2.00489e-06,14.1244,3.1886e-45
-day_of_week=2,Day of Week: Tuesday (vs Monday),-0.0308464,0.00162424,-18.9913,3.51298e-80
-day_of_week=3,Day of Week: Wednesday (vs Monday),-0.0260994,0.0016262,-16.0493,7.68762e-58
-day_of_week=4,Day of Week: Thursday (vs Monday),0.00953383,0.00162498,5.86703,4.46054e-09
-day_of_week=5,Day of Week: Friday (vs Monday),0.0125782,0.00162427,7.74393,9.79349e-15
-day_of_week=6,Day of Week: Saturday (vs Monday),-0.0210516,0.00163099,-12.9072,4.61893e-38
-day_of_week=7,Day of Week: Sunday (vs Monday),0.000362396,0.00163088,0.222209,0.824152
-month=2,Month: February (vs January),0.0212741,0.00225134,9.44953,3.52421e-21
-month=3,Month: March (vs January),0.00285442,0.00218822,1.30445,0.192086
-month=4,Month: April (vs January),0.0126531,0.00220915,5.72756,1.02382e-08
-month=5,Month: May (vs January),0.0138389,0.00219251,6.31191,2.77582e-10
-month=6,Month: June (vs January),0.0358813,0.00201592,17.799,1.10648e-70
-month=7,Month: July (vs January),0.0206656,0.00200392,10.3126,6.49459e-25
-month=8,Month: August (vs January),0.013384,0.00219161,6.10693,1.02202e-09
-month=9,Month: September (vs January),-0.0191956,0.00225673,-8.50591,1.84367e-17
-month=10,Month: October (vs January),0.00425034,0.00221261,1.92097,0.0547409
-month=11,Month: November (vs January),-0.0163228,0.00223314,-7.30934,2.71875e-13
-month=12,Month: December (vs January),0.0267371,0.00219243,12.1952,3.62979e-34
+const,Intercept,0.07606157598,0.00246073763,30.91007146,4.199863617e-208
+share_late_7d_lag2,"7-day average share late, ending 2 days before",0.4138919476,0.007542943915,54.87140727,0
+share_late_lag2,"Share late, 2 days before",0.1595058989,0.008818245069,18.08816807,6.251295581e-73
+mean_delay_lag2,"Average arrival delay, 2 days before (minutes)",-0.0003749020362,6.771459485e-05,-5.536502685,3.098938015e-08
+flights_scheduled,Scheduled departures,2.831788526e-05,2.004887651e-06,14.124425,3.188597899e-45
+day_of_week=2,Day of Week: Tuesday (vs Monday),-0.03084639344,0.001624236284,-18.99132149,3.512983472e-80
+day_of_week=3,Day of Week: Wednesday (vs Monday),-0.02609942789,0.001626202068,-16.04931417,7.687618002e-58
+day_of_week=4,Day of Week: Thursday (vs Monday),0.00953383004,0.00162498401,5.867030062,4.460539537e-09
+day_of_week=5,Day of Week: Friday (vs Monday),0.01257824837,0.001624272356,7.743928116,9.793486102e-15
+day_of_week=6,Day of Week: Saturday (vs Monday),-0.02105163841,0.001630993698,-12.90724693,4.618934305e-38
+day_of_week=7,Day of Week: Sunday (vs Monday),0.0003623958928,0.00163088189,0.2222085456,0.8241523186
+month=2,Month: February (vs January),0.02127409932,0.002251339394,9.449530078,3.524213096e-21
+month=3,Month: March (vs January),0.002854416275,0.002188216489,1.304448755,0.1920857586
+month=4,Month: April (vs January),0.01265306393,0.002209153375,5.727562456,1.023823076e-08
+month=5,Month: May (vs January),0.01383890537,0.00219250655,6.311910619,2.775821142e-10
+month=6,Month: June (vs January),0.03588130451,0.002015916534,17.79900304,1.106481124e-70
+month=7,Month: July (vs January),0.02066558238,0.002003921716,10.31256971,6.494586245e-25
+month=8,Month: August (vs January),0.01338400275,0.002191607912,6.106933033,1.022019842e-09
+month=9,Month: September (vs January),-0.01919557315,0.002256733551,-8.5059103,1.843667803e-17
+month=10,Month: October (vs January),0.004250338936,0.002212605808,1.92096528,0.05474094461
+month=11,Month: November (vs January),-0.01632281775,0.002233144803,-7.309341393,2.718745653e-13
+month=12,Month: December (vs January),0.02673706467,0.0021924318,12.19516368,3.629790708e-34
