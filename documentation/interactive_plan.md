@@ -25,7 +25,7 @@ Source for every view: data/processed/airport_days.parquet (58,534 airport-days,
 - Control 1: airport (drop-down: "All airports" then the 74 airports, highest mean share late first). Starting value: "All airports".
 - Control 2: period (buttons: "Both periods", "2019", "June 2021-July 2022"). Starting value: "Both periods".
 - Chart: mean share late by day of week (Monday to Sunday) for the choice, with the number of airport-days under each bar. At the starting values it matches the left panel of figure 6 (Friday 21.5%, Tuesday 17.4%).
-- Summary table that updates: number of airport-days; mean share late; median is not possible from sums, so it is left out; bad days (30% or more late) as a count and percentage; mean average delay; highest and lowest day of week with their means and counts. A day with fewer than 30 airport-days is flagged (a single airport in one period has 52-53 of each day, so this should not happen).
+- Summary table that updates: number of airport-days; mean share late; median is not possible from sums, so it is left out; bad days (30% or more late) as a count and percentage; mean average delay; highest and lowest day of week with their means and counts. A day with fewer than 30 airport-days is flagged (a single airport in one period has 52 to 61 of each day, so this should not happen).
 
 ## Where the data are larger than about 5,000 points
 
