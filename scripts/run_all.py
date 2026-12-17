@@ -1,13 +1,12 @@
 """Master script: runs every numbered script in order, each in a fresh Python process, and reports each
 step as it finishes. Stops at the first step that fails.
 
-Also records the Python and package versions in documentation/software_versions.md, and writes the
+First runs record_versions.py (Python and package versions: requirements.txt and
+documentation/software_versions.txt and .md), and at the end writes the
 run's timings and the list of files it wrote to output/run_log.md.
 
 Run from the project folder or anywhere: python3 scripts/run_all.py
 """
-import importlib.metadata as md
-import platform
 import subprocess
 import sys
 import time
@@ -37,7 +36,6 @@ ORDER = [
     "17_model_classification.py",
     "18_model_scenarios.py",
 ]
-PACKAGES = ["pandas", "pyarrow", "numpy", "matplotlib", "scipy", "requests"]
 WATCH = ["data/processed", "output", "documentation", "docs"]
 
 
@@ -45,16 +43,14 @@ def snapshot():
     return {p: p.stat().st_mtime_ns for d in WATCH for p in (ROOT / d).rglob("*") if p.is_file() and p.name != ".DS_Store"}
 
 
-versions = {p: md.version(p) for p in PACKAGES}
-(ROOT / "documentation" / "software_versions.md").write_text(
-    "# Software versions\n\nWritten by scripts/run_all.py on every run. These are the versions the results were produced with.\n\n"
-    f"| Software | Version |\n|---|---|\n| Python | {platform.python_version()} |\n| Operating system | {platform.system()} {platform.release()} ({platform.machine()}) |\n"
-    + "".join(f"| {p} | {v} |\n" for p, v in versions.items()))
+v = subprocess.run([sys.executable, str(SCRIPTS / "record_versions.py")], cwd=ROOT, capture_output=True, text=True)
+if v.returncode != 0:
+    sys.exit(v.stdout + v.stderr)
 
 before = snapshot()
 start = time.time()
 timings = []
-print(f"Python {platform.python_version()}; " + ", ".join(f"{p} {v}" for p, v in versions.items()))
+print(v.stdout.strip())
 for k, name in enumerate(ORDER, start=1):
     t0 = time.time()
     r = subprocess.run([sys.executable, str(SCRIPTS / name)], cwd=ROOT, capture_output=True, text=True)

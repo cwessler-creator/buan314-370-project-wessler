@@ -34,7 +34,7 @@ An exploratory analysis, in Python, of U.S. flight delays at large airports, wri
 
 ## Software
 
-Python 3.11 or later and six packages, pinned in [requirements.txt](requirements.txt). The versions the results were produced with (Python 3.11.5, pandas 3.0.1, pyarrow 26.0.1, numpy 2.4.3, matplotlib 3.10.8, scipy 1.17.1, requests 2.32.5) are recorded on every run in [documentation/software_versions.md](documentation/software_versions.md). A computer with 8 GB of memory is enough; the scripts read only the columns they need.
+Python 3.11 or later and six packages, pinned in [requirements.txt](requirements.txt). The versions the results were produced with (Python 3.11.5, pandas 3.0.1, pyarrow 26.0.1, numpy 2.4.3, matplotlib 3.10.8, scipy 1.17.1, requests 2.32.5) are recorded on every run in [documentation/software_versions.txt](documentation/software_versions.txt) (plain text) and [software_versions.md](documentation/software_versions.md). To restore them, install that Python version and run `python3 -m pip install -r requirements.txt`, which installs exactly the recorded package versions. A computer with 8 GB of memory is enough; the scripts read only the columns they need.
 
 ## How to run everything
 
@@ -87,7 +87,8 @@ Run order is the order below; `run_all.py` runs them in this order, each in a fr
 | 17 | `16_model_regression.py` | Regression of share late on the six chosen predictors (all rows); estimates, fit, two figures, three worked rows | the table; `codebook.md` | `output/tables/model_regression_*.csv`; `output/figures/fig_m1_*.png/.pdf` | pandas, numpy, scipy, matplotlib |
 | 18 | `17_model_classification.py` | Linear probability model of bad day on the same predictors; estimates, fit, 0.5-cutoff table, figure | the table; `codebook.md` | `output/tables/model_classification_*.csv`; `output/figures/fig_m2_probability.png/.pdf` | pandas, numpy, scipy, matplotlib |
 | 19 | `18_model_scenarios.py` | Predictions from both models for three cases, with out-of-range flags | the table; both estimate tables | `output/tables/model_scenarios.csv` | pandas, numpy |
-| — | `run_all.py` | Runs steps 1-19 in order, records software versions, writes the run log | all of the above | `documentation/software_versions.md`; `output/run_log.md` | standard library |
+| — | `run_all.py` | Runs `record_versions.py`, then steps 1-19 in order, and writes the run log | all of the above | `output/run_log.md` | standard library |
+| — | `record_versions.py` | Finds every package the scripts import and records its installed version and the Python version (run first by `run_all.py`) | the import lines of every script | `requirements.txt`; `documentation/software_versions.txt` and `.md` | standard library |
 
 ## One-time setup after cloning with Git
 
