@@ -1,4 +1,13 @@
 \clearpage
 \section{AI-use statement}\label{app:ai}
-% The README holds a draft written by the assistant at your request; the statement here must be in your own words.
-\analyst{Your AI-use statement: which assistant you used, for what, what you decided, and how the work was checked (documentation/prompt\_log.md is the record).}
+\begin{assistantdraft}
+This statement was drafted by the assistant at the analyst's request (the same draft is in the repository's README); it must be rewritten in the analyst's own words.
+
+I used Anthropic's Claude as an assistant throughout: in a claude.ai chat for Parts 1-2 (problem statements, first data inspection, viability scorecard), and in Claude Code for Part 3 onward. Claude wrote and ran all of the Python code, drafted most of the documentation, and explained each step in plain English. I made the decisions: the decision-maker and problem statements, the rescope to airport-days, each of the 21 cleaning steps, the exploration plan, the figure choices and the predictors in both models.
+
+Some text was drafted by Claude at my request and is marked as such where it appears: the "What I found" cells of the exploration plan, the figure titles, the expected direction of each slope, the three scenario cases and the first draft of the model interpretation. I rewrote the model interpretation and the explanation of the opposite signs in my own words.
+
+The work was checked by: rechecking tables 5a and 8a by hand in a spreadsheet; a validation script (11\_validate.py) that tests the analysis table against the codebook and wrangling log; comparing every plotted value with a table written by a different script; working three model predictions out by hand; and comparing the correlations with the original Prompt 2.3 matrices. Every prompt, a summary of what Claude did and the files it changed are in documentation/prompt\_log.md.
+
+The report text in blue was drafted by Claude on 2026-12-17 at my request, for me to rewrite.
+\end{assistantdraft}

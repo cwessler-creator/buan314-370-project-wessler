@@ -1,5 +1,9 @@
 \section{Data}\label{sec:data}
-\analyst{Source and provenance in one paragraph, citing \citet{mulla2022} and \citet{bts_ontime}; what one row is; size and coverage (\nAirportDays\ airport-days at \nAirports\ airports, \dateFirst\ to \dateLast, built from \nFlightsRaw\ flights). Refer to Table~\ref{tab:variables}.}
+\begin{assistantdraft}
+The data are the Bureau of Transportation Statistics' Marketing Carrier On-Time Performance table \citep{bts_ontime}, which U.S. airlines above a revenue threshold must file every month for each domestic nonstop flight. The project uses the copy published on Kaggle by \citet{mulla2022} (version 4, license CC0: Public Domain), which combines the monthly files into one file per year. Five files covering \nFlightsRaw\ flights were downloaded and checked against recorded checksums by the project's first script; the full provenance record is in the repository (documentation/data\_provenance.md).
+
+One row of the analysis table is one large airport on one day. A large airport averages 50 or more scheduled departures a day over the study period. The table holds \nAirportDays\ airport-days at \nAirports\ airports, from \dateFirst\ to \dateLast, leaving out January 2020 to May 2021 (Section~\ref{sec:preparation}). For each airport-day it records the day's outcomes, the airport's history up to two days before, the number of departures scheduled, and the calendar. Table~\ref{tab:variables} lists the variables used in this report; Appendix~\ref{app:codebook} defines every variable.
+\end{assistantdraft}
 
 \begin{table}[H]
 \centering\small

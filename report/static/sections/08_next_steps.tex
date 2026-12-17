@@ -1,7 +1,11 @@
 \section{Next steps}\label{sec:next}
-\analyst{How the predictions could be tested and improved in BUAN 381.}
+\begin{assistantdraft}
+\paragraph{Testing and improving the predictions in BUAN 381.} The first test is to fit the models on earlier days and measure their error on later days they have not seen, for example fitting on 2019 and testing on June 2021 to July 2022, or rolling forward one month at a time. The same test can compare the models with simple rules, such as predicting tomorrow from the 7-day average alone. Improvements to try include the airport itself as a predictor, weather forecasts for the next day, and models better suited to a yes-or-no target, such as logistic regression, whose predictions stay between 0 and 1.
+\end{assistantdraft}
 
-The prescriptive statement, as written in the proposal:
+\paragraph{The prescriptive problem.} As written in the proposal:
 \begin{quote}\input{generated/statement_prescriptive}\end{quote}
 
-\analyst{The decision, the objective, the constraint, and what further data it would need.}
+\begin{assistantdraft}
+\paragraph{Decision, objective, constraints and data needed.} The decision is how many reserve crews to stage at each large airport for the next day. The objective is to minimize the number of forecast late-arriving departures left after crews are staged. The constraints are the nationwide pool of reserve crews and the limit per airport stated above, with each additional crew at an airport preventing a smaller share of its forecast late departures. The forecasts come from the regression in Section~\ref{sec:regression}. The data this would need, which the on-time records do not hold, are the airline's actual reserve pool and where crews are based, how many late departures a staged crew actually prevents, the cost of staging a crew and of a late or cancelled flight, and the airline's own schedule by airport for the next day.
+\end{assistantdraft}

@@ -1,69 +1,94 @@
 \section{Exploratory analysis}\label{sec:exploration}
-\analyst{One or two sentences introducing the sub-questions (documentation/eda\_plan.md). Section 4 is organized by sub-question; each figure is referred to in your text and followed by what it shows, with numbers.}
+\begin{assistantdraft}
+The exploration followed twelve sub-questions written before any analysis (documentation/eda\_plan.md in the repository). This section reports the six that answer the descriptive statement most directly: how the two outcomes relate, and how share late differs by airport, day of week, month and period, ending with the correlations that guided the models. Every average is over airport-days, each counting once, and is given with the number of airport-days behind it.
+\end{assistantdraft}
 
-\subsection{Sub-question 4: how share late and average delay move together}\label{sec:sq4}
-\analyst{Your text for this sub-question, referring to Figure~\ref{fig:outcomes}, then what the figure shows, with numbers and the count behind each (the table behind the figure is output/tables/fig\_04.csv).}
+\subsection{How share late and average delay move together}\label{sec:sq4}
+\begin{assistantdraft}
+The problem statement names two outcomes: the share of operated departures arriving 15 or more minutes late, and the average arrival delay. Figure~\ref{fig:outcomes} plots one against the other for every airport-day.
+\end{assistantdraft}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{fig_04_two_outcomes}
+\includegraphics[width=0.68\linewidth]{fig_04_two_outcomes}
 \caption{\capOutcomes}\label{fig:outcomes}
 \end{figure}
 
-\analyst{What Figure~\ref{fig:outcomes} shows, with numbers.}
+\begin{assistantdraft}
+Figure~\ref{fig:outcomes} shows that the two outcomes rise together: their correlation is \corrDelay\ (\corrDelayN\ airport-days), and the average delay rises in every 10-point band of share late, faster at the high end. Both are measured on the same flights, so part of this agreement is built in. Because they tell nearly the same story, the rest of the report concentrates on share late, the measure the targets are built on.
+\end{assistantdraft}
 
-\subsection{Sub-question 5: which airports have the highest share late}\label{sec:sq5}
-\analyst{Your text for this sub-question, referring to Figure~\ref{fig:airports}, then what the figure shows, with numbers and the count behind each (the table behind the figure is output/tables/fig\_05.csv).}
+\subsection{Which airports run late most often}\label{sec:sq5}
+\begin{assistantdraft}
+Figure~\ref{fig:airports} ranks the \nAirports\ airports by their average share late over the whole study period.
+\end{assistantdraft}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{fig_05_airports}
+\includegraphics[width=0.6\linewidth]{fig_05_airports}
 \caption{\capAirports}\label{fig:airports}
 \end{figure}
 
-\analyst{What Figure~\ref{fig:airports} shows, with numbers.}
+\begin{assistantdraft}
+Figure~\ref{fig:airports} shows a wide spread. \apTop\ had the highest average share late, \apTopPct\% (\apTopN\ airport-days), and \apLow\ the lowest, \apLowPct\% (\apLowN). The busiest airports are not necessarily the latest: \apBusy, with the most scheduled departures (\apBusyFlights\ a day on average), ranks \apBusyRank{}th (\apBusyPct\%), and \apSecond, the second busiest (\apSecondFlights\ a day), ranks \apSecondRank{}th (\apSecondPct\%). Bad days are concentrated as well: \apTopBad\% of \apTop's airport-days were bad days, against \apLowBad\% at \apLow.
+\end{assistantdraft}
 
-\subsection{Sub-question 6: days of the week}\label{sec:sq6}
-\analyst{Your text for this sub-question, referring to Figure~\ref{fig:days}, then what the figure shows, with numbers and the count behind each (the table behind the figure is output/tables/fig\_06.csv).}
+\subsection{Days of the week}\label{sec:sq6}
+\begin{assistantdraft}
+Figure~\ref{fig:days} compares the days of the week, for all airport-days and within each third of the airports' traffic.
+\end{assistantdraft}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{fig_06_day_of_week}
+\includegraphics[width=0.68\linewidth]{fig_06_day_of_week}
 \caption{\capDays}\label{fig:days}
 \end{figure}
 
-\analyst{What Figure~\ref{fig:days} shows, with numbers.}
+\begin{assistantdraft}
+Figure~\ref{fig:days} shows that \dayHigh{} had the highest average share late, \dayHighPct\% (\dayHighN\ airport-days), and \dayLow{} the lowest, \dayLowPct\% (\dayLowN), a gap of \dayGap\ percentage points. Bad days were most common on \dayBadHigh{} (\dayBadHighPct\% of \dayBadHighN\ airport-days) and least common on \dayLow{} (\dayLowBad\%). The right panel shows that every day is later on an airport's busiest days than on its quietest, so part of the difference between days comes from how busy they are.
+\end{assistantdraft}
 
-\subsection{Sub-question 7: months}\label{sec:sq7}
-\analyst{Your text for this sub-question, referring to Figure~\ref{fig:months}, then what the figure shows, with numbers and the count behind each (the table behind the figure is output/tables/fig\_07.csv).}
+\subsection{Months}\label{sec:sq7}
+\begin{assistantdraft}
+Figure~\ref{fig:months} compares the calendar months, separately for 2019 and for June 2021 to July 2022.
+\end{assistantdraft}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{fig_07_months}
+\includegraphics[width=0.68\linewidth]{fig_07_months}
 \caption{\capMonths}\label{fig:months}
 \end{figure}
 
-\analyst{What Figure~\ref{fig:months} shows, with numbers.}
+\begin{assistantdraft}
+Figure~\ref{fig:months} shows that \monHigh{} had the highest average share late, \monHighPct\% (\monHighN\ airport-days over both periods), and \monLow{} the lowest, \monLowPct\% (\monLowN), a gap of \monGap\ points; the same two months are highest and lowest in each period. Bad days follow the same pattern: \monHighBad\% of \monHigh{} airport-days (\monHighBadN) against \monLowBad\% in \monLow{} (\monLowBadN). Each period contains only one or two of each month, so the data cannot show whether this is a lasting seasonal pattern.
+\end{assistantdraft}
 
-\subsection{Sub-question 10: airports in the two periods}\label{sec:sq10}
-\analyst{Your text for this sub-question, referring to Figure~\ref{fig:periods}, then what the figure shows, with numbers and the count behind each (the table behind the figure is output/tables/fig\_10.csv).}
+\subsection{Airports in the two periods}\label{sec:sq10}
+\begin{assistantdraft}
+Figure~\ref{fig:periods} compares each airport's average share late in 2019 with its average from June 2021 to July 2022.
+\end{assistantdraft}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{fig_10_two_periods}
+\includegraphics[width=0.66\linewidth]{fig_10_two_periods}
 \caption{\capPeriods}\label{fig:periods}
 \end{figure}
 
-\analyst{What Figure~\ref{fig:periods} shows, with numbers.}
+\begin{assistantdraft}
+Figure~\ref{fig:periods} shows that \perHigher\ of \perAll\ airports had a higher share late in the later period, by \perRise\ points on average. The two periods agree only partly: across airports, the averages in the two periods correlate \perCorr. An airport's lateness in one period is therefore a rough guide to the next, not a fixed trait, and the data do not show why ranks changed.
+\end{assistantdraft}
 
-\subsection{Sub-question 12: the correlation matrix}\label{sec:sq12}
-\analyst{Your text for this sub-question, referring to Figure~\ref{fig:correlations}, then what the figure shows, with numbers and the count behind each (the table behind the figure is output/tables/fig\_12.csv).}
+\subsection{The correlation matrix}\label{sec:sq12}
+\begin{assistantdraft}
+Figure~\ref{fig:correlations} shows how the outcomes relate to the measures the manager knows the day before.
+\end{assistantdraft}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{fig_12_correlations}
+\includegraphics[width=0.68\linewidth]{fig_12_correlations}
 \caption{\capCorrelations}\label{fig:correlations}
 \end{figure}
 
-\analyst{What Figure~\ref{fig:correlations} shows, with numbers.}
-
+\begin{assistantdraft}
+Figure~\ref{fig:correlations} shows that an airport's recent history is more closely related to the day's lateness than its traffic is. The 7-day average share late, ending two days before, correlates \corrSevenDay\ with share late (\corrSevenDayN\ airport-days) and \corrSevenDayBad\ with bad day; the share late two days before correlates \corrLagTwo\ (\corrLagTwoN). Scheduled departures correlate only \corrSched\ (\corrSchedN). The history measures also move together: share late and average delay two days before correlate \corrLagPair\ (\corrLagPairN), which matters for reading the models' slopes in Section~\ref{sec:models}.
+\end{assistantdraft}

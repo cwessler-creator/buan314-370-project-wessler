@@ -1,4 +1,12 @@
 \section*{Executive summary}
 \addcontentsline{toc}{section}{Executive summary}
-\analyst{At most 250 words: the problem, the data, your three main findings with numbers, what the models can and cannot predict, and what you recommend. Numbers available as commands include \texttt{\textbackslash nAirportDays} (\nAirportDays), \texttt{\textbackslash nAirports} (\nAirports), \texttt{\textbackslash pctBadDay} (\pctBadDay), \texttt{\textbackslash rsqReg} (\rsqReg), \texttt{\textbackslash rmseRegPts} (\rmseRegPts); the full list is in generated/numbers.tex.}
+\begin{assistantdraft}
+An airline's operations control manager decides each afternoon where to stage reserve crews for the next day. This report asks which large U.S. airports, days and months have the highest share of departures arriving 15 or more minutes late, and whether that share can be predicted the day before. The data are the Bureau of Transportation Statistics on-time records, grouped into \nAirportDays\ airport-days at \nAirports\ large airports in 2019 and June 2021 to July 2022.
+
+Three findings stand out. First, airports differ widely: \apTop's departures arrived late on \apTopPct\% of operated flights on an average day (\apTopN\ airport-days), against \apLowPct\% at \apLow\ (\apLowN). Second, timing matters: \dayHigh{} averaged \dayHighPct\% and \dayLow{} \dayLowPct\%; \monHigh{} averaged \monHighPct\% and \monLow{} \monLowPct\%. Third, an airport's recent history is the best single signal: its 7-day average share late, ending two days before, correlates \corrSevenDay\ with the day's share late (\corrSevenDayN\ airport-days).
+
+A regression on that history, traffic, day and month explains \rsqReg\ of the variation in share late, with a typical error of \rmseRegPts\ percentage points. A linear probability model of ``bad days'' (30\% or more late) ranks airport-days usefully but, at a \cutoff\ cutoff, flags only \nPredYes\ of \nUsed\ airport-days and misses most of the \nActualYes\ actual bad days. Both were judged on the same days they were fitted to.
+
+The manager should use the models' predicted share late as a ranking for staging crews, weighted toward airports with high recent lateness, and test the models on later days before relying on them.
+\end{assistantdraft}
 \clearpage

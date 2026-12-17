@@ -1,51 +1,78 @@
 \section{Predictive models}\label{sec:models}
-\analyst{Introduce the two problems: the regression problem (share late) and the classification problem (bad day). Both are ordinary least squares fitted on all \nUsed\ airport-days with the target and all predictors (\nLeftOut\ left out: \nLeftOutTarget\ with no target, \nLeftOutHistory\ with an incomplete 7-day history).}
+\begin{assistantdraft}
+The predictive statement asks for two forecasts made the day before: the share of an airport's operated departures that will arrive late (a number, so a regression problem) and whether the day will be a bad day (yes or no, a classification problem). Both models are ordinary least squares fitted on every airport-day that has the target and all predictors: \nUsed\ airport-days. \nLeftOut\ were left out: \nLeftOutTarget\ with no outcome and \nLeftOutHistory\ whose 7-day history was incomplete. The data were not split, so each model's fit is measured on the same days it was fitted to.
+
+Both models use the same six predictors, chosen by the analyst. Each is known the afternoon before and was related to the outcomes in the exploration (Section~\ref{sec:sq12}): the 7-day average share late ending two days before (correlation \corrSevenDay\ with share late), the share late two days before (\corrLagTwo), the average delay two days before, the number of departures scheduled (\corrSched), the day of week and the month (Sections~\ref{sec:sq6} and~\ref{sec:sq7}). Day of week and month enter as categories, compared with Monday and January. The share late and average delay two days before move closely together (\corrLagPair), so their two slopes are hard to read one at a time.
+\end{assistantdraft}
 
 \subsection{Regression: share of departures arriving late}\label{sec:regression}
-\analyst{The target, the predictors and why you chose them (documentation/model\_plan.md).}
-
-The fitted equation (slopes for each day of week and month are in Table~\ref{tab:reg}):
+\begin{assistantdraft}
+The target is share late. The fitted equation is below; the slopes for each day of week and month, with their standard errors, are in the left half of Table~\ref{tab:estimates}.
+\end{assistantdraft}
 \input{generated/eq_regression}
 
 \begin{table}[H]
-\centering\small
-\caption{Regression of share late on the six predictors: estimates (\nUsed\ airport-days). Day of week is compared with Monday and month with January.}\label{tab:reg}
-\input{generated/tab_reg_estimates}
+\centering\footnotesize
+\caption{Estimates of both models (\nUsed\ airport-days each). Day of week is compared with Monday and month with January.}\label{tab:estimates}
+\input{generated/tab_estimates}
 \end{table}
 
-% Your interpretation of each slope is saved in documentation/model_interpretation.md
-% ("Interpretation, in the analyst's words"). Paste it below in place of the box, or tell the assistant to typeset it.
-\analyst{What each slope means (your sentences 1--5 from documentation/model\_interpretation.md), referring to Table~\ref{tab:reg}.}
+What the slopes mean, in the analyst's words (from Table~\ref{tab:estimates}):
+\begin{enumerate}
+\item[1.] Keeping all other predictors constant, an airport-day with a 7-day average share late (ending 2 days earlier) that is 1 percentage point higher has a predicted share late that is 0.41 percentage points higher (slope 0.413892).
+\item[2.] Holding the other variables constant, an airport-day with a share late 2 days earlier that is 1 percentage point higher has a predicted share late that is 0.16 percentage points higher (slope 0.159506).
+\item[3.] Holding the other predictors constant, an airport-day with an average delay 2 days earlier that is 1 minute longer has a predicted share late that is 0.04 percentage points lower (slope $-$0.000375).
+\item[4.] Holding the other predictors constant, an airport-day with 100 additional scheduled departures has a predicted share late that is 0.28 percentage points higher (slope 0.0000283).
+\item[5.] Days and months: The predicted share late on each day or month is compared with Monday or January, respectively, while keeping the other predictors constant.
+\end{enumerate}
 
-\analyst{How well the model fits, referring to Table~\ref{tab:fit} and Figures~\ref{fig:m1pred} and~\ref{fig:m1err}.}
+\begin{assistantdraft}
+The share late two days before and the average delay two days before carry opposite signs although both are measures of recent lateness. The analyst's explanation:
+\end{assistantdraft}
+\begin{quote}
+The average delay two days before departure moves closely with the share of flights delayed two days before (r = 0.89). Since that share is already controlled for, the delay coefficient only captures the less common days when the two measures do not move together. Its negative sign reflects those situations and does not suggest that longer delays lead to fewer late departures.
+\end{quote}
+
+\begin{assistantdraft}
+Table~\ref{tab:fit} shows that the regression explains \rsqReg\ of the variation in share late, with a typical error of \rmseRegPts\ percentage points. Figure~\ref{fig:m1pred} shows predictions that rise with the actual values but are compressed toward the middle: the model rarely predicts very low or very high days. Figure~\ref{fig:m1err} shows errors that average zero, as they must for this kind of model, but spread widely, with the largest errors on days far later than predicted.
+\end{assistantdraft}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\linewidth]{fig_m1_predicted_actual}
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig_m1_predicted_actual}
 \caption{\capRegPredicted}\label{fig:m1pred}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.85\linewidth]{fig_m1_errors}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig_m1_errors}
 \caption{\capRegErrors}\label{fig:m1err}
+\end{minipage}
 \end{figure}
 
 \subsection{Classification: bad days (linear probability model)}\label{sec:classification}
-\analyst{The target (bad day: \pctBadDay\% of the \nAirportDaysOutcome\ airport-days with an outcome), the predictors (the same six) and why.}
-
-The fitted equation (slopes for each day of week and month are in Table~\ref{tab:cls}):
+\begin{assistantdraft}
+The target is bad day: 1 when 30\% or more of operated departures arrived late, 0 otherwise; \pctBadDay\% of the \nAirportDaysOutcome\ airport-days with an outcome are bad days. The model is a linear probability model, an ordinary regression whose prediction is read as a probability. The fitted equation is below; the full set of slopes is in the right half of Table~\ref{tab:estimates}.
+\end{assistantdraft}
 \input{generated/eq_classification}
 
-\begin{table}[H]
-\centering\small
-\caption{Linear probability model of bad day on the six predictors: estimates (\nUsed\ airport-days). Day of week is compared with Monday and month with January.}\label{tab:cls}
-\input{generated/tab_cls_estimates}
-\end{table}
 
-\analyst{What each slope means (your sentences 6--10 and the closing statement from documentation/model\_interpretation.md), referring to Table~\ref{tab:cls}.}
+What the slopes mean, in the analyst's words (from Table~\ref{tab:estimates}):
+\begin{enumerate}
+\item[6.] Holding all other predictors constant, a 1 percentage point increase in the 7-day average share late is associated with a predicted probability of a bad day that is 1.07 percentage points higher (slope 1.065175).
+\item[7.] Holding the other variables constant, a 1 percentage point increase in the share late 2 days earlier is associated with a predicted probability of a bad day that is 0.37 percentage points higher (slope 0.371905).
+\item[8.] Holding the other predictors constant, an average delay 2 days earlier that is 1 minute longer is associated with a predicted probability of a bad day that is 0.09 percentage points lower (slope $-$0.000883).
+\item[9.] Holding all other predictors constant, 100 additional scheduled departures are associated with a predicted probability of a bad day that is 0.40 percentage points higher (slope 0.0000397).
+\item[10.] Days and months: Each coefficient compares the predicted probability of a bad day with Monday or January, respectively, while holding the other predictors constant.
+\end{enumerate}
 
-\analyst{How well the model fits: the classification table (Table~\ref{tab:confusion}), the share of predictions outside 0 to 1 (Table~\ref{tab:fit}) and Figure~\ref{fig:m2prob}.}
+On the month slopes, in the analyst's words:
+\begin{quote}
+Each monthly coefficient compares that month to January while holding the delay history constant. October's historical delay average is much lower than January's (7-day average of 15.76\% vs. 21.07\%), but its share of late departures is relatively closer (16.94\% vs. 19.09\%), which helps explain why October's coefficient is positive. August's negative coefficient in the bad-day model ($-$0.0047) is very small and statistically insignificant (p = 0.51), meaning it cannot be distinguished from zero.
+\end{quote}
+
+\begin{assistantdraft}
+The model explains \rsqCls\ of the variation in bad day (Table~\ref{tab:fit}). Its predicted probabilities run from \minProb\ to \maxProb; \nBelowZero\ predictions (\pctBelowZero\%) fall below 0, which a probability cannot, and \nAboveOne\ fall above 1. Table~\ref{tab:confusion} counts the predictions at a cutoff of \cutoff: the model predicts a bad day on \nPredYes\ airport-days, \nPredYesTrue\ of them correctly, and misses \nMissedYes\ of the \nActualYes\ actual bad days. It classifies \pctCorrect\% of airport-days correctly, barely more than the \pctAlwaysNo\% that would be correct by always predicting ``not a bad day''. Figure~\ref{fig:m2prob} shows why: actual bad days receive higher probabilities on average, but few reach \cutoff. The model is more useful for ranking airport-days than for a yes-or-no call at this cutoff.
+\end{assistantdraft}
 
 \begin{table}[H]
 \centering\small
@@ -55,7 +82,7 @@ The fitted equation (slopes for each day of week and month are in Table~\ref{tab
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\linewidth]{fig_m2_probability}
+\includegraphics[width=0.6\linewidth]{fig_m2_probability}
 \caption{\capClsProbability}\label{fig:m2prob}
 \end{figure}
 
@@ -65,9 +92,12 @@ The fitted equation (slopes for each day of week and month are in Table~\ref{tab
 \caption{Fit of the two models, measured on the same \nUsed\ airport-days used to fit them.}\label{tab:fit}
 \input{generated/tab_fit}
 \end{table}
+Closing statement: These results represent associations based on the same 58,456 airport-days used to fit the models. They do not establish cause and effect or demonstrate how accurately the models would predict future airport-days.
 
 \subsection{Predictions for cases the manager cares about}\label{sec:scenarios}
-\analyst{Introduce the three cases and what the predictions show, referring to Table~\ref{tab:scenarios}. (The three cases were drafted by the assistant at your request; say so or replace them.)}
+\begin{assistantdraft}
+Table~\ref{tab:scenarios} applies both equations to three cases a manager might face. The cases were drafted by the assistant at the analyst's request, with every value inside the range seen in the data. An ordinary day at a mid-size airport is predicted at \scenTwoPct\% late with a bad-day probability of \scenTwoProb; a hub after a rough week, on a Friday in June, at \scenOnePct\% and \scenOneProb; and a large airport two days after a storm, at \scenThreePct\% and \scenThreeProb. Only the third case crosses the \cutoff\ cutoff, although the first is also predicted well above the average airport-day (\meanShareLatePct\% late).
+\end{assistantdraft}
 
 \begin{table}[H]
 \centering\scriptsize

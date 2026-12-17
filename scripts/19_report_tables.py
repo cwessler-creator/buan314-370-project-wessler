@@ -105,6 +105,73 @@ for label, key in [("Flights in the raw files", "nFlightsRaw"), ("Flights in the
     nums[key] = n(flat.loc[flat[1] == label, 2].iloc[0])
 nums["dateFirst"] = str(table["flight_date"].min())[:10]
 nums["dateLast"] = str(table["flight_date"].max())[:10]
+
+# ---- numbers quoted in the report text (computed here from the processed files, never typed)
+DAYS = {1: "Monday", 2: "Tuesday", 3: "Wednesday", 4: "Thursday", 5: "Friday", 6: "Saturday", 7: "Sunday"}
+MONTHS = {1: "January", 2: "February", 3: "March", 4: "April", 5: "May", 6: "June", 7: "July", 8: "August",
+          9: "September", 10: "October", 11: "November", 12: "December"}
+t = table[has]
+p2 = lambda x: f"{100 * x:.1f}"
+# airports
+ap = t.groupby("origin").agg(m=("share_late", "mean"), k=("share_late", "size"), f=("flights_scheduled", "mean"), bd=("bad_day", "mean"))
+ap["rank"] = ap.m.rank(ascending=False).astype(int)
+top, low, busy = ap.m.idxmax(), ap.m.idxmin(), ap.f.idxmax()
+nums.update(apTop=top, apTopPct=p2(ap.m[top]), apTopN=n(ap.k[top]), apTopBad=p2(ap.bd[top]),
+            apLow=low, apLowPct=p2(ap.m[low]), apLowN=n(ap.k[low]), apLowBad=p2(ap.bd[low]),
+            apBusy=busy, apBusyFlights=n(ap.f[busy]), apBusyRank=n(ap["rank"][busy]), apBusyPct=p2(ap.m[busy]))
+second = ap.f.drop(busy).idxmax()
+nums.update(apSecond=second, apSecondFlights=n(ap.f[second]), apSecondRank=n(ap["rank"][second]), apSecondPct=p2(ap.m[second]))
+# days of week
+dw = t.groupby("day_of_week").agg(m=("share_late", "mean"), k=("share_late", "size"), bd=("bad_day", "mean"), nb=("bad_day", "sum"))
+hi_d, lo_d, hb_d = dw.m.idxmax(), dw.m.idxmin(), dw.bd.idxmax()
+nums.update(dayHigh=DAYS[hi_d], dayHighPct=p2(dw.m[hi_d]), dayHighN=n(dw.k[hi_d]), dayLow=DAYS[lo_d], dayLowPct=p2(dw.m[lo_d]),
+            dayLowN=n(dw.k[lo_d]), dayGap=f"{100 * (dw.m[hi_d] - dw.m[lo_d]):.1f}", dayLowBad=p2(dw.bd[lo_d]),
+            dayBadHigh=DAYS[hb_d], dayBadHighPct=p2(dw.bd[hb_d]), dayBadHighN=n(dw.k[hb_d]))
+# months (all years)
+mo = t.groupby("month").agg(m=("share_late", "mean"), k=("share_late", "size"), bd=("bad_day", "mean"), nb=("bad_day", "sum"))
+hi_m, lo_m = mo.m.idxmax(), mo.m.idxmin()
+nums.update(monHigh=MONTHS[hi_m], monHighPct=p2(mo.m[hi_m]), monHighN=n(mo.k[hi_m]), monHighBad=p2(mo.bd[hi_m]),
+            monHighBadN=n(mo.nb[hi_m]), monLow=MONTHS[lo_m], monLowPct=p2(mo.m[lo_m]), monLowN=n(mo.k[lo_m]),
+            monLowBad=p2(mo.bd[lo_m]), monLowBadN=n(mo.nb[lo_m]), monGap=f"{100 * (mo.m[hi_m] - mo.m[lo_m]):.1f}")
+per = t.assign(per=t.flight_date.astype(str).str[:4].eq("2019").map({True: "a", False: "b"}))
+pm = per.groupby(["per", "month"]).share_late.mean().unstack(0)
+nums["monSameBoth"] = "yes" if pm.a.idxmax() == pm.b.idxmax() == hi_m and pm.a.idxmin() == pm.b.idxmin() == lo_m else "no"
+# two periods
+pa = per.groupby(["origin", "per"]).share_late.mean().unstack()
+nums.update(perHigher=n((pa.b > pa.a).sum()), perLower=n((pa.b < pa.a).sum()), perCorr=f"{pa.a.corr(pa.b):.2f}",
+            perRise=f"{100 * (pa.b - pa.a).mean():.1f}", perAll=n(len(pa)))
+# correlations
+c = lambda x, y: t[[x, y]].dropna()
+for key, (x, y) in {"corrDelay": ("share_late", "mean_delay"), "corrSevenDay": ("share_late", "share_late_7d_lag2"),
+                    "corrSevenDayBad": ("bad_day", "share_late_7d_lag2"), "corrLagTwo": ("share_late", "share_late_lag2"),
+                    "corrSched": ("share_late", "flights_scheduled"), "corrLagPair": ("share_late_lag2", "mean_delay_lag2")}.items():
+    d = c(x, y)
+    nums[key] = f"{d[x].corr(d[y]):.2f}"
+    nums[key + "N"] = n(len(d))
+# scenarios
+for i, r in enumerate(scen.itertuples(), start=1):
+    w = {1: "One", 2: "Two", 3: "Three"}[i]
+    nums[f"scen{w}Pct"] = f"{r.predicted_share_late_pct:.1f}"
+    nums[f"scen{w}Prob"] = f"{r.predicted_probability_bad_day:.2f}"
+nums["slopeSevenDay"] = f"{float(reg.set_index('term').estimate['share_late_7d_lag2']):.2f}"
+cc = conf.set_index("predicted")
+nums.update(nPredYes=n(cc.iloc[0].sum()), nPredYesTrue=n(cc.iloc[0, 0]), nPredYesFalse=n(cc.iloc[0, 1]),
+            nActualYes=n(cc.iloc[:, 0].sum()), nMissedYes=n(cc.iloc[1, 0]))
+# why months and airports were left out (from the full timeline, before the scope filters)
+allad = pd.read_parquet(ROOT / "data" / "processed" / "airport_days_all.parquet")
+allad["ym"] = allad.flight_date.astype(str).str[:7]
+late = (allad.share_late * allad.flights_with_result).groupby(allad.ym).sum() / allad.groupby("ym").flights_with_result.sum()
+covid = late[(late.index >= "2020-03") & (late.index <= "2021-05")]
+normal = late[late.index.str[:4] == "2019"]
+nums.update(covidLow=p2(covid.min()), covidHigh=p2(covid.max()), normalLow=p2(normal.min()), normalHigh=p2(normal.max()),
+            juneTwentyOne=p2(late["2021-06"]))
+fl = allad.groupby("ym").flights_scheduled.sum()
+ratio = pd.Series({m: fl[f"2018-{m:02d}"] / fl[f"2019-{m:02d}"] for m in range(1, 9)})
+nums.update(earlyLow=f"{100 * ratio.min():.0f}", earlyHigh=f"{100 * ratio.max():.0f}")
+inper = allad[allad.flight_date.astype(str).between("2019-01-01", "2019-12-31") | allad.flight_date.astype(str).between("2021-06-01", "2022-07-31")]
+nums["airportsInPeriod"] = n(inper.origin.nunique())
+nums["nFlightsOutPeriod"] = n(flat.loc[(flat[0] == "flights") & (flat[1] == "Removed at step 17"), 2].iloc[0])
+nums["nFlightsOutSmall"] = n(flat.loc[(flat[0] == "flights") & (flat[1] == "Removed at step 18"), 2].iloc[0])
 write("numbers.tex", "% Generated by scripts/19_report_tables.py. Do not edit; re-run the script.\n" +
       "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in nums.items()))
 
@@ -165,6 +232,17 @@ def est_table(e):
             + out + "\\bottomrule\n\\end{tabular}\n")
 
 
+def both_table(r, c):
+    out = ""
+    pv = lambda x: "$<$0.001" if x < 0.001 else f"{x:.3f}"
+    for a, b in zip(r.itertuples(), c.itertuples()):
+        assert a.term == b.term
+        out += f"{tex(a.label)} & {est(a.estimate)} & {est(a.std_error)} & {pv(a.p_value)} & {est(b.estimate)} & {est(b.std_error)} & {pv(b.p_value)} \\\\\n"
+    return ("\\begin{tabular}{@{}p{5.6cm}rrrrrr@{}}\n\\toprule\n & \\multicolumn{3}{c}{Regression: share late} & \\multicolumn{3}{c}{Linear probability: bad day} \\\\\n"
+            "\\cmidrule(lr){2-4}\\cmidrule(l){5-7}\nTerm & Estimate & Std. error & p-value & Estimate & Std. error & p-value \\\\\n\\midrule\n" + out + "\\bottomrule\n\\end{tabular}\n")
+
+
+write("tab_estimates.tex", both_table(reg, cls))
 write("tab_reg_estimates.tex", est_table(reg))
 write("tab_cls_estimates.tex", est_table(cls))
 
@@ -179,7 +257,7 @@ def equation(e, lhs):
         num = f"{v:.8f}" if v < 0.001 else f"{v:.4f}"
         terms.append(f"{sign} {num}\\,\\text{{{tex(r.label)}}}")
     return ("\\begin{align*}\n\\widehat{\\text{" + lhs + "}} = {} & " + " \\\\\n& ".join(terms)
-            + " \\\\\n& + \\text{day-of-week and month terms (Table~\\ref{tab:" + ("reg" if "share" in lhs else "cls") + "})}\n\\end{align*}\n")
+            + " \\\\\n& + \\text{day-of-week and month terms (Table~\\ref{tab:estimates})}\n\\end{align*}\n")
 
 
 write("eq_regression.tex", equation(reg, "share late"))
