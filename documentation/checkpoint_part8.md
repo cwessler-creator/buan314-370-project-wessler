@@ -20,7 +20,7 @@ Slopes opposite to the expected direction:
 
 No direction was written for March, April and May; their estimates are March +0.00285 and -0.00999, April +0.01265 and +0.00950, May +0.01384 and -0.00803 (regression, classification).
 
-Numbers that bear on October and August (rows used, 58,456): January mean share late 19.09% (4,582 airport-days), 7-day average 21.07%; October 16.94% (4,588), 7-day average 15.76%; August 21.01% (4,585), 7-day average 21.80%; bad-day share January 16.67%, August 17.54%, October 9.76%. Explaining the opposite signs is the analyst's part.
+Numbers that bear on October and August (rows used, 58,456): January mean share late 19.09% (4,582 airport-days), 7-day average 21.07%; October 16.94% (4,588), 7-day average 15.76%; August 21.01% (4,585), 7-day average 21.80%; bad-day share January 16.67%, August 17.54%, October 9.76%. The analyst's explanation of the opposite signs, in the analyst's words (rewritten from an assistant draft), is in documentation/model_interpretation.md, section "Opposite signs".
 
 ## 3. Predictions worked out from the equations match the script's — MET
 Three random rows (seed 314) were summed term by term; the script asserts each sum equals the model's prediction within 1e-12 (documentation/model_regression.md; LAX 0.183944, SLC 0.154608, ORF 0.139746). The scenario script builds each prediction from the saved equations and shows the arithmetic for case 1 (0.324019 and 0.398948).

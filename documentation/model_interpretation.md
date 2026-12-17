@@ -65,3 +65,10 @@ Each sentence quotes the estimate it depends on (in brackets after the number). 
 5. Claim that the model will predict new cases as well as it fits these: none. Sentences 1-4 say "in these 58,456 airport-days"; no sentence speaks of future or other airport-days. The models were fitted and judged on the same rows (no split), so nothing here shows how well they would predict new days.
 
 Outside the five checks, for the analyst's information: some day and month estimates cannot be told apart from zero at the 5% level, so a sentence stating their size may read as firmer than the data support. Regression: Sunday (0.000362, p = 0.82), March (0.00285, p = 0.19), October (0.00425, p = 0.055). Classification: Sunday (0.00131, p = 0.81), March (-0.00999, p = 0.16), April (0.00950, p = 0.19), May (-0.00803, p = 0.26), July (0.00909, p = 0.16), August (-0.00470, p = 0.51), October (-0.00324, p = 0.65).
+
+## Opposite signs, in the analyst's words (2026-12-17)
+
+Rewritten by the analyst from the assistant's draft:
+
+1. The average delay two days before departure moves closely with the share of flights delayed two days before (r = 0.89). Since that share is already controlled for, the delay coefficient only captures the less common days when the two measures do not move together. Its negative sign reflects those situations and does not suggest that longer delays lead to fewer late departures.
+2. Each monthly coefficient compares that month to January while holding the delay history constant. October's historical delay average is much lower than January's (7-day average of 15.76% vs. 21.07%), but its share of late departures is relatively closer (16.94% vs. 19.09%), which helps explain why October's coefficient is positive. August's negative coefficient in the bad-day model (−0.0047) is very small and statistically insignificant (p = 0.51), meaning it cannot be distinguished from zero.
