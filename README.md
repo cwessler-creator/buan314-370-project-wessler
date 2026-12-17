@@ -1,52 +1,104 @@
-# BUAN 314 Final Project
+# Where and when U.S. flights arrive late: staging reserve crews at large airports
 
 **Author:** Caden Wessler
 **Course:** BUAN 314, University of San Diego
 
-## What this is
+An exploratory analysis, in Python, of U.S. flight delays at large airports, written for an airline's operations control manager who decides each afternoon where to stage reserve crews for the next day. One row is one large airport on one day: 74 airports, 2019 and June 2021-July 2022, 58,534 airport-days, built from the Bureau of Transportation Statistics on-time data. Every number and figure is produced by the scripts in `scripts/`, run in order by one master script.
 
-An exploratory analysis, in Python, of U.S. flight delays at large airports, written for an airline's operations control manager deciding where to stage reserve crews. One row is one large airport on one day (74 airports, 2019 and June 2021-July 2022), built from the Bureau of Transportation Statistics on-time data as re-published on Kaggle. Full problem statements and the data viability scorecard are in [documentation/proposal.md](documentation/proposal.md).
+## Problem statements
 
-## Deliverables
+**Descriptive.** An airline's operations control manager needs to compare the percentage of operated departures (flights not cancelled or diverted) arriving 15 or more minutes late and the average arrival delay (minutes, early arrivals counted as negative) across large U.S. airports (averaging 50 or more scheduled departures per day), days of the week, and months, using airport-day data for all reporting carriers from 2019 and June 2021 through July 2022, to identify which airports, days and months have the highest percentages, as a guide for staging reserve crews.
 
-| Deliverable | Link |
+**Predictive.** The day before each flight date, an airline's operations control manager wants to use the number of flights scheduled, the day of week, the month, and each large U.S. airport's delay history through two days before the flight date (7-day average percentage late, and the percentage late, average delay and cancellation percentage two days before) to forecast two outcomes for each airport on the following day: the percentage of operated departures (flights not cancelled or diverted) arriving 15 or more minutes late (regression) and whether 30% or more of them will arrive 15 or more minutes late (bad day: yes or no; classification), so that reserve crews can be staged a day ahead. The analysis covers all reporting carriers' departures from large U.S. airports averaging 50 or more scheduled departures per day, in 2019 and June 2021 through July 2022.
+
+**Prescriptive.** Using the regression's predicted percentage of operated departures (flights not cancelled or diverted) arriving 15 or more minutes late, how many reserve crews should an airline's operations control manager stage at each large U.S. airport (averaging 50 or more scheduled departures per day) for the following day to minimize the number of forecast late-arriving departures remaining after crews are staged? The forecasts cover all reporting carriers in 2019 and June 2021 through July 2022, one airport on one day at a time. The manager has a maximum pool of 20 reserve crews available nationwide and can stage no more than 3 crews at any one airport. For planning purposes, assume the first crew at an airport prevents 10% of its forecast late-arriving departures, the second 6% and the third 3%, where forecast late-arriving departures are the predicted percentage times the flights scheduled (which include flights that are later cancelled or diverted).
+
+(From [documentation/proposal.md](documentation/proposal.md), with the data viability scorecard.)
+
+## Reports and recording
+
+| Deliverable | Where |
 |---|---|
-| Static report (PDF) | [link to report/static/ PDF] |
-| Interactive report | [link to GitHub Pages site: https://USERNAME.github.io/buan314-370-project-wessler/] |
-| Recorded presentation | [link to video] |
-| Slides (PDF) | [link to presentation/ PDF] |
+| Static report (PDF, LaTeX in Overleaf) | Not yet produced; will be in `report/static/` |
+| Interactive report | Not yet built; will be `docs/index.html`, served at https://cwessler-creator.github.io/buan314-370-project-wessler/ once GitHub Pages is turned on |
+| Recorded presentation | Not yet recorded; the link will be added here |
+| Slides (PDF) | Not yet produced; will be in `presentation/` |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 
-## How to run it
+## Data
 
-1. [Software and version needed, for example Python 3.x and the packages in requirements.txt]
-2. Run `python3 scripts/01_download_data.py` (needs the Python packages `pyarrow` and `requests`). It downloads any missing raw file from https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022 into `data/raw/`, with no sign-in, and checks each one. Addresses and checksums are in documentation/data_provenance.md.
-3. [Command that runs the master script in scripts/]
+- **Source:** Kaggle, "Flight Status Prediction" by Rob Mulla, version 4: https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022. Originally published by the U.S. Bureau of Transportation Statistics (TranStats, Marketing Carrier On-Time Performance, from January 2018).
+- **License:** CC0: Public Domain.
+- **Files used:** `Combined_Flights_2018.parquet` to `Combined_Flights_2022.parquet` (29,193,782 flights, about 1.0 GB) and the data dictionary `readme.html`.
+- **How to obtain them:** you do not need to download anything by hand. The first script, `scripts/01_download_data.py`, downloads any missing file into `data/raw/` with no sign-in and checks each against its recorded checksum. Addresses, checksums and dates are in [documentation/data_provenance.md](documentation/data_provenance.md). The raw files are not on GitHub because of their size.
 
-Every number and figure in the reports is produced by the scripts in `scripts/`, run in order by the master script.
+## Software
 
-## Folder layout
+Python 3.11 or later and six packages, pinned in [requirements.txt](requirements.txt). The versions the results were produced with (Python 3.11.5, pandas 3.0.1, pyarrow 26.0.1, numpy 2.4.3, matplotlib 3.10.8, scipy 1.17.1, requests 2.32.5) are recorded on every run in [documentation/software_versions.md](documentation/software_versions.md). A computer with 8 GB of memory is enough; the scripts read only the columns they need.
+
+## How to run everything
+
+1. Install Python 3.11 or later from https://www.python.org (on Windows, tick "Add python.exe to PATH").
+2. Download this project: on its GitHub page click **Code**, then **Download ZIP**, unzip it, and open a terminal (Mac: Terminal; Windows: Command Prompt) in the unzipped folder.
+3. Install the packages: `python3 -m pip install -r requirements.txt` (on Windows type `python` instead of `python3`, here and in step 4).
+4. Run everything: `python3 scripts/run_all.py`. It downloads the raw data the first time (about 1.0 GB, internet needed), then runs the 19 steps in order and prints each one as it finishes.
+5. Check the results: `output/run_log.md` lists the time of each step and every file written; the tables are in `output/tables/`, the figures in `output/figures/`, and the documentation in `documentation/`.
+
+**Expected run time:** about 3 minutes (3.1 minutes measured on 2026-12-17; the data audit, step 4, takes 80 seconds of it) on the author's laptop (Apple Mac, 8 GB memory), with the raw data already downloaded. The first run also downloads about 1.0 GB.
+
+## Folder map
 
 | Folder | Contents |
 |---|---|
-| `data/raw/` | Files exactly as downloaded; never edited. Not stored on GitHub because of their size. |
-| `data/processed/` | Analysis-ready files written by the scripts |
-| `documentation/` | Proposal, provenance, data audit, codebook, wrangling log, prompt log, postmortem |
-| `scripts/` | Numbered scripts, run in order by one master script |
-| `output/tables/`, `output/figures/` | Summary tables and figures for the reports |
-| `report/static/` | LaTeX source for Overleaf and the compiled PDF |
+| `data/raw/` | The five raw files and `readme.html`, exactly as downloaded; never edited. Not on GitHub (size). |
+| `data/processed/` | Tables written by the scripts. `airport_days.parquet` (and `.csv`) is the analysis table. The two flight-level files are over 50 MB and not on GitHub; the scripts rebuild them. |
+| `scripts/` | The numbered scripts, `figure_style.py` and the master script `run_all.py` |
+| `output/tables/` | Every summary table, model estimate and check, as CSV (and `eda_tables.md`, `check_tables.md`) |
+| `output/figures/` | Every figure, as PNG and PDF |
+| `output/run_log.md` | Timings and the list of files written by the last run |
+| `documentation/` | Proposal, provenance, data audit, cleaning plan, wrangling log, codebook, exploration plan, figure standards and review, interactive plan, model plan and results, checkpoints, software versions, prompt log, postmortem |
+| `docs/` | The interactive report (`index.html`) and the palette file it uses |
+| `report/static/` | LaTeX source and compiled PDF of the static report |
 | `presentation/` | Slides and the link to the recording |
-| `docs/` | The interactive report (`index.html`), served by GitHub Pages |
 | `scratch/` | Quick trials; ignored by Git |
 
-## One-time setup after cloning
+## Script table
 
-Turn on the check that blocks files over 50 MB from being committed:
+Run order is the order below; `run_all.py` runs them in this order, each in a fresh Python process. "Raw" means `data/raw/Combined_Flights_2018-2022.parquet`; "the table" means `data/processed/airport_days.parquet`.
 
-```
-git config core.hooksPath .githooks
-```
+| Order | Script | What it does | Reads | Writes | Packages |
+|---|---|---|---|---|---|
+| 1 | `01_download_data.py` | Downloads any missing raw file and the data dictionary from Kaggle (version 4), checks checksums, records provenance | Kaggle; raw (if present) | raw files, `readme.html`; `documentation/data_provenance.md` (generated part); `output/tables/01_first_five_rows.csv` | requests, pyarrow |
+| 2 | `02_check_append.py` | Checks the five yearly files before they are appended (report only) | raw | `output/tables/02_append_check.csv`, `02_append_column_types.csv` | pyarrow |
+| 3 | `03_append_years.py` | Appends the five years, keeping 10 columns | raw | `data/processed/flights_all_years.parquet`; `output/tables/03_append_check.csv` | pyarrow |
+| 4 | `04_data_audit.py` | Profiles all 62 raw columns and lists problems (report only) | raw; `readme.html`; `data_provenance.md` | `documentation/data_audit.md` | pandas, pyarrow, numpy |
+| 5 | `05_cleaning_plan_counts.py` | Counts the rows each cleaning option would affect (report only) | `flights_all_years.parquet`; raw | `output/tables/05_cleaning_plan_counts.csv` | pandas, pyarrow, numpy |
+| 6 | `06_rename_and_types.py` | Renames the 10 columns and sets types (cleaning steps 1-2) | `flights_all_years.parquet` | `data/processed/flights_clean.parquet` | pyarrow |
+| 7 | `07_build_airport_days.py` | Builds one row per airport per day with outcomes and two-day-old history (steps 12-16, 21) | `flights_clean.parquet` | `data/processed/airport_days_all.parquet` | pandas, pyarrow |
+| 8 | `08_scope_and_calendar.py` | Keeps the modeling period and large airports, adds calendar variables (steps 17-20) | `airport_days_all.parquet` | the table (`.parquet` and `.csv`) | pandas |
+| 9 | `09_clean_data.py` | Runs the whole approved cleaning plan (steps 1-21) from raw in one script, checking each step's row count against the plan; gives the same table as steps 3-8 | raw; `documentation/cleaning_plan.md` | the table; `output/tables/09_cleaning_accounting.csv`; `documentation/wrangling_log.md` (generated part) | pandas, pyarrow |
+| 10 | `10_codebook.py` | Builds the codebook with ranges and missing shares; definitions from the data dictionary or UNDOCUMENTED | the table; processed files; `readme.html`; `data_provenance.md`; `wrangling_log.md` | `documentation/codebook.md` | pandas, pyarrow |
+| 11 | `11_validate.py` | Validates the table against the codebook and wrangling log; stops if any check fails | the table; raw; `codebook.md`; `wrangling_log.md` | nothing (prints PASS/FAIL) | pandas, pyarrow |
+| 12 | `12_eda_tables.py` | Summary tables for the 12 exploration sub-questions and the correlation heat map | the table; `codebook.md`; `eda_plan.md` | `output/tables/eda_*.csv`, `eda_tables.md`; `output/figures/eda_12c_correlation_heatmap.png/.pdf` | pandas, matplotlib |
+| 13 | `13_eda_checks.py` | Checks on the interpretations of sub-questions 5, 6, 7 and 10 | the table; `flights_clean.parquet` | `output/tables/check_*.csv`, `check_tables.md` | pandas, pyarrow |
+| 14 | `14_compare_correlations.py` | Compares correlations before and after cleaning, and with the Prompt 2.3 matrices | raw; `airport_days_all.parquet`; the table; `documentation/prompt_2_3_matrix_*.md` | `output/tables/compare_01` to `compare_05*.csv` | pandas, pyarrow, numpy |
+| 15 | `figure_style.py` | Defines the figure style and fixed palette; checks the palette for color-vision deficiency | nothing | `docs/figure_colors.json`; `output/tables/palette_check.csv`; `output/figures/style_sample.png/.pdf` | matplotlib, numpy |
+| 16 | `15_figures.py` | The six report figures (4, 5, 6, 7, 10, 12) and their tables | the table; `codebook.md`; `figure_style.py` | `output/figures/fig_04` to `fig_12*.png/.pdf`; `output/tables/fig_*.csv` | pandas, numpy, matplotlib |
+| 17 | `16_model_regression.py` | Regression of share late on the six chosen predictors (all rows); estimates, fit, two figures, three worked rows | the table; `codebook.md` | `output/tables/model_regression_*.csv`; `output/figures/fig_m1_*.png/.pdf` | pandas, numpy, scipy, matplotlib |
+| 18 | `17_model_classification.py` | Linear probability model of bad day on the same predictors; estimates, fit, 0.5-cutoff table, figure | the table; `codebook.md` | `output/tables/model_classification_*.csv`; `output/figures/fig_m2_probability.png/.pdf` | pandas, numpy, scipy, matplotlib |
+| 19 | `18_model_scenarios.py` | Predictions from both models for three cases, with out-of-range flags | the table; both estimate tables | `output/tables/model_scenarios.csv` | pandas, numpy |
+| — | `run_all.py` | Runs steps 1-19 in order, records software versions, writes the run log | all of the above | `documentation/software_versions.md`; `output/run_log.md` | standard library |
+
+## One-time setup after cloning with Git
+
+Turn on the check that blocks files over 50 MB from being committed: `git config core.hooksPath .githooks`
 
 ## Use of AI
 
-[Statement naming the assistant(s) used, what for, and how the work was checked. Backed by documentation/prompt_log.md.]
+*Draft written by the assistant at the author's request; the author should check and rewrite it in their own words.*
+
+I used Anthropic's Claude as an assistant throughout: in a claude.ai chat for Parts 1-2 (problem statements, first data inspection, viability scorecard), and in Claude Code for Part 3 onward. Claude wrote and ran all of the Python code, drafted most of the documentation, and explained each step in plain English. I made the decisions: the decision-maker and problem statements, the rescope to airport-days, each of the 21 cleaning steps, the exploration plan, the figure choices and the predictors in both models.
+
+Some text was drafted by Claude at my request and is marked as such where it appears: the "What I found" cells of the exploration plan, the figure titles, the expected direction of each slope, the three scenario cases and the first draft of the model interpretation. I rewrote the model interpretation and the explanation of the opposite signs in my own words.
+
+The work was checked by: rechecking tables 5a and 8a by hand in a spreadsheet; a validation script (`11_validate.py`) that tests the analysis table against the codebook and wrangling log; comparing every plotted value with a table written by a different script; working three model predictions out by hand; and comparing the correlations with the original Prompt 2.3 matrices. Every prompt, a summary of what Claude did and the files it changed are in [documentation/prompt_log.md](documentation/prompt_log.md).

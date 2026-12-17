@@ -72,7 +72,7 @@ APA style (7th edition), chosen by the analyst. The publishers' preferred form i
 <!-- BEGIN script 01 -->
 ## Files, sizes and checksums
 
-Written by scripts/01_download_data.py. Checked: 2026-11-28 15:58:28 -0700.
+Written by scripts/01_download_data.py. Checked: 2026-12-17 13:08:59 -0700.
 
 - Landing page: https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022 (dataset version 4)
 - Data dictionary: https://www.kaggle.com/api/v1/datasets/download/robikscube/flight-delay-dataset-20182022/readme.html?datasetVersionNumber=4
