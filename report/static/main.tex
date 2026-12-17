@@ -17,6 +17,13 @@
 \usepackage[round]{natbib}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
+% Let text fill the space around figures and tables instead of leaving half-empty pages.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
 \input{generated/numbers}
 \input{generated/captions}
 
@@ -34,8 +41,6 @@
 \input{sections/00_title}
 \input{sections/00_note}
 \input{sections/00_summary}
-\tableofcontents
-\clearpage
 \input{sections/01_problem}
 \input{sections/02_data}
 \input{sections/03_preparation}

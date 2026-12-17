@@ -1,8 +1,8 @@
 \section{Predictive models}\label{sec:models}
 \begin{assistantdraft}
-The predictive statement asks for two forecasts made the day before: the share of an airport's operated departures that will arrive late (a number, so a regression problem) and whether the day will be a bad day (yes or no, a classification problem). Both models are ordinary least squares fitted on every airport-day that has the target and all predictors: \nUsed\ airport-days. \nLeftOut\ were left out: \nLeftOutTarget\ with no outcome and \nLeftOutHistory\ whose 7-day history was incomplete. The data were not split, so each model's fit is measured on the same days it was fitted to.
+The predictive statement asks for two forecasts made the day before: the share late (regression) and whether the day will be a bad day (classification). Both models are ordinary least squares fitted on all \nUsed\ airport-days with the target and every predictor (\nLeftOut\ left out: \nLeftOutTarget\ with no outcome, \nLeftOutHistory\ with an incomplete 7-day history). The data were not split.
 
-Both models use the same six predictors, chosen by the analyst. Each is known the afternoon before and was related to the outcomes in the exploration (Section~\ref{sec:sq12}): the 7-day average share late ending two days before (correlation \corrSevenDay\ with share late), the share late two days before (\corrLagTwo), the average delay two days before, the number of departures scheduled (\corrSched), the day of week and the month (Sections~\ref{sec:sq6} and~\ref{sec:sq7}). Day of week and month enter as categories, compared with Monday and January. The share late and average delay two days before move closely together (\corrLagPair), so their two slopes are hard to read one at a time.
+Both use the six predictors the analyst chose, each known the afternoon before and related to the outcomes in Section~\ref{sec:exploration}: the 7-day average share late ending two days before (correlation \corrSevenDay\ with share late), the share late (\corrLagTwo) and average delay two days before, scheduled departures (\corrSched), and the day of week and month, entered as categories compared with Monday and January.
 \end{assistantdraft}
 
 \subsection{Regression: share of departures arriving late}\label{sec:regression}
@@ -11,7 +11,7 @@ The target is share late. The fitted equation is below; the slopes for each day 
 \end{assistantdraft}
 \input{generated/eq_regression}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\footnotesize
 \caption{Estimates of both models (\nUsed\ airport-days each). Day of week is compared with Monday and month with January.}\label{tab:estimates}
 \input{generated/tab_estimates}
@@ -34,10 +34,10 @@ The average delay two days before departure moves closely with the share of flig
 \end{quote}
 
 \begin{assistantdraft}
-Table~\ref{tab:fit} shows that the regression explains \rsqReg\ of the variation in share late, with a typical error of \rmseRegPts\ percentage points. Figure~\ref{fig:m1pred} shows predictions that rise with the actual values but are compressed toward the middle: the model rarely predicts very low or very high days. Figure~\ref{fig:m1err} shows errors that average zero, as they must for this kind of model, but spread widely, with the largest errors on days far later than predicted.
+Table~\ref{tab:fit} shows that the regression explains \rsqReg\ of the variation in share late, with a typical error of \rmseRegPts\ percentage points. Figure~\ref{fig:m1pred} shows predictions that rise with the actual values but stay near the middle, and Figure~\ref{fig:m1err} shows errors that average zero but spread widely, the largest on days far later than predicted.
 \end{assistantdraft}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.49\linewidth}\centering
 \includegraphics[width=\linewidth]{fig_m1_predicted_actual}
@@ -51,7 +51,7 @@ Table~\ref{tab:fit} shows that the regression explains \rsqReg\ of the variation
 
 \subsection{Classification: bad days (linear probability model)}\label{sec:classification}
 \begin{assistantdraft}
-The target is bad day: 1 when 30\% or more of operated departures arrived late, 0 otherwise; \pctBadDay\% of the \nAirportDaysOutcome\ airport-days with an outcome are bad days. The model is a linear probability model, an ordinary regression whose prediction is read as a probability. The fitted equation is below; the full set of slopes is in the right half of Table~\ref{tab:estimates}.
+The target is bad day (\pctBadDay\% of \nAirportDaysOutcome\ airport-days). The linear probability model is an ordinary regression whose prediction is read as a probability; its slopes are in the right half of Table~\ref{tab:estimates}.
 \end{assistantdraft}
 \input{generated/eq_classification}
 
@@ -71,23 +71,23 @@ Each monthly coefficient compares that month to January while holding the delay 
 \end{quote}
 
 \begin{assistantdraft}
-The model explains \rsqCls\ of the variation in bad day (Table~\ref{tab:fit}). Its predicted probabilities run from \minProb\ to \maxProb; \nBelowZero\ predictions (\pctBelowZero\%) fall below 0, which a probability cannot, and \nAboveOne\ fall above 1. Table~\ref{tab:confusion} counts the predictions at a cutoff of \cutoff: the model predicts a bad day on \nPredYes\ airport-days, \nPredYesTrue\ of them correctly, and misses \nMissedYes\ of the \nActualYes\ actual bad days. It classifies \pctCorrect\% of airport-days correctly, barely more than the \pctAlwaysNo\% that would be correct by always predicting ``not a bad day''. Figure~\ref{fig:m2prob} shows why: actual bad days receive higher probabilities on average, but few reach \cutoff. The model is more useful for ranking airport-days than for a yes-or-no call at this cutoff.
+The model explains \rsqCls\ of the variation in bad day (Table~\ref{tab:fit}). Its predicted probabilities run from \minProb\ to \maxProb; \nBelowZero\ predictions (\pctBelowZero\%) fall below 0, which a probability cannot, and \nAboveOne\ fall above 1. Table~\ref{tab:confusion} counts the predictions at a cutoff of \cutoff: the model predicts a bad day on \nPredYes\ airport-days, \nPredYesTrue\ of them correctly, and misses \nMissedYes\ of the \nActualYes\ actual bad days. It classifies \pctCorrect\% of airport-days correctly, barely more than the \pctAlwaysNo\% that would be correct by always predicting ``not a bad day''. Figure~\ref{fig:m2prob} shows why: actual bad days get higher probabilities, but few reach \cutoff, so the model ranks days better than it calls them.
 \end{assistantdraft}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Classification table at a cutoff of \cutoff\ (\nUsed\ airport-days).}\label{tab:confusion}
 \input{generated/tab_confusion}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.6\linewidth]{fig_m2_probability}
+\includegraphics[width=0.5\linewidth]{fig_m2_probability}
 \caption{\capClsProbability}\label{fig:m2prob}
 \end{figure}
 
 \subsection{How well the two models fit}\label{sec:fit}
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Fit of the two models, measured on the same \nUsed\ airport-days used to fit them.}\label{tab:fit}
 \input{generated/tab_fit}
@@ -96,12 +96,12 @@ Closing statement: These results represent associations based on the same 58,456
 
 \subsection{Predictions for cases the manager cares about}\label{sec:scenarios}
 \begin{assistantdraft}
-Table~\ref{tab:scenarios} applies both equations to three cases a manager might face. The cases were drafted by the assistant at the analyst's request, with every value inside the range seen in the data. An ordinary day at a mid-size airport is predicted at \scenTwoPct\% late with a bad-day probability of \scenTwoProb; a hub after a rough week, on a Friday in June, at \scenOnePct\% and \scenOneProb; and a large airport two days after a storm, at \scenThreePct\% and \scenThreeProb. Only the third case crosses the \cutoff\ cutoff, although the first is also predicted well above the average airport-day (\meanShareLatePct\% late).
+Table~\ref{tab:scenarios} applies both equations to three cases drafted by the assistant at the analyst's request. An ordinary day at a mid-size airport is predicted at \scenTwoPct\% late with a bad-day probability of \scenTwoProb; a hub after a rough week, on a Friday in June, at \scenOnePct\% and \scenOneProb; and a large airport two days after a storm, at \scenThreePct\% and \scenThreeProb. Only the third case crosses the \cutoff\ cutoff, although the first is also predicted well above the average airport-day (\meanShareLatePct\% late).
 \end{assistantdraft}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\scriptsize
 \caption{Predictions from both models for three cases. All predictor values lie inside the range seen in the data.}\label{tab:scenarios}
 \input{generated/tab_scenarios}
 \end{table}
-{\small\input{generated/tab_scenario_descriptions}}
+{\footnotesize\input{generated/tab_scenario_descriptions}}

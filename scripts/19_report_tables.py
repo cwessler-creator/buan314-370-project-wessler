@@ -256,8 +256,9 @@ def equation(e, lhs):
         v = abs(r.estimate)
         num = f"{v:.8f}" if v < 0.001 else f"{v:.4f}"
         terms.append(f"{sign} {num}\\,\\text{{{tex(r.label)}}}")
-    return ("\\begin{align*}\n\\widehat{\\text{" + lhs + "}} = {} & " + " \\\\\n& ".join(terms)
-            + " \\\\\n& + \\text{day-of-week and month terms (Table~\\ref{tab:estimates})}\n\\end{align*}\n")
+    pairs = [terms[0] + " " + terms[1]] + terms[2:]
+    return ("{\\small\\begin{align*}\n\\widehat{\\text{" + lhs + "}} = {} & " + " \\\\\n& ".join(pairs)
+            + " \\\\\n& + \\text{day-of-week and month terms (Table~\\ref{tab:estimates})}\n\\end{align*}}\n")
 
 
 write("eq_regression.tex", equation(reg, "share late"))

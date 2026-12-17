@@ -1,28 +1,23 @@
 \section{Preparing the data}\label{sec:preparation}
 \begin{assistantdraft}
-Every cleaning step was approved by the analyst before it was run and is carried out by a script, so the table can be rebuilt from the raw files. Table~\ref{tab:cleaning} lists the three steps that changed the number of rows, and Table~\ref{tab:accounting} accounts for every flight and airport-day. The decisions that matter most are these.
+Every cleaning step was approved by the analyst and is run by a script. Table~\ref{tab:cleaning} lists the steps that changed the number of rows; Appendix~\ref{app:wrangling} accounts for every flight and airport-day (Table~\ref{tab:accounting}). The decisions that matter most are these.
 
-\paragraph{One row per airport per day.} The manager stages crews by airport and day, so the \nFlightsRaw\ flights were grouped into \nAirportDaysAll\ airport-days. No flight was lost: every flight is counted in its airport-day.
+\paragraph{One row per airport per day.} The manager stages crews by airport and day, so the \nFlightsRaw\ flights were grouped into \nAirportDaysAll\ airport-days, with no flight lost.
 
-\paragraph{History ending two days before.} The 7-day average share late and the share late, average delay and cancellation share two days before were built on the full 2018--2022 timeline before any month was left out, so that June 2021 has its history. Nothing from the same day or the day before is used, because it is not complete when the manager decides.
+\paragraph{History ending two days before.} History measures end two days before the date, because the day before is not complete when the manager decides, and were built before any month was left out, so June 2021 has its history.
 
 \paragraph{Study period.} January to August 2018 hold only \earlyLow--\earlyHigh\% of the flights in the same months of 2019, so 2018 was left out as incomplete. March 2020 to May 2021 were left out because of the COVID-19 disruption: the share of flights arriving late was \covidLow--\covidHigh\% in those months, against \normalLow--\normalHigh\% in the months of 2019, and returned to \juneTwentyOne\% in June 2021. This step left out \nFlightsOutPeriod\ flights.
 
 \paragraph{Large airports.} Keeping the \nAirports\ of \airportsInPeriod\ airports that average 50 or more scheduled departures a day matches the problem statement and left out \nFlightsOutSmall\ flights at smaller airports.
 
-\paragraph{Cancelled and diverted flights.} These flights have no arrival result, so share late is computed over operated departures only; the rows were kept so that scheduled departures still count them. \nLeftOutTarget\ airport-days had no flight with an arrival result and keep a missing outcome.
+\paragraph{Cancelled and diverted flights.} These have no arrival result, so share late covers operated departures only; they still count as scheduled departures. \nLeftOutTarget\ airport-days with no arrival result keep a missing outcome.
 \end{assistantdraft}
 
 \paragraph{The bad-day cutoff.} A bad day is an airport-day on which 30\% or more of operated departures arrived late. In the analyst's words: ``I chose 30\% because I think the manager should be alerted when a meaningful share of an airport's departures are significantly delayed, without warning them too frequently; at this threshold, only 15.3\% of airport-days are flagged, making it a reasonable balance between catching major disruptions and avoiding unnecessary reserve crew deployments.''
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering\small
 \caption{Cleaning steps that changed the number of rows. All other steps of the 21-step cleaning plan kept every row (Appendix~\ref{app:wrangling}).}\label{tab:cleaning}
 \input{generated/tab_cleaning}
 \end{table}
 
-\begin{table}[H]
-\centering\small
-\caption{Where the flights and airport-days went.}\label{tab:accounting}
-\input{generated/tab_accounting}
-\end{table}

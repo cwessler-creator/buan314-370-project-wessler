@@ -1,31 +1,23 @@
 \section{Exploratory analysis}\label{sec:exploration}
 \begin{assistantdraft}
-The exploration followed twelve sub-questions written before any analysis (documentation/eda\_plan.md in the repository). This section reports the six that answer the descriptive statement most directly: how the two outcomes relate, and how share late differs by airport, day of week, month and period, ending with the correlations that guided the models. Every average is over airport-days, each counting once, and is given with the number of airport-days behind it.
+This section reports six of the twelve sub-questions planned before any analysis (documentation/eda\_plan.md), ending with the correlations that guided the models. Every average is over airport-days, each counting once, with the number of airport-days behind it.
 \end{assistantdraft}
 
 \subsection{How share late and average delay move together}\label{sec:sq4}
-\begin{assistantdraft}
-The problem statement names two outcomes: the share of operated departures arriving 15 or more minutes late, and the average arrival delay. Figure~\ref{fig:outcomes} plots one against the other for every airport-day.
-\end{assistantdraft}
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.68\linewidth]{fig_04_two_outcomes}
+\includegraphics[width=0.6\linewidth]{fig_04_two_outcomes}
 \caption{\capOutcomes}\label{fig:outcomes}
 \end{figure}
 
 \begin{assistantdraft}
-Figure~\ref{fig:outcomes} shows that the two outcomes rise together: their correlation is \corrDelay\ (\corrDelayN\ airport-days), and the average delay rises in every 10-point band of share late, faster at the high end. Both are measured on the same flights, so part of this agreement is built in. Because they tell nearly the same story, the rest of the report concentrates on share late, the measure the targets are built on.
+Figure~\ref{fig:outcomes} shows that the two outcomes rise together: their correlation is \corrDelay\ (\corrDelayN\ airport-days), and the average delay rises in every 10-point band of share late, faster at the high end. Both are measured on the same flights, so part of this agreement is built in. The rest of the report therefore concentrates on share late.
 \end{assistantdraft}
 
 \subsection{Which airports run late most often}\label{sec:sq5}
-\begin{assistantdraft}
-Figure~\ref{fig:airports} ranks the \nAirports\ airports by their average share late over the whole study period.
-\end{assistantdraft}
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.6\linewidth]{fig_05_airports}
+\includegraphics[width=0.52\linewidth]{fig_05_airports}
 \caption{\capAirports}\label{fig:airports}
 \end{figure}
 
@@ -34,13 +26,9 @@ Figure~\ref{fig:airports} shows a wide spread. \apTop\ had the highest average s
 \end{assistantdraft}
 
 \subsection{Days of the week}\label{sec:sq6}
-\begin{assistantdraft}
-Figure~\ref{fig:days} compares the days of the week, for all airport-days and within each third of the airports' traffic.
-\end{assistantdraft}
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.68\linewidth]{fig_06_day_of_week}
+\includegraphics[width=0.6\linewidth]{fig_06_day_of_week}
 \caption{\capDays}\label{fig:days}
 \end{figure}
 
@@ -49,13 +37,9 @@ Figure~\ref{fig:days} shows that \dayHigh{} had the highest average share late, 
 \end{assistantdraft}
 
 \subsection{Months}\label{sec:sq7}
-\begin{assistantdraft}
-Figure~\ref{fig:months} compares the calendar months, separately for 2019 and for June 2021 to July 2022.
-\end{assistantdraft}
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.68\linewidth]{fig_07_months}
+\includegraphics[width=0.6\linewidth]{fig_07_months}
 \caption{\capMonths}\label{fig:months}
 \end{figure}
 
@@ -64,31 +48,23 @@ Figure~\ref{fig:months} shows that \monHigh{} had the highest average share late
 \end{assistantdraft}
 
 \subsection{Airports in the two periods}\label{sec:sq10}
-\begin{assistantdraft}
-Figure~\ref{fig:periods} compares each airport's average share late in 2019 with its average from June 2021 to July 2022.
-\end{assistantdraft}
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.66\linewidth]{fig_10_two_periods}
+\includegraphics[width=0.58\linewidth]{fig_10_two_periods}
 \caption{\capPeriods}\label{fig:periods}
 \end{figure}
 
 \begin{assistantdraft}
-Figure~\ref{fig:periods} shows that \perHigher\ of \perAll\ airports had a higher share late in the later period, by \perRise\ points on average. The two periods agree only partly: across airports, the averages in the two periods correlate \perCorr. An airport's lateness in one period is therefore a rough guide to the next, not a fixed trait, and the data do not show why ranks changed.
+Figure~\ref{fig:periods} shows that \perHigher\ of \perAll\ airports had a higher share late in the later period, by \perRise\ points on average. The two periods agree only partly: across airports, the averages in the two periods correlate \perCorr. The data do not show why ranks changed.
 \end{assistantdraft}
 
 \subsection{The correlation matrix}\label{sec:sq12}
-\begin{assistantdraft}
-Figure~\ref{fig:correlations} shows how the outcomes relate to the measures the manager knows the day before.
-\end{assistantdraft}
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.68\linewidth]{fig_12_correlations}
+\includegraphics[width=0.6\linewidth]{fig_12_correlations}
 \caption{\capCorrelations}\label{fig:correlations}
 \end{figure}
 
 \begin{assistantdraft}
-Figure~\ref{fig:correlations} shows that an airport's recent history is more closely related to the day's lateness than its traffic is. The 7-day average share late, ending two days before, correlates \corrSevenDay\ with share late (\corrSevenDayN\ airport-days) and \corrSevenDayBad\ with bad day; the share late two days before correlates \corrLagTwo\ (\corrLagTwoN). Scheduled departures correlate only \corrSched\ (\corrSchedN). The history measures also move together: share late and average delay two days before correlate \corrLagPair\ (\corrLagPairN), which matters for reading the models' slopes in Section~\ref{sec:models}.
+Figure~\ref{fig:correlations} shows that an airport's recent history is more closely related to the day's lateness than its traffic is. The 7-day average share late, ending two days before, correlates \corrSevenDay\ with share late (\corrSevenDayN\ airport-days) and \corrSevenDayBad\ with bad day; the share late two days before correlates \corrLagTwo\ (\corrLagTwoN). Scheduled departures correlate only \corrSched\ (\corrSchedN). Share late and average delay two days before correlate \corrLagPair\ (\corrLagPairN) with each other.
 \end{assistantdraft}
