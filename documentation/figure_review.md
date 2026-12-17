@@ -79,3 +79,11 @@ Nothing was changed. Each review answers the course's four questions (documentat
 4. The title compares two cells (0.39 and 0.11) out of 105; the boxes help, but a reader still scans the whole grid.
 5. The variable order is the table's column order, not grouped by meaning (outcomes, history measures, calendar), so related pairs are scattered.
 **Other chart forms.** For the title's comparison, a ranked bar or dot chart of each variable's correlation with share late (with the count behind each) is easier to read. The course requires the heat map as one of the six, so a smaller, regrouped heat map plus that chart would serve both.
+
+## Fixes applied (2026-12-17, the analyst chose "Fix the top problems")
+- Figure 4: subtitle now says both measures come from the same flights, so part of the link is built in.
+- Figure 5: title now "EWR's departures arrived late most often of 74 airports, and HNL's least often".
+- Figure 6: split into two panels: left = all airport-days (the title's comparison); right = the traffic thirds, with a note that 6,329 of 8,358 Saturdays are in the fewest-flights third. Title now "Departures arrived late most on Fridays (21.5%) and least on Tuesdays (17.4%)".
+- Figure 7: redrawn with calendar month across (January to December) and one line per period, so June (23.4% and 23.6%) and September (13.2% and 13.6%) can be compared directly.
+- Figure 10: airports colored orange if higher after June 2021 (54) and blue if higher in 2019 (20); title now "54 of 74 airports had a higher share arriving late after June 2021 than in 2019".
+- Figure 12: year, month and day of week left out of the figure (they stay in table 12c); text enlarged from 6.4 and 5.6 point to 7.6 and 7.

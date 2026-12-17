@@ -6,6 +6,10 @@ table behind it is printed and saved as output/tables/fig_NN.csv. Changes no dat
 
 Titles are finding sentences drafted from the "What I found" text and approved by the analyst on 2026-12-02.
 The titles of figures 4 and 12 were drafted by the assistant at the analyst's request on 2026-12-17.
+On 2026-12-17 the analyst chose to fix the most serious problem found in each figure
+(documentation/figure_review.md): titles of 5, 6 and 10 now say "arriving late" instead of "late departures";
+6 is split into two panels; 7 is drawn by calendar month; 10 colors airports above and below the line;
+12 leaves out the three calendar variables; 4 states that both measures come from the same flights.
 
 Run: python3 scripts/15_figures.py
 """
@@ -72,7 +76,7 @@ ax.grid(axis="y", visible=False)
 ax.legend(loc="lower right", title="Mean share late", title_fontsize=SIZE["tick"], handletextpad=.3)
 r1, r74 = t.iloc[0], t.iloc[-1]
 ax.set_title(f"Each airport's mean over its airport-days; {r1.origin} {r1.all_mean:.1f}% ({r1.all_n} days), {r74.origin} {r74.all_mean:.1f}% ({r74.all_n} days)", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
-head(fig, f"{r1.origin} had the most late departures of 74 large airports and {r74.origin} the fewest", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; 2019: {int(t.n_2019.sum()):,}, June 2021-July 2022: {int(t.n_later.sum()):,}.")
+head(fig, f"{r1.origin}'s departures arrived late most often of 74 airports, and {r74.origin}'s least often", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; 2019: {int(t.n_2019.sum()):,}, June 2021-July 2022: {int(t.n_later.sum()):,}.")
 save(fig, "fig_05_airports")
 show("05", t, {"x": "share_late x 100, mean over airport-days (numeric, continuous)", "y": "origin (categorical, unordered; placed in order of whole-period mean)",
                "color": "period (categorical, 2 values: 2019 blue, June 2021-July 2022 orange); black tick = whole period", "size": "none", "shape": "dot = a period's mean, tick = whole-period mean", "panel": "none"})
@@ -86,51 +90,55 @@ g["third"] = g.third.map(dict(enumerate(TH)))
 al = w.groupby("day_of_week").pct.agg(["count", "mean"]).reset_index().assign(third="All airport-days")
 t6 = pd.concat([al, g])[["third", "day_of_week", "count", "mean"]]
 t6.insert(2, "day", t6.day_of_week.map(lambda d: DAYS[d - 1]))
-fig, ax = new_figure(figsize=(REPORT_WIDTH, 4.3))
+fig, (ax0, ax) = new_figure(figsize=(REPORT_WIDTH, 4.3), ncols=2, sharey=True)
 x = np.arange(7)
-for th in TH:
-    d = g[g.third == th].sort_values("day_of_week")
-    ax.plot(x, d["mean"], "-o", color=COLORS["traffic"][th], label=th)
-ax.plot(x, al["mean"], "--", color=INK, lw=1.4, label="All airport-days", zorder=4)
+SHORT = [d[:3] for d in DAYS]
+ax0.plot(x, al["mean"], "-o", color=INK, lw=1.6)
 for d in (5, 2):
     v = al.loc[al.day_of_week == d, "mean"].item()
-    ax.annotate(f"{v:.1f}%", (d - 1, v), xytext=(0, -12 if d == 2 else 7), textcoords="offset points", ha="center", fontsize=SIZE["tick"], color=INK, fontweight="bold")
-ax.set_xticks(x, DAYS)
-ax.set_xlabel(LABEL["day_of_week"])
-ax.set_ylabel(textwrap.fill(PCT, 36))
-ax.legend(title="Airport's own days, by scheduled departures", title_fontsize=SIZE["tick"], ncols=2, loc="upper left", fontsize=SIZE["tick"] - .5)
-ax.set_ylim(15, 25.5)
+    ax0.annotate(f"{v:.1f}%", (d - 1, v), xytext=(0, -13 if d == 2 else 7), textcoords="offset points", ha="center", fontsize=SIZE["tick"], color=INK, fontweight="bold")
+ax0.set_title(f"All {N:,} airport-days\n(8,286 to 8,433 per day)", fontsize=SIZE["tick"], loc="left", fontweight="normal")
+for th in TH:
+    d = g[g.third == th].sort_values("day_of_week")
+    ax.plot(x, d["mean"], "-o", color=COLORS["traffic"][th], label=th, ms=4)
+sat = g[g.day_of_week == 6].set_index("third")["count"]
+ax.annotate(f"{int(sat[TH[0]]):,} of {int(sat.sum()):,} Saturdays\nare in the fewest-flights third", (5, g[(g.day_of_week == 6) & (g.third == TH[0])]["mean"].item()),
+            xytext=(-4, -16), textcoords="offset points", ha="right", va="top", fontsize=SIZE["tick"] - 1.5, color=MUTED)
+ax.set_title("Split by thirds of each airport's own days,\nby scheduled departures", fontsize=SIZE["tick"], loc="left", fontweight="normal")
+ax.legend(loc="upper left", fontsize=SIZE["tick"] - 1.5, handlelength=1.4)
+for a_ in (ax0, ax):
+    a_.set_xticks(x, SHORT, fontsize=SIZE["tick"] - .5)
+    a_.set_xlabel(LABEL["day_of_week"])
+ax0.set_ylabel(textwrap.fill(PCT, 36))
+ax0.set_ylim(14.5, 25.5)
 fr, tu = al.set_index("day_of_week").loc[[5, 2]].itertuples()
-ax.set_title(f"Mean share late; dashed line = all {N:,} airport-days. Thirds are set within each airport and period.", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
-head(fig, f"Fridays had the most late departures ({fr.mean:.1f}%) and Tuesdays the fewest ({tu.mean:.1f}%)", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; each point uses 833 to 6,329 airport-days (table fig_06).")
+head(fig, f"Departures arrived late most on Fridays ({fr.mean:.1f}%) and least on Tuesdays ({tu.mean:.1f}%)", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; in the right panel each point uses 833 to 6,329 airport-days (table fig_06).")
 save(fig, "fig_06_day_of_week")
 show("06", t6, {"x": "day_of_week (categorical, ordered Monday to Sunday)", "y": "share_late x 100, mean over airport-days (numeric, continuous)",
-               "color": "third of the airport's own days by flights_scheduled (categorical, ordered, 3 values; light to dark purple); dashed black = all days", "size": "none", "shape": "dot marks each day", "panel": "none"})
+               "color": "third of the airport's own days by flights_scheduled (categorical, ordered, 3 values; light to dark purple); dashed black = all days", "size": "none", "shape": "dot marks each day", "panel": "two: left = all airport-days (the title), right = by traffic third"})
 
 # ---- 7. year-month -----------------------------------------------------------------------
-g = w.groupby(["year_month", "period"]).pct.agg(["count", "mean"]).reset_index()
+g = w.groupby(["period", "month"]).pct.agg(["count", "mean"]).reset_index()
+g["rank_in_period"] = g.groupby("period")["mean"].rank(ascending=False).astype(int)
 fig, ax = new_figure(figsize=(REPORT_WIDTH, 3.9))
-pos = {ym: i + (5 if ym >= "2021" else 0) for i, ym in enumerate(sorted(g.year_month))}  # a gap where 2020-May 2021 are left out
-g["x"] = g.year_month.map(pos)
+MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 for p in (A, B):
-    d = g[g.period == p]
-    ax.plot(d.x, d["mean"], "-o", color=COLORS["period"][p], label=p)
-ax.axvspan(11.6, 16.4, color="#f3f2ef", lw=0)
-ax.text(14, 11.6, "January 2020-\nMay 2021\nleft out\n(COVID)", ha="center", va="bottom", fontsize=SIZE["tick"] - 1, color=MUTED)
-for ym in ("2019-06", "2019-09", "2021-06", "2021-09", "2022-06"):
-    r = g[g.year_month == ym].iloc[0]
-    ax.annotate(f"{r['mean']:.1f}", (r.x, r["mean"]), xytext=(0, 6 if ym[-2:] == "06" else -11), textcoords="offset points", ha="center", fontsize=SIZE["tick"] - .5)
-ticks = [ym for ym in sorted(g.year_month) if ym[-2:] in ("01", "06", "09")]
-ax.set_xticks([pos[k] for k in ticks], [pd.Timestamp(k + "-01").strftime("%b\n%Y") for k in ticks])
-ax.set_xlabel(LABEL["year_month"])
+    d = g[g.period == p].sort_values("month")
+    ax.plot(d.month, d["mean"], "-o", color=COLORS["period"][p], label=p)
+    for m_, off in ((6, 7), (9, -13)):
+        v = d.loc[d.month == m_, "mean"].item()
+        ax.annotate(f"{v:.1f}", (m_, v), xytext=(10 if p == B else -10, off), textcoords="offset points", ha="center", fontsize=SIZE["tick"] - .5, color=COLORS["period"][p], fontweight="bold")
+assert all(g[g.month == 6].rank_in_period == 1) and all(g[g.month == 9].rank_in_period == 12)
+ax.set_xticks(range(1, 13), MON)
+ax.set_xlabel(LABEL["month"])
 ax.set_ylabel(textwrap.fill(PCT, 36))
 ax.set_ylim(11, 26.5)
-ax.legend(loc="lower right", title="Period", title_fontsize=SIZE["tick"])
-ax.set_title("Mean share late in each month. By calendar month, June ranks first and September last in each period;\nthe single highest month is July 2021 (24.0%).", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
-head(fig, "June was the latest month and September the least late, in both periods", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; 26 months, 2,071 to 2,294 airport-days each.")
+ax.legend(loc="lower left", title="Period", title_fontsize=SIZE["tick"])
+ax.set_title("Mean share late by calendar month. In June 2021-July 2022, June and July average two years\n(2021 and 2022); the other months one.", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
+head(fig, "June was the latest month and September the least late, in both periods", "", f"{SOURCE} {N:,} airport-days with an arrival result, 74 airports; each point uses {g['count'].min():,} to {g['count'].max():,} airport-days (table fig_07).")
 save(fig, "fig_07_months")
-show("07", g.drop(columns="x"), {"x": "year_month (time, ordered left to right; gap for the months left out)", "y": "share_late x 100, mean over airport-days (numeric, continuous)",
-               "color": "period (categorical, 2 values)", "size": "none", "shape": "dot marks each month", "panel": "none"})
+show("07", g, {"x": "month (categorical, ordered January to December)", "y": "share_late x 100, mean over airport-days (numeric, continuous)",
+               "color": "period (categorical, 2 values; overlaid)", "size": "none", "shape": "dot marks each month", "panel": "none"})
 
 # ---- 10. two periods ----------------------------------------------------------------------
 t10 = t[["origin", "n_2019", "mean_2019", "n_later", "mean_later"]].copy()
@@ -143,23 +151,27 @@ lo, hi = 10, 33
 ax.plot([lo, hi], [lo, hi], color=MUTED, lw=1, ls=(0, (4, 3)))
 ax.text(31.3, 30.0, "Same in\nboth periods", fontsize=SIZE["tick"] - 1, color=MUTED, ha="center", va="top")
 sz = 8 + 140 * t10.flights_scheduled_mean / t10.flights_scheduled_mean.max()
-ax.scatter(t10.mean_2019, t10.mean_later, s=sz, color=ONE, alpha=.75, edgecolor="white", linewidth=.6, zorder=3)
+col = np.where(t10.change > 0, COLORS["period"][B], COLORS["period"][A])
+ax.scatter(t10.mean_2019, t10.mean_later, s=sz, color=col, alpha=.8, edgecolor="white", linewidth=.6, zorder=3)
 for o, dx, dy in (("DAL", 6, 2), ("BWI", 6, -2), ("HOU", -7, 0), ("SFO", 6, -2), ("EWR", -6, 5), ("HNL", 6, 0), ("ATL", -9, 2), ("ORD", 6, -4)):
     d = t10[t10.origin == o].iloc[0]
     ax.annotate(o, (d.mean_2019, d.mean_later), xytext=(dx, dy), textcoords="offset points", ha="left" if dx > 0 else ("right" if dx < 0 else "center"), fontsize=SIZE["tick"], color=INK)
 ax.set_xlim(lo, hi)
 ax.set_ylim(lo, hi)
 ax.set_aspect("equal")
-ax.set_xlabel(textwrap.fill(f"2019: {PCT.lower()}", 60))
+ax.set_xlabel(f"2019: {PCT.lower()}", fontsize=SIZE["label"] - 1)
 ax.set_ylabel(textwrap.fill(f"June 2021-July 2022: {PCT.lower()}", 44))
 ks = [100, 400, 900]
-ax.legend([plt.scatter([], [], s=8 + 140 * k / t10.flights_scheduled_mean.max(), color=ONE, alpha=.75) for k in ks], [f"{k}" for k in ks],
+leg = ax.legend([plt.scatter([], [], s=8 + 140 * k / t10.flights_scheduled_mean.max(), color=MUTED, alpha=.75) for k in ks], [f"{k}" for k in ks],
           title=f"{LABEL['flights_scheduled']}\n(mean per day)", title_fontsize=SIZE["tick"], loc="lower right", labelspacing=1.1, borderpad=.8)
+ax.add_artist(leg)
+ax.legend([Line2D([], [], ls="", marker="o", ms=7, color=COLORS["period"][B]), Line2D([], [], ls="", marker="o", ms=7, color=COLORS["period"][A])],
+          [f"Higher later ({up})", f"Higher in 2019 ({74 - up})"], loc="upper left", fontsize=SIZE["tick"] - .5, handletextpad=.2)
 ax.set_title(f"One dot per airport; above the dashed line = later in June 2021-July 2022.\nCorrelation of the two periods {r:.2f} (74 airports).", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
-head(fig, f"{up} of 74 airports had more late departures after June 2021 than in 2019", "", f"{SOURCE} 74 airports; each dot averages 363-365 airport-days in 2019 and 425-426 in June 2021-July 2022 ({N:,} airport-days in all).")
+head(fig, f"{up} of 74 airports had a higher share arriving late after June 2021 than in 2019", "", f"{SOURCE} 74 airports; each dot averages 363-365 airport-days in 2019 and 425-426 in June 2021-July 2022 ({N:,} airport-days in all).")
 save(fig, "fig_10_two_periods")
 show("10", t10, {"x": "share_late x 100, airport mean in 2019 (numeric, continuous)", "y": "share_late x 100, airport mean in June 2021-July 2022 (numeric, continuous)",
-                "color": "none (one color)", "size": "flights_scheduled, airport mean per day (numeric, continuous)", "shape": "none", "panel": "none; labels name 8 airports"})
+                "color": "whether the later period is higher (categorical, 2 values; orange = higher after June 2021, blue = higher in 2019)", "size": "flights_scheduled, airport mean per day (numeric, continuous)", "shape": "none", "panel": "none; labels name 8 airports"})
 
 # ---- 4. the two outcomes ---------------------------------------------------------------------
 w4 = c.dropna(subset=["share_late", "mean_delay"])
@@ -180,14 +192,15 @@ cb = fig.colorbar(hb, ax=ax, pad=.01, shrink=.85)
 cb.set_label("Airport-days in each hexagon", fontsize=SIZE["tick"])
 cb.set_ticks([1, 10, 100, 1000], labels=["1", "10", "100", "1,000"])
 cb.outline.set_visible(False)
-ax.set_title(f"Each hexagon counts airport-days (darker = more). Correlation {r4:.2f}.\nThe 90-100% band holds only {int(t4['count'].iloc[-1])} airport-days.", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
+ax.set_title(f"Each hexagon counts airport-days (darker = more). Correlation {r4:.2f}; both measures come from the same\nflights, so part of the link is built in. The 90-100% band holds only {int(t4['count'].iloc[-1])} airport-days.", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
 head(fig, "Average arrival delay rises with the share of departures arriving late", "", f"{SOURCE} {len(w4):,} airport-days with an arrival result, 74 airports.")
 save(fig, "fig_04_two_outcomes")
 show("04", t4, {"x": "share_late x 100 (numeric, continuous)", "y": "mean_delay, minutes (numeric, continuous)", "color": "number of airport-days in each hexagon (numeric count, one-hue scale, log steps); red line = band means",
                "size": "none", "shape": "hexagon = a bin of airport-days; dot = band mean", "panel": "none"})
 
 # ---- 12. correlation matrix ------------------------------------------------------------------
-V = [v for v in c.columns if v in LABEL and pd.api.types.is_numeric_dtype(c[v])]
+CAL = ["year", "month", "day_of_week"]  # categories stored as numbers; left out of the figure (still in table 12c)
+V = [v for v in c.columns if v in LABEL and pd.api.types.is_numeric_dtype(c[v]) and v not in CAL]
 m = c[V].astype(float)
 r12 = m.corr()
 ok = m.notna().astype(int)
@@ -196,15 +209,15 @@ fig, ax = new_figure(figsize=(REPORT_WIDTH, 7.0))
 low = np.tril(np.ones_like(r12, dtype=bool))
 im = ax.imshow(np.where(low, r12.values, np.nan), cmap=cmap("diverging"), vmin=-1, vmax=1)
 names = [textwrap.fill(LABEL[v], 26) for v in V]
-ax.set_xticks(range(len(V)), names, rotation=90, fontsize=6.4)
-ax.set_yticks(range(len(V)), names, fontsize=6.4)
+ax.set_xticks(range(len(V)), names, rotation=90, fontsize=7.6)
+ax.set_yticks(range(len(V)), names, fontsize=7.6)
 ax.grid(False)
 ax.spines[:].set_visible(False)
 ax.tick_params(length=0)
 for i in range(len(V)):
     for j in range(i + 1):
         x = round(r12.values[i, j], 2) + 0.0
-        ax.text(j, i, f"{x:.2f}", ha="center", va="center", fontsize=5.6, color="white" if abs(x) > .7 else INK)
+        ax.text(j, i, f"{x:.2f}", ha="center", va="center", fontsize=7, color="white" if abs(x) > .7 else INK)
 for v in ("share_late_7d_lag2", "flights_scheduled"):
     i, j = V.index(v), V.index("share_late")
     a, b = max(i, j), min(i, j)
@@ -213,7 +226,7 @@ cb = fig.colorbar(im, ax=ax, shrink=.45, pad=.01, ticks=[-1, -.5, 0, .5, 1])
 cb.set_label("Correlation (red negative, gray 0, blue positive)", fontsize=SIZE["tick"] - 1)
 cb.outline.set_visible(False)
 a7, s7 = r12.loc["share_late_7d_lag2", "share_late"], r12.loc["flights_scheduled", "share_late"]
-ax.set_title(f"Lower half of the matrix of all {len(V)} numeric variables. Boxed: share late with the 7-day history ({a7:.2f},\n{int(n12.loc['share_late_7d_lag2', 'share_late']):,} airport-days) and with scheduled departures ({s7:.2f}, {int(n12.loc['flights_scheduled', 'share_late']):,}).", fontsize=SIZE["tick"] - .5, color=MUTED, loc="left", fontweight="normal")
+ax.set_title(f"Lower half of the matrix of {len(V)} numeric variables; year, month and day of week are categories and are\nleft out (see figures 6 and 7). Boxed: share late with the 7-day history ({a7:.2f}, {int(n12.loc['share_late_7d_lag2', 'share_late']):,} airport-days)\nand with scheduled departures ({s7:.2f}, {int(n12.loc['flights_scheduled', 'share_late']):,}).", fontsize=SIZE["tick"] - .5, color=MUTED, loc="left", fontweight="normal")
 head(fig, "An airport's recent delays track its lateness more closely than its traffic does", "",
      f"{SOURCE} {len(c):,} airport-days, 74 airports; each pair uses the {int(n12.values.min()):,} to {int(n12.values.max()):,} rows where both values are present.")
 save(fig, "fig_12_correlations")
