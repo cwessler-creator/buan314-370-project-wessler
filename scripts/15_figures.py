@@ -5,6 +5,7 @@ Each figure is saved 6.5 inches wide as PNG and PDF in output/figures, and the s
 table behind it is printed and saved as output/tables/fig_NN.csv. Changes no data.
 
 Titles are finding sentences drafted from the "What I found" text and approved by the analyst on 2026-12-02.
+The titles of figures 4 and 12 were drafted by the assistant at the analyst's request on 2026-12-17.
 
 Run: python3 scripts/15_figures.py
 """
@@ -16,7 +17,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
 
-from figure_style import COLORS, INK, MUTED, ONE, REPORT_WIDTH, SIZE, finish, new_figure, report_size, save
+from figure_style import COLORS, INK, MUTED, ONE, REPORT_WIDTH, SIZE, cmap, finish, new_figure, report_size, save
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = ROOT / "output" / "tables"
@@ -159,3 +160,63 @@ head(fig, f"{up} of 74 airports had more late departures after June 2021 than in
 save(fig, "fig_10_two_periods")
 show("10", t10, {"x": "share_late x 100, airport mean in 2019 (numeric, continuous)", "y": "share_late x 100, airport mean in June 2021-July 2022 (numeric, continuous)",
                 "color": "none (one color)", "size": "flights_scheduled, airport mean per day (numeric, continuous)", "shape": "none", "panel": "none; labels name 8 airports"})
+
+# ---- 4. the two outcomes ---------------------------------------------------------------------
+w4 = c.dropna(subset=["share_late", "mean_delay"])
+r4 = w4.share_late.corr(w4.mean_delay)
+band = (w4.pct.round(9) // 10).clip(upper=9).astype(int)
+t4 = w4.groupby(band).mean_delay.agg(["count", "mean", "median"]).reset_index().rename(columns={"pct": "band"})
+t4["band_mid"] = t4.band * 10 + 5
+t4["band"] = [f"{b * 10} to under {b * 10 + 10}" if b < 9 else "90 to 100" for b in t4.band]
+fig, ax = new_figure(figsize=(REPORT_WIDTH, 4.6))
+hb = ax.hexbin(w4.pct, w4.mean_delay, gridsize=(60, 40), bins="log", cmap=cmap("sequential"), mincnt=1, linewidths=0.2, edgecolors="white")
+ax.plot(t4.band_mid, t4["mean"], "-o", color=COLORS["bad_day"]["Bad day (30% or more late)"], lw=1.6, ms=4, label="Mean delay in each 10-point band", zorder=4)
+ax.axhline(0, color=MUTED, lw=.8)
+ax.set_xlabel(PCT)
+ax.set_ylabel(textwrap.fill(f"{LABEL['mean_delay']}", 34))
+ax.set_xlim(0, 100)
+ax.legend(loc="upper left")
+cb = fig.colorbar(hb, ax=ax, pad=.01, shrink=.85)
+cb.set_label("Airport-days in each hexagon", fontsize=SIZE["tick"])
+cb.set_ticks([1, 10, 100, 1000], labels=["1", "10", "100", "1,000"])
+cb.outline.set_visible(False)
+ax.set_title(f"Each hexagon counts airport-days (darker = more). Correlation {r4:.2f}.\nThe 90-100% band holds only {int(t4['count'].iloc[-1])} airport-days.", fontsize=SIZE["tick"], color=MUTED, loc="left", fontweight="normal")
+head(fig, "Average arrival delay rises with the share of departures arriving late", "", f"{SOURCE} {len(w4):,} airport-days with an arrival result, 74 airports.")
+save(fig, "fig_04_two_outcomes")
+show("04", t4, {"x": "share_late x 100 (numeric, continuous)", "y": "mean_delay, minutes (numeric, continuous)", "color": "number of airport-days in each hexagon (numeric count, one-hue scale, log steps); red line = band means",
+               "size": "none", "shape": "hexagon = a bin of airport-days; dot = band mean", "panel": "none"})
+
+# ---- 12. correlation matrix ------------------------------------------------------------------
+V = [v for v in c.columns if v in LABEL and pd.api.types.is_numeric_dtype(c[v])]
+m = c[V].astype(float)
+r12 = m.corr()
+ok = m.notna().astype(int)
+n12 = ok.T @ ok
+fig, ax = new_figure(figsize=(REPORT_WIDTH, 7.0))
+low = np.tril(np.ones_like(r12, dtype=bool))
+im = ax.imshow(np.where(low, r12.values, np.nan), cmap=cmap("diverging"), vmin=-1, vmax=1)
+names = [textwrap.fill(LABEL[v], 26) for v in V]
+ax.set_xticks(range(len(V)), names, rotation=90, fontsize=6.4)
+ax.set_yticks(range(len(V)), names, fontsize=6.4)
+ax.grid(False)
+ax.spines[:].set_visible(False)
+ax.tick_params(length=0)
+for i in range(len(V)):
+    for j in range(i + 1):
+        x = round(r12.values[i, j], 2) + 0.0
+        ax.text(j, i, f"{x:.2f}", ha="center", va="center", fontsize=5.6, color="white" if abs(x) > .7 else INK)
+for v in ("share_late_7d_lag2", "flights_scheduled"):
+    i, j = V.index(v), V.index("share_late")
+    a, b = max(i, j), min(i, j)
+    ax.add_patch(plt.Rectangle((b - .5, a - .5), 1, 1, fill=False, ec=INK, lw=1.4))
+cb = fig.colorbar(im, ax=ax, shrink=.45, pad=.01, ticks=[-1, -.5, 0, .5, 1])
+cb.set_label("Correlation (red negative, gray 0, blue positive)", fontsize=SIZE["tick"] - 1)
+cb.outline.set_visible(False)
+a7, s7 = r12.loc["share_late_7d_lag2", "share_late"], r12.loc["flights_scheduled", "share_late"]
+ax.set_title(f"Lower half of the matrix of all {len(V)} numeric variables. Boxed: share late with the 7-day history ({a7:.2f},\n{int(n12.loc['share_late_7d_lag2', 'share_late']):,} airport-days) and with scheduled departures ({s7:.2f}, {int(n12.loc['flights_scheduled', 'share_late']):,}).", fontsize=SIZE["tick"] - .5, color=MUTED, loc="left", fontweight="normal")
+head(fig, "An airport's recent delays track its lateness more closely than its traffic does", "",
+     f"{SOURCE} {len(c):,} airport-days, 74 airports; each pair uses the {int(n12.values.min()):,} to {int(n12.values.max()):,} rows where both values are present.")
+save(fig, "fig_12_correlations")
+pairs = [(LABEL[a], LABEL[b], r12.loc[a, b], int(n12.loc[a, b])) for i, a in enumerate(V) for b in V[:i]]
+show("12", pd.DataFrame(pairs, columns=["Variable", "With", "Correlation", "Airport-days"]).sort_values("Correlation", key=abs, ascending=False),
+     {"x": "variable (categorical, in the table's column order)", "y": "variable (same order)", "color": "correlation (numeric, -1 to 1, diverging scale centred on 0)", "size": "none", "shape": "none", "panel": "none; values printed in each cell"})
