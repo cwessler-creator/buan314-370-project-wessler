@@ -1,0 +1,26 @@
+item,value
+rows in the table,58534
+rows used,58456
+left out: bad_day missing,13
+left out: share_late_7d_lag2 missing,65
+left out: share_late_lag2 missing,0
+left out: mean_delay_lag2 missing,0
+left out: flights_scheduled missing,0
+left out: day_of_week missing,0
+left out: month missing,0
+columns in the model (with intercept),22
+R-squared,0.107222
+smallest predicted probability,-0.133486
+largest predicted probability,0.837237
+predictions below 0,3941
+predictions below 0 (share),0.0674182
+predictions above 1,0
+predictions above 1 (share),0
+cutoff,0.5
+classified correctly,49678
+classified correctly (share),0.849836
+always guessing the more common category (no): correct,49534
+always guessing the more common category (share),0.847372
+actual yes rows,8922
+share of yes rows,0.152628
+average predicted probability,0.152628
