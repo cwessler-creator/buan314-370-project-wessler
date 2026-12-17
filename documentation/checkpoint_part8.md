@@ -31,5 +31,5 @@ Three random rows (seed 314) were summed term by term; the script asserts each s
 ## 5. Three scenario predictions saved, with any beyond the data flagged — MET
 output/tables/model_scenarios.csv: 32.40% / 0.399, 16.14% / 0.093, 37.72% / 0.585. No value lies outside the data range (each value checked on its own, not the combination). The cases were drafted by the assistant at the analyst's request.
 
-## 6. Interpretation in the analyst's words, speaking of association, saying fit was measured on the rows used — NOT MET
-documentation/model_interpretation.md speaks of predicted values (association) and says the fit was measured on the same 58,456 rows with no split, but every sentence was drafted by the assistant. The checkpoint asks for the analyst's own words.
+## 6. Interpretation in the analyst's words, speaking of association, saying fit was measured on the rows used — MET
+The analyst rewrote the interpretation in their own words (documentation/model_interpretation.md, "Interpretation, in the analyst's words"). It speaks of association, ends by saying the results are based on the same 58,456 airport-days used to fit the models, and all 42 numbers match the estimates.

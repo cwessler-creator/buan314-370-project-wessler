@@ -72,3 +72,72 @@ Rewritten by the analyst from the assistant's draft:
 
 1. The average delay two days before departure moves closely with the share of flights delayed two days before (r = 0.89). Since that share is already controlled for, the delay coefficient only captures the less common days when the two measures do not move together. Its negative sign reflects those situations and does not suggest that longer delays lead to fewer late departures.
 2. Each monthly coefficient compares that month to January while holding the delay history constant. October's historical delay average is much lower than January's (7-day average of 15.76% vs. 21.07%), but its share of late departures is relatively closer (16.94% vs. 19.09%), which helps explain why October's coefficient is positive. August's negative coefficient in the bad-day model (−0.0047) is very small and statistically insignificant (p = 0.51), meaning it cannot be distinguished from zero.
+
+## Interpretation, in the analyst's words (2026-12-17)
+
+Rewritten by the analyst from the assistant's draft. This is the interpretation used for the checkpoint; the numbered sentences 1-42 above are the assistant's draft.
+
+### Regression model (predicting share late)
+1. Keeping all other predictors constant, an airport-day with a 7-day average share late (ending 2 days earlier) that is 1 percentage point higher has a predicted share late that is 0.41 percentage points higher (slope 0.413892).
+2. Holding the other variables constant, an airport-day with a share late 2 days earlier that is 1 percentage point higher has a predicted share late that is 0.16 percentage points higher (slope 0.159506).
+3. Holding the other predictors constant, an airport-day with an average delay 2 days earlier that is 1 minute longer has a predicted share late that is 0.04 percentage points lower (slope −0.000375).
+4. Holding the other predictors constant, an airport-day with 100 additional scheduled departures has a predicted share late that is 0.28 percentage points higher (slope 0.0000283).
+5. Days and months: The predicted share late on each day or month is compared with Monday or January, respectively, while keeping the other predictors constant.
+
+| Day | Compared with Monday |
+|---|---|
+| Tuesday | −3.08 percentage points |
+| Wednesday | −2.61 percentage points |
+| Thursday | +0.95 percentage points |
+| Friday | +1.26 percentage points |
+| Saturday | −2.11 percentage points |
+| Sunday | +0.04 percentage points |
+
+| Month | Compared with January |
+|---|---|
+| February | +2.13 percentage points |
+| March | +0.29 percentage points |
+| April | +1.27 percentage points |
+| May | +1.38 percentage points |
+| June | +3.59 percentage points |
+| July | +2.07 percentage points |
+| August | +1.34 percentage points |
+| September | −1.92 percentage points |
+| October | +0.43 percentage points |
+| November | −1.63 percentage points |
+| December | +2.67 percentage points |
+
+### Classification model (probability of a bad day)
+6. Holding all other predictors constant, a 1 percentage point increase in the 7-day average share late is associated with a predicted probability of a bad day that is 1.07 percentage points higher (slope 1.065175).
+7. Holding the other variables constant, a 1 percentage point increase in the share late 2 days earlier is associated with a predicted probability of a bad day that is 0.37 percentage points higher (slope 0.371905).
+8. Holding the other predictors constant, an average delay 2 days earlier that is 1 minute longer is associated with a predicted probability of a bad day that is 0.09 percentage points lower (slope −0.000883).
+9. Holding all other predictors constant, 100 additional scheduled departures are associated with a predicted probability of a bad day that is 0.40 percentage points higher (slope 0.0000397).
+10. Days and months: Each coefficient compares the predicted probability of a bad day with Monday or January, respectively, while holding the other predictors constant.
+
+| Day | Compared with Monday |
+|---|---|
+| Tuesday | −5.28 percentage points |
+| Wednesday | −4.22 percentage points |
+| Thursday | +2.08 percentage points |
+| Friday | +1.92 percentage points |
+| Saturday | −2.72 percentage points |
+| Sunday | +0.13 percentage points |
+
+| Month | Compared with January |
+|---|---|
+| February | +2.60 percentage points |
+| March | −1.00 percentage points |
+| April | +0.95 percentage points |
+| May | −0.80 percentage points |
+| June | +3.39 percentage points |
+| July | +0.91 percentage points |
+| August | −0.47 percentage points |
+| September | −3.01 percentage points |
+| October | −0.32 percentage points |
+| November | −4.44 percentage points |
+| December | +3.85 percentage points |
+
+Closing statement: These results represent associations based on the same 58,456 airport-days used to fit the models. They do not establish cause and effect or demonstrate how accurately the models would predict future airport-days.
+
+### Check of the analyst's sentences (Prompt 8.5 rules; problems only)
+All 42 numbers (8 slopes, 12 day and 22 month differences) match the estimates in output/tables/model_regression_estimates.csv and model_classification_estimates.csv when rounded to 2 decimals. Wrong units: none. Percentage points read as percent: none. "Holding the other predictors constant" missing: none (sentences 5 and 10 state it for every day and month). Cause: none. Claim about new days: none; the closing statement says the fit was measured on the same rows. Unusual held-fixed situations, as before: sentences 2 and 7 (share late 2 days earlier is one of the seven days in the 7-day average) and sentences 3 and 8 (correlated 0.89 with share late 2 days earlier).
