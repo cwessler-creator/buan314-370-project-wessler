@@ -1,112 +1,165 @@
 # Every prompt card, with its blanks filled in
 
-Made 2026-12-18 at the analyst's request. Each card is in its original wording; every blank that was in [BRACKETS] is replaced by the value that was actually used, in **bold**. Cards with no blanks are copied as they were. The prompt log (documentation/prompt_log.md) is unchanged and still records each card as it was sent.
+Made 2026-12-18 at the analyst's request; Prompts 1.3 to 3.1 added the same day from the cards the analyst pasted. Each card is in its original wording; every blank that was in [BRACKETS] is replaced by the value that was actually used, in **bold**. Cards with no blanks are copied as they were. The prompt log (documentation/prompt_log.md) is unchanged and still records each card as it was sent.
 
 Sources of the fills: the prompt log's summaries, documentation/proposal.md, data_provenance.md, cleaning_plan.md, eda_plan.md, figure_standards.md, model_plan.md, model_interpretation.md, output/tables/model_scenarios.csv and scripts/01_download_data.py.
 
 | # | Log entry | Date | Card | Blanks filled |
 |---|---|---|---|---|
-| 1 | 1 | 2026-11-27 | Prompt 1.3 · Three versions of the problem statement | none (no blanks) |
-| 2 | 2 | 2026-11-27 | Prompt 1.4 · Check the statements against the five parts | none (no blanks) |
-| 3 | 3 | 2026-11-27 | Prompt 2.2 · Read the file and report | none (no blanks) |
-| 4 | 4 | 2026-11-27 | Prompt 2.3 · Correlation matrix | none (no blanks) |
-| 5 | 5 | 2026-11-27 | Prompt 2.4 · Viability scorecard (flight-level) | none (no blanks) |
-| 6 | 7 | 2026-11-27 | Prompt 2.4 · Viability scorecard (airport-day), rerun | none (no blanks) |
-| 7 | 8 | 2026-11-27 | Prompt 3.1 · Folder layout and README | none (no blanks) |
-| 8 | 10 | 2026-11-27 to 2026-11-28 | Prompt 3.2 · Git and GitHub | none (no blanks) |
-| 9 | 11 | 2026-11-28 | End-of-day commit check | none (no blanks) |
-| 10 | 12 | 2026-11-28 | Something broke: restore a file | 3 |
-| 11 | 13 | 2026-11-28 | Download script and provenance | 5 |
-| 12 | 16 | 2026-11-28 | Provenance fields | none (no blanks) |
-| 13 | 20 | 2026-11-29 | Before joining (adapted to an append) | 3 |
-| 14 | 26 | 2026-11-29 | Data audit | 2 |
-| 15 | 31 | 2026-11-29 | Cleaning plan | 1 |
-| 16 | 40 | 2026-11-30 | Cleaning script | none (no blanks) |
-| 17 | 46 | 2026-11-30 | Codebook | none (no blanks) |
-| 18 | 53 | 2026-11-30 | Prompt 1.4 rerun on the edited statements | none (no blanks) |
-| 19 | 56 | 2026-11-30 | Validation script | 1 |
-| 20 | 60 | 2026-11-30 | EDA sub-questions | 1 |
-| 21 | 62 | 2026-11-30 | Exploration script | none (no blanks) |
-| 22 | 67 | 2026-11-30 | Alternative explanations | 2 |
-| 23 | 75 | 2026-11-30 | Correlation matrix after cleaning | 3 |
-| 24 | 77 | 2026-11-30 | Prompt 7.1 · One style and one palette | 1 |
-| 25 | 79 | 2026-12-02 | Prompt 7.1 · pasted again | 1 |
-| 26 | 80 | 2026-12-02 | Figure prompt · figure 5 | 6 |
-| 27 | 80 | 2026-12-02 | Figure prompt · figure 6 | 6 |
-| 28 | 80 | 2026-12-02 | Figure prompt · figure 7 | 6 |
-| 29 | 80 | 2026-12-02 | Figure prompt · figure 10 | 6 |
-| 30 | 92 | 2026-12-17 | Figure review | 2 |
-| 31 | 94 | 2026-12-17 | Interaction trial | 4 |
-| 32 | 96 | 2026-12-17 | Interactive plan | 2 |
-| 33 | 98 | 2026-12-17 | Part 7 checkpoint | none (no blanks) |
-| 34 | 100 | 2026-12-17 | Prompt 8.1 · Plan the two models | 5 |
-| 35 | 102 | 2026-12-17 | Prompt 8.2 · Regression model | 2 |
-| 36 | 103 | 2026-12-17 | Prompt 8.3 · Classification model | 3 |
-| 37 | 104 | 2026-12-17 | Prompt 8.4 · Scenario predictions | 3 |
-| 38 | 105 | 2026-12-17 | Prompt 8.5 · Check the interpretation | 1 |
-| 39 | 106 | 2026-12-17 | Part 8 checkpoint | none (no blanks) |
-| 40 | 110 | 2026-12-17 | Prompt 9.1 · Master script and README | 1 |
-| 41 | 111 | 2026-12-17 | Software versions | 1 |
-| 42 | 112 | 2026-12-17 | Fresh-copy reproducibility check | none (no blanks) |
-| 43 | 114 | 2026-12-17 | Part 9 checkpoint | none (no blanks) |
-| 44 | 117 | 2026-12-17 | Prompt 10.1 · Typeset my draft | 1 |
-| 45 | 120 | 2026-12-18 | Number audit | none (no blanks) |
+| 1 | 1 | 2026-11-27 | Prompt 1.3 · Three versions of the problem statement | 2 |
+| 2 | 2 | 2026-11-27 | Prompt 1.4 · Check the statements against the five parts | 1 |
+| 3 | not logged | 2026-11-27 (not logged) | Prompt 2.1 · Search for data sets | 5 |
+| 4 | 3 | 2026-11-27 | Prompt 2.2 · Read the file and report | 5 |
+| 5 | 4 | 2026-11-27 | Prompt 2.3 · Correlation matrix | 4 |
+| 6 | 5 | 2026-11-27 | Prompt 2.4 · Viability scorecard (flight-level) | 2 |
+| 7 | 7 | 2026-11-27 | Prompt 2.4 · Viability scorecard (airport-day), rerun | 2 |
+| 8 | 8 | 2026-11-27 | Prompt 3.1 · Folder layout and README | 3 |
+| 9 | 10 | 2026-11-27 to 2026-11-28 | Prompt 3.2 · Git and GitHub | none (no blanks) |
+| 10 | 11 | 2026-11-28 | End-of-day commit check | none (no blanks) |
+| 11 | 12 | 2026-11-28 | Something broke: restore a file | 3 |
+| 12 | 13 | 2026-11-28 | Download script and provenance | 5 |
+| 13 | 16 | 2026-11-28 | Provenance fields | none (no blanks) |
+| 14 | 20 | 2026-11-29 | Before joining (adapted to an append) | 3 |
+| 15 | 26 | 2026-11-29 | Data audit | 2 |
+| 16 | 31 | 2026-11-29 | Cleaning plan | 1 |
+| 17 | 40 | 2026-11-30 | Cleaning script | none (no blanks) |
+| 18 | 46 | 2026-11-30 | Codebook | none (no blanks) |
+| 19 | 53 | 2026-11-30 | Prompt 1.4 · Rerun on your own statements | 1 |
+| 20 | 56 | 2026-11-30 | Validation script | 1 |
+| 21 | 60 | 2026-11-30 | EDA sub-questions | 1 |
+| 22 | 62 | 2026-11-30 | Exploration script | none (no blanks) |
+| 23 | 67 | 2026-11-30 | Alternative explanations | 2 |
+| 24 | 75 | 2026-11-30 | Correlation matrix after cleaning | 3 |
+| 25 | 77 | 2026-11-30 | Prompt 7.1 · One style and one palette | 1 |
+| 26 | 79 | 2026-12-02 | Prompt 7.1 · pasted again | 1 |
+| 27 | 80 | 2026-12-02 | Figure prompt · figure 5 | 6 |
+| 28 | 80 | 2026-12-02 | Figure prompt · figure 6 | 6 |
+| 29 | 80 | 2026-12-02 | Figure prompt · figure 7 | 6 |
+| 30 | 80 | 2026-12-02 | Figure prompt · figure 10 | 6 |
+| 31 | 92 | 2026-12-17 | Figure review | 2 |
+| 32 | 94 | 2026-12-17 | Interaction trial | 4 |
+| 33 | 96 | 2026-12-17 | Interactive plan | 2 |
+| 34 | 98 | 2026-12-17 | Part 7 checkpoint | none (no blanks) |
+| 35 | 100 | 2026-12-17 | Prompt 8.1 · Plan the two models | 5 |
+| 36 | 102 | 2026-12-17 | Prompt 8.2 · Regression model | 2 |
+| 37 | 103 | 2026-12-17 | Prompt 8.3 · Classification model | 3 |
+| 38 | 104 | 2026-12-17 | Prompt 8.4 · Scenario predictions | 3 |
+| 39 | 105 | 2026-12-17 | Prompt 8.5 · Check the interpretation | 1 |
+| 40 | 106 | 2026-12-17 | Part 8 checkpoint | none (no blanks) |
+| 41 | 110 | 2026-12-17 | Prompt 9.1 · Master script and README | 1 |
+| 42 | 111 | 2026-12-17 | Software versions | 1 |
+| 43 | 112 | 2026-12-17 | Fresh-copy reproducibility check | none (no blanks) |
+| 44 | 114 | 2026-12-17 | Part 9 checkpoint | none (no blanks) |
+| 45 | 117 | 2026-12-17 | Prompt 10.1 · Typeset my draft | 1 |
+| 46 | 120 | 2026-12-18 | Number audit | none (no blanks) |
 
 ## 1. Prompt 1.3 · Three versions of the problem statement
 
 Prompt log entry 1, 2026-11-27.
 
-Prompt 1.3. 
+Context: My research question is: **NOT RECORDED (typed in the claude.ai chat, which is not saved)**. The decision-maker is **an airline's operations control manager**. A business problem statement, as my course defines it, names five things: the decision-maker, the decision or need, the outcome measure with units, the scope (what one row is, which population, place and period), and the value of knowing the answer.
 
-Ask: "Draft three versions of the problem statement for the same decision-maker and the same data: descriptive (what happened), predictive (what could happen) and prescriptive (what should be done). Under each, list the variables it would need: the outcome, the likely drivers, and for the prescriptive version the decision variable."
+Ask: Draft three versions of the problem statement for the same decision-maker and the same data: descriptive (what happened), predictive (what could happen) and prescriptive (what should be done). Under each, list the variables it would need: the outcome, the likely drivers, and for the prescriptive version the decision variable.
+
+Constraints: One or two sentences each. The descriptive version must be answerable by summarizing and charting historical data, with no forecasting. The predictive version must have two sub-specifications, a regression problem with a numeric target and a classification problem with a binary (yes or no) target, and must name the moment the prediction is made. The prescriptive version must name a decision the decision-maker controls, an objective, and at least one constraint.
+
+Verify: Finish with a table: the five parts as rows, the three versions as columns, and the words from each statement that fill each cell. Mark any empty cell.
+
+*Note:* The research question was typed in the chat and not saved. The decision-maker is the one every later statement uses.
 
 ## 2. Prompt 1.4 · Check the statements against the five parts
 
 Prompt log entry 2, 2026-11-27.
 
-Prompt 1.4. 
+Context: Here are my three problem statements in my own words: **the three flight-level drafts from Prompt 1.3 (NOT RECORDED (typed in the claude.ai chat, which is not saved))**.
 
-Ask: "Check each statement against the five parts. List every vague word (for example "improve," "optimize," "insights," "factors," "performance") and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be."
+Ask: Check each statement against the five parts. List every vague word (for example "improve," "optimize," "insights," "factors," "performance") and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be.
 
-## 3. Prompt 2.2 · Read the file and report
+Constraints: List problems only. Do not rewrite the statements for me.
+
+Verify: End with a count of problems per statement, so I can see whether my next draft is better.
+
+*Note:* The log records that the pasted statements were word for word the Prompt 1.3 drafts, written for one row per flight. Those drafts were never saved; the airport-day versions that replaced them are in documentation/proposal.md.
+
+## 3. Prompt 2.1 · Search for data sets
+
+Not in the prompt log (run in the claude.ai chat, 2026-11-27).
+
+Context: My three business problem statements are: **the three flight-level drafts from Prompt 1.3 (NOT RECORDED (typed in the claude.ai chat, which is not saved))**. The ideal data set has one row per **scheduled flight (the flight-level version used at the time)**, covers **NOT RECORDED (typed in the claude.ai chat, which is not saved)**, and includes **whether a flight arrives 15 or more minutes late, and its arrival delay in minutes** plus variables such as **NOT RECORDED (typed in the claude.ai chat, which is not saved)**. It needs roughly 500 rows or more, at least three numeric variables, and at least two categorical variables, one of which has two categories or can be reduced to two.
+
+Ask: Search the web for publicly downloadable data sets that fit. Give me up to six in a table: name, original publisher, address of the page you visited, file format, approximate rows and columns, what one row is, period covered, license, and whether a data dictionary exists. Then rank them for my descriptive statement and say in one line what each lacks.
+
+Constraints: List only sources you found in this search, with the address you opened. Write "not stated" wherever the page does not give a row count or a license; do not estimate. Prefer the original publisher. If a candidate is a re-upload on a sharing site, find the original and list that. Exclude simulated or synthetic data.
+
+Verify: For each candidate, tell me the title and publisher name I should see when I open the link, so I can confirm the page exists and matches your description.
+
+*Note:* This card is not in the prompt log: it was run in the claude.ai chat and never logged. The outcome is the one the next cards used (ArrDel15 and ArrDelay); the place, period and drivers typed at the time were not saved.
+
+## 4. Prompt 2.2 · Read the file and report
 
 Prompt log entry 3, 2026-11-27.
 
-Prompt 2.2. 
+Context: I downloaded **Combined_Flights_2018.parquet, Combined_Flights_2019.parquet, Combined_Flights_2020.parquet, Combined_Flights_2021.parquet and Combined_Flights_2022.parquet** from **https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022** into this folder, with its data dictionary **the record layout on the Kaggle page (https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022), also downloaded as readme.html**. I am deciding whether it can support these problem statements: **the three flight-level drafts from Prompt 1.3 (NOT RECORDED (typed in the claude.ai chat, which is not saved))**.
 
-Ask: "Using PYTHON, read the file and report: number of rows and columns; each column's name, type and share of missing values; the earliest and latest date; the number of distinct values in each categorical column; and five sample rows. ... Then map every variable my three statements need to a column in the file, or write "absent.""
+Ask: Using **PYTHON**, read the file and report: number of rows and columns; each column's name, type and share of missing values; the earliest and latest date; the number of distinct values in each categorical column; and five sample rows. State how many variables are numeric, how many are categorical, and which categorical variables have exactly two categories. Tell me what one row represents and test whether the column or columns that should identify a row are unique. Then map every variable my three statements need to a column in the file, or write "absent."
 
-## 4. Prompt 2.3 · Correlation matrix
+Constraints: Read only. Do not clean, rename, filter or save anything. Do not guess what a column means: quote the data dictionary, or write "undocumented."
+
+Verify: Show the row count next to the count stated on the source page. Show the result of the uniqueness test as a number of duplicated identifiers.
+
+## 5. Prompt 2.3 · Correlation matrix
 
 Prompt log entry 4, 2026-11-27.
 
-Prompt 2.3. 
+Context: You have just inspected **Combined_Flights_2018.parquet, Combined_Flights_2019.parquet, Combined_Flights_2020.parquet, Combined_Flights_2021.parquet and Combined_Flights_2022.parquet**. My numeric target is **`ArrDelay` (arrival delay, minutes)**. My yes-or-no target is **`ArrDel15`**, where **arriving 15 or more minutes late (ArrDel15 = 1)** counts as yes.
 
-Ask: "Build the correlation matrix of all numeric variables, adding my yes-or-no target coded 1 for yes and 0 for no, and any other two-category variable coded the same way. Show the matrix rounded to two decimals. Then list, for each of my two targets, the five variables most strongly correlated with it, with the correlation and the number of rows used."
+Ask: Build the correlation matrix of all numeric variables, adding my yes-or-no target coded 1 for yes and 0 for no, and any other two-category variable coded the same way. Show the matrix rounded to two decimals. Then list, for each of my two targets, the five variables most strongly correlated with it, with the correlation and the number of rows used.
 
-## 5. Prompt 2.4 · Viability scorecard (flight-level)
+Constraints: Read only: create the 0 and 1 columns in memory and save nothing. Use only rows where both variables are present. Leave identifier columns out. Do not describe any correlation as causal.
+
+Verify: For the strongest correlation with each target, show a scatter plot or a table of group averages, so I can see that it is not produced by a few extreme rows.
+
+*Note:* These are the flight-level targets used at the time; after the rescope to airport-days they became `share_late` and `bad_day`.
+
+## 6. Prompt 2.4 · Viability scorecard (flight-level)
 
 Prompt log entry 5, 2026-11-27.
 
-Prompt 2.4 (flight-level). 
+Context: You have inspected **Combined_Flights_2018.parquet, Combined_Flights_2019.parquet, Combined_Flights_2020.parquet, Combined_Flights_2021.parquet and Combined_Flights_2022.parquet** and built its correlation matrix. My course scores a data source on eleven criteria: access, license, relevance, granularity, size, variable mix, correlation, documentation, provenance, privacy and ethics, and room to grow into prescriptive work. **the course's scorecard table (its text was not saved; the eleven criteria are the ones named in this sentence, and the scored airport-day table is in documentation/proposal.md)**
 
-Ask: "Score each criterion pass, concern or fail, with the evidence from the file or the source page. Then recommend one of: go, rescope, or no-go. ..."
+Ask: Score each criterion pass, concern or fail, with the evidence from the file or the source page. Then recommend one of: go, rescope, or no-go. If you recommend rescope, propose two revised versions of my descriptive and predictive problem statements that this data set can support, and say what each gives up.
 
-## 6. Prompt 2.4 · Viability scorecard (airport-day), rerun
+Constraints: Every "concern" must say what would resolve it. Do not soften a fail. The decision is mine; give me the evidence.
+
+Verify: For license and provenance, quote the sentence on the source page you relied on, with its address.
+
+## 7. Prompt 2.4 · Viability scorecard (airport-day), rerun
 
 Prompt log entry 7, 2026-11-27.
 
-Prompt 2.4 (airport-day). Same Ask as above.
+Context: You have inspected **Combined_Flights_2018.parquet, Combined_Flights_2019.parquet, Combined_Flights_2020.parquet, Combined_Flights_2021.parquet and Combined_Flights_2022.parquet, grouped into 58,521 airport-days at the 74 large airports** and built its correlation matrix. My course scores a data source on eleven criteria: access, license, relevance, granularity, size, variable mix, correlation, documentation, provenance, privacy and ethics, and room to grow into prescriptive work. **the course's scorecard table (its text was not saved; the eleven criteria are the ones named in this sentence, and the scored airport-day table is in documentation/proposal.md)**
 
-## 7. Prompt 3.1 · Folder layout and README
+Ask: Score each criterion pass, concern or fail, with the evidence from the file or the source page. Then recommend one of: go, rescope, or no-go. If you recommend rescope, propose two revised versions of my descriptive and predictive problem statements that this data set can support, and say what each gives up.
+
+Constraints: Every "concern" must say what would resolve it. Do not soften a fail. The decision is mine; give me the evidence.
+
+Verify: For license and provenance, quote the sentence on the source page you relied on, with its address.
+
+*Note:* Same card, rerun after you chose Option A (one row per large airport per day).
+
+## 8. Prompt 3.1 · Folder layout and README
 
 Prompt log entry 8, 2026-11-27.
 
-Prompt 3.1. 
+Context: This empty folder will hold my BUAN 314-370 course project: an exploratory data analysis in **Python** that must be fully reproducible. I am not a programmer; you will write and run the code. The folder layout I need is: **data/raw, data/processed, scripts, output/tables, output/figures, documentation, docs, report/static, presentation and scratch (the course's layout as created in the first commit; the pasted text itself was not saved)**.
 
-Ask: "Create that folder layout. Create a README with my project title BUAN 314 Final Project, my name, and placeholders for the links to my reports and video. Create an ignore file for Git that keeps out temporary files, a scratch folder for quick trials, operating-system clutter, any file holding passwords or keys, and any file over 50 MB. Start each documentation file with a title and an empty table with the right column headings."
+Ask: Create that folder layout. Create a README with my project title **BUAN 314 Final Project**, my name, and placeholders for the links to my reports and video. Create an ignore file for Git that keeps out temporary files, a scratch folder for quick trials, operating-system clutter, any file holding passwords or keys, and any file over 50 MB. Start each documentation file with a title and an empty table with the right column headings.
 
-## 8. Prompt 3.2 · Git and GitHub
+Constraints: Create nothing outside this folder. Do not write analysis code yet.
+
+Verify: Show me the folder tree when you are done, and the headings you put in each documentation file.
+
+## 9. Prompt 3.2 · Git and GitHub
 
 Prompt log entry 10, 2026-11-27 to 2026-11-28.
 
@@ -120,7 +173,7 @@ Constraints: "Tell me what you are about to create on GitHub and wait for my yes
 
 Verify: "Give me the repository's web address. Confirm that nothing is left uncommitted and that GitHub holds the same commit as my computer."
 
-## 9. End-of-day commit check
+## 10. End-of-day commit check
 
 Prompt log entry 11, 2026-11-28.
 
@@ -132,7 +185,7 @@ Constraints: "Show me the commit message before you commit. It must say what cha
 
 Verify: "Tell me the date and message of the latest commit on GitHub, and three bullet points on where to pick up next time."
 
-## 10. Something broke: restore a file
+## 11. Something broke: restore a file
 
 Prompt log entry 12, 2026-11-28.
 
@@ -146,7 +199,7 @@ Verify: "After restoring, rerun the step that failed and show me that it works."
 
 *Note:* These blanks were never filled at the time, because nothing was broken. The fills say so; no other value would be true.
 
-## 11. Download script and provenance
+## 12. Download script and provenance
 
 Prompt log entry 13, 2026-11-28.
 
@@ -160,7 +213,7 @@ Verify: "Show the row count beside the count stated on the publisher's page. Sho
 
 *Note:* The file address stands for each of the five Combined_Flights_YEAR.parquet files at the same address pattern; the data dictionary is the dataset's readme.html.
 
-## 12. Provenance fields
+## 13. Provenance fields
 
 Prompt log entry 16, 2026-11-28.
 
@@ -172,7 +225,7 @@ Constraints: "For every field, quote or point to the sentence on the publisher's
 
 Verify: "List the fields marked UNVERIFIED and where I might look to settle each one."
 
-## 13. Before joining (adapted to an append)
+## 14. Before joining (adapted to an append)
 
 Prompt log entry 20, 2026-11-29.
 
@@ -188,7 +241,7 @@ Verify: "After I approve, perform the join in a script and show rows before, row
 
 *Note:* You asked for an append instead of a join, so table B is the four later yearly files and the rows are stacked under A.
 
-## 14. Data audit
+## 15. Data audit
 
 Prompt log entry 26, 2026-11-29.
 
@@ -200,7 +253,7 @@ Constraints: "Report only. Fix nothing, drop nothing, save no new data file."
 
 Verify: "For each problem, show three example rows so I can see it for myself."
 
-## 15. Cleaning plan
+## 16. Cleaning plan
 
 Prompt log entry 31, 2026-11-29.
 
@@ -212,7 +265,7 @@ Constraints: "Do not carry out any step. For missing or implausible values, alwa
 
 Verify: "Add a last column, "My decision," left blank for me to fill in."
 
-## 16. Cleaning script
+## 17. Cleaning script
 
 Prompt log entry 40, 2026-11-30.
 
@@ -224,7 +277,7 @@ Constraints: "No step that is not in the approved plan. No silent changes: if a 
 
 Verify: "Show the accounting: rows in the raw file, minus rows removed at each step, equals rows in the processed file."
 
-## 17. Codebook
+## 18. Codebook
 
 Prompt log entry 46, 2026-11-30.
 
@@ -236,13 +289,21 @@ Constraints: "Take each definition from the publisher's data dictionary and say 
 
 Verify: "Confirm that the number of rows in the codebook equals the number of columns in the processed file, and list any variable whose observed values fall outside its stated range.r"
 
-## 18. Prompt 1.4 rerun on the edited statements
+## 19. Prompt 1.4 · Rerun on your own statements
 
 Prompt log entry 53, 2026-11-30.
 
-"run prompt 1.4 on my three problem statements" (Prompt 1.4, as recorded 2026-11-27: "Check each statement against the five parts. List every vague word (for example "improve," "optimize," "insights," "factors," "performance") and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be.")
+Context: Here are my three problem statements in my own words: **Descriptive: The operations control manager needs to understand how the percentage of operated departures arriving 15 or more minutes late and the average arrival delay (minutes) differ across large U.S. airports (averaging 50 or more scheduled departures per day), days of the week, and months, using airport-day data from 2019 and June 2021 through July 2022, to identify where and when delays are most common, as a guide for staging reserve crews. Predictive: The day before each flight date, the manager wants to use the flight schedule and each large U.S. airport's delay history through two days before the flight date to forecast two outcomes for the following day: the percentage of operated departures arriving 15 or more minutes late (regression) and whether 30% or more of operated departures will arrive late (bad day: yes or no; classification). The analysis focuses on large U.S. airports averaging 50 or more scheduled departures per day. Prescriptive: Using the predicted percentage of operated departures arriving 15 or more minutes late, how many reserve crews should the manager stage at each large U.S. airport for the following day to minimize the number of forecast late departures remaining after crews are staged? The manager has a maximum pool of 20 reserve crews available nationwide and can stage no more than 3 crews at any one airport. For planning purposes, assume the first crew at an airport prevents 10% of its forecast late departures, the second 6% and the third 3%, where forecast late departures are the predicted percentage times the flights scheduled.**.
 
-## 19. Validation script
+Ask: Check each statement against the five parts. List every vague word (for example "improve," "optimize," "insights," "factors," "performance") and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be.
+
+Constraints: List problems only. Do not rewrite the statements for me.
+
+Verify: End with a count of problems per statement, so I can see whether my next draft is better.
+
+*Note:* Your three statements as they stood when the check was run (documentation/proposal.md at commit 0cdd067, 2026-11-30). You accepted edits after the check; the current wording is in documentation/proposal.md.
+
+## 20. Validation script
 
 Prompt log entry 56, 2026-11-30.
 
@@ -254,7 +315,7 @@ Constraints: "The script only checks; it changes nothing. If a test fails, repor
 
 Verify: "Show the list of tests with pass or fail beside each one."
 
-## 20. EDA sub-questions
+## 21. EDA sub-questions
 
 Prompt log entry 60, 2026-11-30.
 
@@ -268,7 +329,7 @@ Verify: "For each sub-question, name the part of the problem statement it serves
 
 *Note:* Filled with the descriptive statement as saved at the time (2026-11-29). It was edited later the same day (2026-11-30, after Prompt 1.4); the current wording is in documentation/proposal.md.
 
-## 21. Exploration script
+## 22. Exploration script
 
 Prompt log entry 62, 2026-11-30.
 
@@ -280,7 +341,7 @@ Constraints: "Numbers only; no interpretation and no charts yet. Show the count 
 
 Verify: "For two tables of my choosing, show me how to recompute one cell by filtering the processed data in a spreadsheet."
 
-## 22. Alternative explanations
+## 23. Alternative explanations
 
 Prompt log entry 67, 2026-11-30.
 
@@ -445,7 +506,7 @@ Verify: "Say which of my words claim more than the table shows, for example "cau
 > What this tells you: Historical delay measures appear to have more meaningful relationships with future delay outcomes than scheduled departure volume does on its own. This supports examining recent airport delay history when building the predictive models.
 > Worth thinking about: Correlation does not prove that one variable causes another, and a strong correlation does not automatically mean a model will make accurate predictions. Also, the bad-day indicator is created from the percentage-late outcome using the 30% cutoff, so their correlation is expected to be relatively high. Table 12b is useful because it shows how many airport-days are behind each correlation; most of the counts are around 58,000." (pasted: the sub-question interpretations for the alternative-explanations prompt)
 
-## 23. Correlation matrix after cleaning
+## 24. Correlation matrix after cleaning
 
 Prompt log entry 75, 2026-11-30.
 
@@ -457,7 +518,7 @@ Constraints: "Use the codebook labels on the heat map and a color scale centered
 
 Verify: "Compare this matrix with the one from Prompt 2.3. List any correlation that changed by more than 0.05 after cleaning, and the cleaning step responsible."
 
-## 24. Prompt 7.1 · One style and one palette
+## 25. Prompt 7.1 · One style and one palette
 
 Prompt log entry 77, 2026-11-30.
 
@@ -469,7 +530,7 @@ Constraints: White background, light gridlines, text large enough for a slide. C
 
 Verify: Save a sample figure showing every category in its color, and tell me how you checked the palette for color-vision deficiency.
 
-## 25. Prompt 7.1 · pasted again
+## 26. Prompt 7.1 · pasted again
 
 Prompt log entry 79, 2026-12-02.
 
@@ -483,7 +544,7 @@ Verify: Save a sample figure showing every category in its color, and tell me ho
 
 *Note:* Pasted again with the blank empty; it was already done (same fill as above), so nothing was rerun.
 
-## 26. Figure prompt · figure 5
+## 27. Figure prompt · figure 5
 
 Prompt log entry 80, 2026-12-02.
 
@@ -497,7 +558,7 @@ Verify: Print the summary table behind the figure so I can check the picture aga
 
 *Note:* Sent once with the blanks empty; you then chose "Do 5, 6, 7, 10" and "Keep the titles". One filled copy per figure. The titles were changed later at the figure review (documentation/figure_review.md).
 
-## 27. Figure prompt · figure 6
+## 28. Figure prompt · figure 6
 
 Prompt log entry 80, 2026-12-02.
 
@@ -511,7 +572,7 @@ Verify: Print the summary table behind the figure so I can check the picture aga
 
 *Note:* Sent once with the blanks empty; you then chose "Do 5, 6, 7, 10" and "Keep the titles". One filled copy per figure. The titles were changed later at the figure review (documentation/figure_review.md).
 
-## 28. Figure prompt · figure 7
+## 29. Figure prompt · figure 7
 
 Prompt log entry 80, 2026-12-02.
 
@@ -525,7 +586,7 @@ Verify: Print the summary table behind the figure so I can check the picture aga
 
 *Note:* Sent once with the blanks empty; you then chose "Do 5, 6, 7, 10" and "Keep the titles". One filled copy per figure. The titles were changed later at the figure review (documentation/figure_review.md).
 
-## 29. Figure prompt · figure 10
+## 30. Figure prompt · figure 10
 
 Prompt log entry 80, 2026-12-02.
 
@@ -539,7 +600,7 @@ Verify: Print the summary table behind the figure so I can check the picture aga
 
 *Note:* Sent once with the blanks empty; you then chose "Do 5, 6, 7, 10" and "Keep the titles". One filled copy per figure. The titles were changed later at the figure review (documentation/figure_review.md).
 
-## 30. Figure review
+## 31. Figure review
 
 Prompt log entry 92, 2026-12-17.
 
@@ -572,7 +633,7 @@ Constraints: Change nothing yet. Say whether a different chart form would make m
 
 Verify: After I choose which problems to fix, show the old and new versions side by side.
 
-## 31. Interaction trial
+## 32. Interaction trial
 
 Prompt log entry 94, 2026-12-17.
 
@@ -584,7 +645,7 @@ Constraints: This is a trial, not a deliverable: save it in the scratch folder t
 
 Verify: Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
 
-## 32. Interactive plan
+## 33. Interactive plan
 
 Prompt log entry 96, 2026-12-17.
 
@@ -596,7 +657,7 @@ Constraints: Plan only; build nothing. Each view may need at most about 5,000 da
 
 Verify: For each interactive view, state the reason for the interaction in one sentence. Flag any view where the same thing could be shown as well without it. Confirm that no report figure is missing from the plan.
 
-## 33. Part 7 checkpoint
+## 34. Part 7 checkpoint
 
 Prompt log entry 98, 2026-12-17.
 
@@ -610,7 +671,7 @@ Checkpoint
 
 *Note:* A checklist; no blanks.
 
-## 34. Prompt 8.1 · Plan the two models
+## 35. Prompt 8.1 · Plan the two models
 
 Prompt log entry 100, 2026-12-17.
 
@@ -625,7 +686,7 @@ Verify: Show the evidence for each candidate as a number, with the count of rows
 Do this: Choose the predictors for each model.
 For every predictor, write one sentence saying why you expect it to matter and in which direction. Do this before fitting anything.
 
-## 35. Prompt 8.2 · Regression model
+## 36. Prompt 8.2 · Regression model
 
 Prompt log entry 102, 2026-12-17.
 
@@ -637,7 +698,7 @@ Constraints: Ordinary linear regression only. Do not split the data, add or drop
 
 Verify: Pick three rows of the processed data. For each, show the predictor values, the prediction worked out step by step from the fitted equation, and the actual value.
 
-## 36. Prompt 8.3 · Classification model
+## 37. Prompt 8.3 · Classification model
 
 Prompt log entry 103, 2026-12-17.
 
@@ -649,7 +710,7 @@ Constraints: Linear regression only; no other kind of model. Do not trim, round 
 
 Verify: Show the share of yes rows in the data next to the average predicted probability. In a linear regression the two should be equal.
 
-## 37. Prompt 8.4 · Scenario predictions
+## 38. Prompt 8.4 · Scenario predictions
 
 Prompt log entry 104, 2026-12-17.
 
@@ -661,7 +722,7 @@ Constraints: Flag any case in which a predictor value lies outside the range see
 
 Verify: For one case, show the arithmetic from the fitted equation.
 
-## 38. Prompt 8.5 · Check the interpretation
+## 39. Prompt 8.5 · Check the interpretation
 
 Prompt log entry 105, 2026-12-17.
 
@@ -738,7 +799,7 @@ Verify: Quote the estimate each of my sentences depends on.
 Closing statement: These results represent associations based on the same 58,456 airport-days used to fit the models. They do not establish cause and effect or demonstrate how accurately the models would predict future airport-days.
 
 
-## 39. Part 8 checkpoint
+## 40. Part 8 checkpoint
 
 Prompt log entry 106, 2026-12-17.
 
@@ -753,7 +814,7 @@ Checkpoint
 
 *Note:* A checklist; no blanks.
 
-## 40. Prompt 9.1 · Master script and README
+## 41. Prompt 9.1 · Master script and README
 
 Prompt log entry 110, 2026-12-17.
 
@@ -765,7 +826,7 @@ Constraints: The run instructions must fit in five steps and assume the reader h
 
 Verify: Run the master script from a clean session and show me the time it took and the list of files it wrote.
 
-## 41. Software versions
+## 42. Software versions
 
 Prompt log entry 111, 2026-12-17.
 
@@ -777,7 +838,7 @@ Constraints: Include only packages the project uses. Explain in two sentences ho
 
 Verify: List any package the scripts load that is missing from the record.
 
-## 42. Fresh-copy reproducibility check
+## 43. Fresh-copy reproducibility check
 
 Prompt log entry 112, 2026-12-17.
 
@@ -789,7 +850,7 @@ Constraints: Do not copy anything from my working folder into the fresh copy. If
 
 Verify: Give me a table: each output file, and whether the fresh copy matches. Delete the temporary folder when I say so.
 
-## 43. Part 9 checkpoint
+## 44. Part 9 checkpoint
 
 Prompt log entry 114, 2026-12-17.
 
@@ -801,7 +862,7 @@ Checkpoint
 
 *Note:* A checklist; no blanks.
 
-## 44. Prompt 10.1 · Typeset my draft
+## 45. Prompt 10.1 · Typeset my draft
 
 Prompt log entry 117, 2026-12-17.
 
@@ -815,7 +876,7 @@ Verify: List every figure and table with the place in the text that refers to it
 
 *Note:* No draft existed when the card was pasted, so the blank was left for you. The text was then drafted into report/static/sections/ (marked as the assistant's, in blue), which is what the blank now points to.
 
-## 45. Number audit
+## 46. Number audit
 
 Prompt log entry 120, 2026-12-18.
 
