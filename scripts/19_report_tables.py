@@ -10,6 +10,12 @@ script, so no number is typed by hand. Writes:
   report/static/generated/app_codebook.tex  Appendix A, from documentation/codebook.md
   report/static/generated/app_wrangling.tex Appendix B, from documentation/wrangling_log.md
   report/static/figures/*.pdf               copies of the figures the report uses, from output/figures
+  output/tables/report_01_airport_bad_days.csv        share of each airport's airport-days that were bad days
+  output/tables/report_02_month_history.csv           7-day average share late and share late, by month
+  output/tables/report_03_months_full_timeline.csv    flight-weighted share late for every month, 2018-2022 (before the scope filters)
+  output/tables/report_04_2018_vs_2019.csv            scheduled departures, January-August 2018 against 2019
+  output/tables/report_05_prescriptive_assumptions.csv  the stated assumptions of the prescriptive problem
+The numbers quoted in the text that are not in an earlier table are saved in these five tables first and read back from them.
 
 Run: python3 scripts/19_report_tables.py
 """
@@ -119,6 +125,12 @@ top, low, busy = ap.m.idxmax(), ap.m.idxmin(), ap.f.idxmax()
 nums.update(apTop=top, apTopPct=p2(ap.m[top]), apTopN=n(ap.k[top]), apTopBad=p2(ap.bd[top]),
             apLow=low, apLowPct=p2(ap.m[low]), apLowN=n(ap.k[low]), apLowBad=p2(ap.bd[low]),
             apBusy=busy, apBusyFlights=n(ap.f[busy]), apBusyRank=n(ap["rank"][busy]), apBusyPct=p2(ap.m[busy]))
+bd_tab = (t.groupby("origin").agg(**{"Airport-days with an outcome": ("bad_day", "size"), "Bad days": ("bad_day", "sum")})
+          .assign(**{"Bad days (%)": lambda d: (100 * d["Bad days"] / d["Airport-days with an outcome"]).round(4)})
+          .sort_values("Bad days (%)", ascending=False).reset_index().rename(columns={"origin": "Origin Airport"}))
+bd_tab.to_csv(T / "report_01_airport_bad_days.csv", index=False)
+bdr = pd.read_csv(T / "report_01_airport_bad_days.csv").set_index("Origin Airport")["Bad days (%)"]
+nums.update(apTopBad=f"{bdr[top]:.1f}", apLowBad=f"{bdr[low]:.1f}")
 second = ap.f.drop(busy).idxmax()
 nums.update(apSecond=second, apSecondFlights=n(ap.f[second]), apSecondRank=n(ap["rank"][second]), apSecondPct=p2(ap.m[second]))
 # days of week
@@ -148,6 +160,13 @@ for key, (x, y) in {"corrDelay": ("share_late", "mean_delay"), "corrSevenDay": (
     d = c(x, y)
     nums[key] = f"{d[x].corr(d[y]):.2f}"
     nums[key + "N"] = n(len(d))
+lp = f12[(f12.Variable == "Average arrival delay, 2 days before (minutes)") & (f12.With == "Share late, 2 days before")].iloc[0]
+nums.update(corrLagPair=f"{lp.Correlation:.2f}", corrLagPairN=n(lp["Airport-days"]))  # same pair and count as figure 12
+# history and share late by month (the analyst's explanation of the month slopes quotes these)
+(t.groupby("month").agg(**{"Airport-days": ("share_late", "size"), "Airport-days with a 7-day average": ("share_late_7d_lag2", "count"),
+                           "7-day average share late, ending 2 days before (%): mean": ("share_late_7d_lag2", lambda x: round(100 * x.mean(), 4)),
+                           "Share of operated departures arriving 15+ minutes late (%): mean": ("share_late", lambda x: round(100 * x.mean(), 4))})
+ .reset_index().rename(columns={"month": "Month"}).to_csv(T / "report_02_month_history.csv", index=False))
 # scenarios
 for i, r in enumerate(scen.itertuples(), start=1):
     w = {1: "One", 2: "Two", 3: "Three"}[i]
@@ -160,14 +179,25 @@ nums.update(nPredYes=n(cc.iloc[0].sum()), nPredYesTrue=n(cc.iloc[0, 0]), nPredYe
 # why months and airports were left out (from the full timeline, before the scope filters)
 allad = pd.read_parquet(ROOT / "data" / "processed" / "airport_days_all.parquet")
 allad["ym"] = allad.flight_date.astype(str).str[:7]
-late = (allad.share_late * allad.flights_with_result).groupby(allad.ym).sum() / allad.groupby("ym").flights_with_result.sum()
+allad["late"] = allad.share_late * allad.flights_with_result
+tl = allad.groupby("ym").agg(**{"Scheduled departures": ("flights_scheduled", "sum"), "Departures with an arrival result": ("flights_with_result", "sum"),
+                                "Arrived 15+ minutes late": ("late", "sum")})
+tl["Arrived 15+ minutes late"] = tl["Arrived 15+ minutes late"].round().astype(int)
+tl["Share arriving 15+ minutes late (%)"] = (100 * tl["Arrived 15+ minutes late"] / tl["Departures with an arrival result"]).round(4)
+tl["In the study period"] = [("yes" if ("2019-01" <= ym <= "2019-12" or "2021-06" <= ym <= "2022-07") else "no") for ym in tl.index]
+tl.reset_index().rename(columns={"ym": "Year and month"}).to_csv(T / "report_03_months_full_timeline.csv", index=False)
+tl = pd.read_csv(T / "report_03_months_full_timeline.csv").set_index("Year and month")
+late = tl["Share arriving 15+ minutes late (%)"]
 covid = late[(late.index >= "2020-03") & (late.index <= "2021-05")]
 normal = late[late.index.str[:4] == "2019"]
-nums.update(covidLow=p2(covid.min()), covidHigh=p2(covid.max()), normalLow=p2(normal.min()), normalHigh=p2(normal.max()),
-            juneTwentyOne=p2(late["2021-06"]))
-fl = allad.groupby("ym").flights_scheduled.sum()
-ratio = pd.Series({m: fl[f"2018-{m:02d}"] / fl[f"2019-{m:02d}"] for m in range(1, 9)})
-nums.update(earlyLow=f"{100 * ratio.min():.0f}", earlyHigh=f"{100 * ratio.max():.0f}")
+nums.update(covidLow=f"{covid.min():.1f}", covidHigh=f"{covid.max():.1f}", normalLow=f"{normal.min():.1f}", normalHigh=f"{normal.max():.1f}",
+            juneTwentyOne=f"{late['2021-06']:.1f}")
+fl = tl["Scheduled departures"]
+pd.DataFrame({"Month": range(1, 9), "Scheduled departures 2018": [fl[f"2018-{m:02d}"] for m in range(1, 9)],
+              "Scheduled departures 2019": [fl[f"2019-{m:02d}"] for m in range(1, 9)]}).assign(
+    **{"2018 as % of 2019": lambda d: (100 * d["Scheduled departures 2018"] / d["Scheduled departures 2019"]).round(4)}).to_csv(T / "report_04_2018_vs_2019.csv", index=False)
+ratio = pd.read_csv(T / "report_04_2018_vs_2019.csv")["2018 as % of 2019"]
+nums.update(earlyLow=f"{ratio.min():.0f}", earlyHigh=f"{ratio.max():.0f}")
 inper = allad[allad.flight_date.astype(str).between("2019-01-01", "2019-12-31") | allad.flight_date.astype(str).between("2021-06-01", "2022-07-31")]
 nums["airportsInPeriod"] = n(inper.origin.nunique())
 nums["nFlightsOutPeriod"] = n(flat.loc[(flat[0] == "flights") & (flat[1] == "Removed at step 17"), 2].iloc[0])
@@ -184,6 +214,14 @@ for line in (ROOT / "documentation" / "proposal.md").read_text().splitlines():
 assert set(stmts) == {"Descriptive", "Predictive", "Prescriptive"}
 write("statements.tex", "% Generated from documentation/proposal.md by scripts/19_report_tables.py.\n" +
       "".join(f"\\paragraph{{{k}.}} {tex(v)}\n\n" for k, v in stmts.items()))
+pres = stmts["Prescriptive"]
+assume = [("Reserve crews available nationwide (maximum)", r"maximum pool of (\d+) reserve crews"),
+          ("Crews at any one airport (maximum)", r"no more than (\d+) crews"),
+          ("Share of forecast late departures prevented by the first crew (%)", r"first crew at an airport prevents (\d+)%"),
+          ("Share prevented by the second crew (%)", r"the second (\d+)%"), ("Share prevented by the third crew (%)", r"the third (\d+)%")]
+pd.DataFrame([{"Assumption": a, "Value": int(re.search(rx, pres).group(1)),
+               "Source": "Stated assumption in the prescriptive problem statement, documentation/proposal.md (not data)"} for a, rx in assume]
+             ).to_csv(T / "report_05_prescriptive_assumptions.csv", index=False)
 for k, v in stmts.items():
     write(f"statement_{k.lower()}.tex", tex(v) + "\n")
 

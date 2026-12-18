@@ -1,0 +1,6 @@
+Assumption,Value,Source
+Reserve crews available nationwide (maximum),20,"Stated assumption in the prescriptive problem statement, documentation/proposal.md (not data)"
+Crews at any one airport (maximum),3,"Stated assumption in the prescriptive problem statement, documentation/proposal.md (not data)"
+Share of forecast late departures prevented by the first crew (%),10,"Stated assumption in the prescriptive problem statement, documentation/proposal.md (not data)"
+Share prevented by the second crew (%),6,"Stated assumption in the prescriptive problem statement, documentation/proposal.md (not data)"
+Share prevented by the third crew (%),3,"Stated assumption in the prescriptive problem statement, documentation/proposal.md (not data)"
