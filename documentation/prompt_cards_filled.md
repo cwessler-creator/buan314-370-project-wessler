@@ -57,7 +57,7 @@ Sources of the fills: the prompt log's summaries, documentation/proposal.md, dat
 
 Prompt log entry 1, 2026-11-27.
 
-Context: My research question is: **NOT RECORDED (typed in the claude.ai chat, which is not saved)**. The decision-maker is **an airline's operations control manager**. A business problem statement, as my course defines it, names five things: the decision-maker, the decision or need, the outcome measure with units, the scope (what one row is, which population, place and period), and the value of knowing the answer.
+Context: My research question is: **Using only information available the afternoon before departure, can we predict which U.S. domestic flights will arrive 15 or more minutes late, and which factors (airline, airport, route, time of day, day of week and season) drive that risk?**. The decision-maker is **an airline's operations control manager, who decides each afternoon where to stage reserve crews and spare aircraft, and which tight passenger connections to protect, for the next day's flights**. A business problem statement, as my course defines it, names five things: the decision-maker, the decision or need, the outcome measure with units, the scope (what one row is, which population, place and period), and the value of knowing the answer.
 
 Ask: Draft three versions of the problem statement for the same decision-maker and the same data: descriptive (what happened), predictive (what could happen) and prescriptive (what should be done). Under each, list the variables it would need: the outcome, the likely drivers, and for the prescriptive version the decision variable.
 
@@ -65,13 +65,21 @@ Constraints: One or two sentences each. The descriptive version must be answerab
 
 Verify: Finish with a table: the five parts as rows, the three versions as columns, and the words from each statement that fill each cell. Mark any empty cell.
 
-*Note:* The research question was typed in the chat and not saved. The decision-maker is the one every later statement uses.
+*Note:* Filled with the values the analyst pasted on 2026-12-18.
 
 ## 2. Prompt 1.4 · Check the statements against the five parts
 
 Prompt log entry 2, 2026-11-27.
 
-Context: Here are my three problem statements in my own words: **the three flight-level drafts from Prompt 1.3 (NOT RECORDED (typed in the claude.ai chat, which is not saved))**.
+Context: Here are my three problem statements in my own words: 
+
+**Descriptive: An airline's operations control manager needs to see how the share of U.S. domestic flights arriving 15+ minutes late (%) and the average arrival delay (minutes) differed by airline, origin airport, route, departure hour, day of week and month, across individual scheduled flights in 2019 and June 2021–July 2022. Knowing where and when delays concentrated shows the manager which hubs and time slots most need reserve crews and spare aircraft.**
+
+**Predictive: Each afternoon, using only the next day's schedule, the calendar and delay history through that afternoon, the operations control manager wants two estimates for every U.S. domestic flight scheduled the next day, from a model trained on flights from 2019 and June 2021–July 2022: how many minutes late the flight will arrive (regression), and whether it will arrive 15+ minutes late, yes or no (classification). These day-ahead estimates let the manager stage reserves and protect connections before delays begin.**
+
+**Prescriptive: Given tomorrow's predicted flight delays, how many reserve crews should the operations control manager stage at each hub airport to minimize total predicted arrival delay minutes across the network, using no more than the fixed number of reserve crews available and a set maximum at any one hub? Putting a fixed reserve pool where predicted delays are highest cuts missed connections without adding crews.**
+
+
 
 Ask: Check each statement against the five parts. List every vague word (for example "improve," "optimize," "insights," "factors," "performance") and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be.
 
@@ -79,13 +87,21 @@ Constraints: List problems only. Do not rewrite the statements for me.
 
 Verify: End with a count of problems per statement, so I can see whether my next draft is better.
 
-*Note:* The log records that the pasted statements were word for word the Prompt 1.3 drafts, written for one row per flight. Those drafts were never saved; the airport-day versions that replaced them are in documentation/proposal.md.
+*Note:* Filled with the values the analyst pasted on 2026-12-18. These are the flight-level statements that the rescope to airport-days (Prompt 2.4) later replaced.
 
 ## 3. Prompt 2.1 · Search for data sets
 
 Not in the prompt log (run in the claude.ai chat, 2026-11-27).
 
-Context: My three business problem statements are: **the three flight-level drafts from Prompt 1.3 (NOT RECORDED (typed in the claude.ai chat, which is not saved))**. The ideal data set has one row per **scheduled flight (the flight-level version used at the time)**, covers **NOT RECORDED (typed in the claude.ai chat, which is not saved)**, and includes **whether a flight arrives 15 or more minutes late, and its arrival delay in minutes** plus variables such as **NOT RECORDED (typed in the claude.ai chat, which is not saved)**. It needs roughly 500 rows or more, at least three numeric variables, and at least two categorical variables, one of which has two categories or can be reduced to two.
+Context: My three business problem statements are: 
+
+**Descriptive: An airline's operations control manager needs to see how the share of U.S. domestic flights arriving 15+ minutes late (%) and the average arrival delay (minutes) differed by airline, origin airport, route, departure hour, day of week and month, across individual scheduled flights in 2019 and June 2021–July 2022. Knowing where and when delays concentrated shows the manager which hubs and time slots most need reserve crews and spare aircraft.**
+
+**Predictive: Each afternoon, using only the next day's schedule, the calendar and delay history through that afternoon, the operations control manager wants two estimates for every U.S. domestic flight scheduled the next day, from a model trained on flights from 2019 and June 2021–July 2022: how many minutes late the flight will arrive (regression), and whether it will arrive 15+ minutes late, yes or no (classification). These day-ahead estimates let the manager stage reserves and protect connections before delays begin.**
+
+**Prescriptive: Given tomorrow's predicted flight delays, how many reserve crews should the operations control manager stage at each hub airport to minimize total predicted arrival delay minutes across the network, using no more than the fixed number of reserve crews available and a set maximum at any one hub? Putting a fixed reserve pool where predicted delays are highest cuts missed connections without adding crews.**
+
+ The ideal data set has one row per **scheduled U.S. domestic flight**, covers **flights between U.S. airports in 2019 and June 2021–July 2022**, and includes **arrival delay in minutes and whether the flight arrived 15 or more minutes late** plus variables such as **airline, origin airport, destination airport, scheduled departure and arrival times, day of week, month, flight distance and scheduled flight time**. It needs roughly 500 rows or more, at least three numeric variables, and at least two categorical variables, one of which has two categories or can be reduced to two.
 
 Ask: Search the web for publicly downloadable data sets that fit. Give me up to six in a table: name, original publisher, address of the page you visited, file format, approximate rows and columns, what one row is, period covered, license, and whether a data dictionary exists. Then rank them for my descriptive statement and say in one line what each lacks.
 
@@ -93,19 +109,29 @@ Constraints: List only sources you found in this search, with the address you op
 
 Verify: For each candidate, tell me the title and publisher name I should see when I open the link, so I can confirm the page exists and matches your description.
 
-*Note:* This card is not in the prompt log: it was run in the claude.ai chat and never logged. The outcome is the one the next cards used (ArrDel15 and ArrDelay); the place, period and drivers typed at the time were not saved.
+*Note:* Filled with the values the analyst pasted on 2026-12-18. This card is not in the prompt log: it was run in the claude.ai chat and never logged.
 
 ## 4. Prompt 2.2 · Read the file and report
 
 Prompt log entry 3, 2026-11-27.
 
-Context: I downloaded **Combined_Flights_2018.parquet, Combined_Flights_2019.parquet, Combined_Flights_2020.parquet, Combined_Flights_2021.parquet and Combined_Flights_2022.parquet** from **https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022** into this folder, with its data dictionary **the record layout on the Kaggle page (https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022), also downloaded as readme.html**. I am deciding whether it can support these problem statements: **the three flight-level drafts from Prompt 1.3 (NOT RECORDED (typed in the claude.ai chat, which is not saved))**.
+Context: I downloaded **Combined_Flights_2018.parquet, Combined_Flights_2019.parquet, Combined_Flights_2020.parquet, Combined_Flights_2021.parquet and Combined_Flights_2022.parquet** from **https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022** into this folder, with its data dictionary **the record layout in readme.html on that same Kaggle page**. I am deciding whether it can support these problem statements: 
 
-Ask: Using **PYTHON**, read the file and report: number of rows and columns; each column's name, type and share of missing values; the earliest and latest date; the number of distinct values in each categorical column; and five sample rows. State how many variables are numeric, how many are categorical, and which categorical variables have exactly two categories. Tell me what one row represents and test whether the column or columns that should identify a row are unique. Then map every variable my three statements need to a column in the file, or write "absent."
+**Descriptive: An airline's operations control manager needs to see how the share of U.S. domestic flights arriving 15+ minutes late (%) and the average arrival delay (minutes) differed by airline, origin airport, route, departure hour, day of week and month, across individual scheduled flights in 2019 and June 2021–July 2022. Knowing where and when delays concentrated shows the manager which hubs and time slots most need reserve crews and spare aircraft.**
+
+**Predictive: Each afternoon, using only the next day's schedule, the calendar and delay history through that afternoon, the operations control manager wants two estimates for every U.S. domestic flight scheduled the next day, from a model trained on flights from 2019 and June 2021–July 2022: how many minutes late the flight will arrive (regression), and whether it will arrive 15+ minutes late, yes or no (classification). These day-ahead estimates let the manager stage reserves and protect connections before delays begin.**
+
+**Prescriptive: Given tomorrow's predicted flight delays, how many reserve crews should the operations control manager stage at each hub airport to minimize total predicted arrival delay minutes across the network, using no more than the fixed number of reserve crews available and a set maximum at any one hub? Putting a fixed reserve pool where predicted delays are highest cuts missed connections without adding crews.**
+
+
+
+Ask: Using **Python**, read the file and report: number of rows and columns; each column's name, type and share of missing values; the earliest and latest date; the number of distinct values in each categorical column; and five sample rows. State how many variables are numeric, how many are categorical, and which categorical variables have exactly two categories. Tell me what one row represents and test whether the column or columns that should identify a row are unique. Then map every variable my three statements need to a column in the file, or write "absent."
 
 Constraints: Read only. Do not clean, rename, filter or save anything. Do not guess what a column means: quote the data dictionary, or write "undocumented."
 
 Verify: Show the row count next to the count stated on the source page. Show the result of the uniqueness test as a number of duplicated identifiers.
+
+*Note:* Filled with the values the analyst pasted on 2026-12-18.
 
 ## 5. Prompt 2.3 · Correlation matrix
 
@@ -604,7 +630,7 @@ Verify: Print the summary table behind the figure so I can check the picture aga
 
 Prompt log entry 92, 2026-12-17.
 
-Context: Figure **4, 5, 6, 7, 10 and 12 (each reviewed in turn)** is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: **
+Context: Figure **4, 5, 6, 7, 10 and 12 (each reviewed in turn)** is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: 
 
 *Minimum requirements:*
 - Prototyped visualizations (LaTeX report and slides, made by a script): six report-quality figures, using at least four different chart forms. At least two must show three or more variables at once, through color, shape, size or panels. The correlation heat map from Part 6 counts as one of the six.
@@ -625,7 +651,7 @@ Context: Figure **4, 5, 6, 7, 10 and 12 (each reviewed in turn)** is saved in ou
 3. Does the comparison call for facet wrapping or for visual overlay? Overlay when the reader must compare groups directly on the same scale and they do not hide one another. Use panels when they overlap, when there are many, or when each group has a pattern of its own worth seeing.
 4. What type is each variable you mapped, and does the mapping respect it? A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something.
 
-**.
+.
 
 Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss.
 
